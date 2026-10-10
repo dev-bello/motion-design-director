@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+out/
+.venv/
+__pycache__/
+
+# analysis output (frames, curves, transcripts) - regenerate locally, never commit
+work/
+
+# reference videos are other people's work - never commit them
+*.mp4
+*.mov
+*.webm
+*.wav
+
+.DS_Store
