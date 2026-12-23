@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Director: motion design skill and MCP server for any AI</title>
+<meta name="description" content="Free, open-source motion design for Claude, Codex, Cursor, Gemini and any AI. One sentence in, a finished film out: motion graphics, UI animation, kinetic type, logos, charts and sound.">
+<link rel="canonical" href="https://dev-bello.github.io/motion-design-director/">
+<meta name="theme-color" content="#F4F2EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Motion Director">
+<meta property="og:title" content="Motion design for any AI. One sentence in, a finished film out.">
+<meta property="og:description" content="A free skill and MCP server. It has the idea, finds pictures, data, music and sounds, animates, renders, and checks its own work.">
+<meta property="og:url" content="https://dev-bello.github.io/motion-design-director/">
+<meta property="og:image" content="https://dev-bello.github.io/motion-design-director/media/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Motion Director. One sentence in. A film out.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="For AI programs" href="llms.txt">
+<link rel="preload" href="media/instrument-sans.woff" as="font" type="font/woff" crossorigin>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@graph": [
+  { "@type": "SoftwareSourceCode", "@id": "https://dev-bello.github.io/motion-design-director/#code", "name": "Motion Director", "alternateName": "motion-director", "description": "Motion design skill and MCP server for any AI agent. One sentence in, a finished film out: idea, free pictures, data, music, sound effects, animation, render and quality check.", "url": "https://dev-bello.github.io/motion-design-director/", "codeRepository": "https://github.com/dev-bello/motion-design-director", "programmingLanguage": ["JavaScript", "Python"], "runtimePlatform": "Node.js 22", "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "keywords": "motion design, motion graphics, UI animation, kinetic typography, logo animation, animated charts, sound design, AI agent skill, MCP server, Claude, Codex, Cursor, Gemini CLI", "author": { "@type": "Person", "name": "dev-bello", "url": "https://github.com/dev-bello" } },
+  { "@type": "VideoObject", "name": "A dot can", "description": "Twenty seconds of motion design made with Motion Director: one orange dot falls, stretches, hides, becomes a switch, a song, a price, a place and a crowd, fills the room and stops.", "thumbnailUrl": "https://dev-bello.github.io/motion-design-director/media/a-dot-can.jpg", "contentUrl": "https://dev-bello.github.io/motion-design-director/media/a-dot-can.mp4", "uploadDate": "2026-12-23T12:00:00Z", "duration": "PT20S" },
+  { "@type": "VideoObject", "name": "One second", "description": "A film against food waste, made from one sentence. A loaf that is 3,500 years old, and the 11,574 meals that households throw away every second.", "thumbnailUrl": "https://dev-bello.github.io/motion-design-director/media/one-second.jpg", "contentUrl": "https://dev-bello.github.io/motion-design-director/media/one-second.mp4", "uploadDate": "2026-12-23T12:00:00Z", "duration": "PT21S" },
+  { "@type": "FAQPage", "mainEntity": [
+    { "@type": "Question", "name": "Can an AI like Claude or ChatGPT make motion graphics?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With Motion Director the AI writes the film as code and your own computer renders it to video, with motion blur and sound. In a chat without a computer it gives you the idea, the timing, the sound list and the finished page." } },
+    { "@type": "Question", "name": "Does it use an AI video generator?", "acceptedAnswer": { "@type": "Answer", "text": "No. Text stays sharp, numbers stay right, your logo stays your logo, and one word can be changed without making the film again." } },
+    { "@type": "Question", "name": "Is it free? May I sell what I make?", "acceptedAnswer": { "@type": "Answer", "text": "Yes and yes. MIT licence. It only finds pictures and music whose licences allow commercial use, and writes the credits. You need your own AI." } },
+    { "@type": "Question", "name": "Do I need After Effects, or to know how to code?", "acceptedAnswer": { "@type": "Answer", "text": "No. You talk, it makes the film. If you already use After Effects, DaVinci Resolve, Remotion, GSAP, Motion or CSS, it gives you the timing and curves for that tool." } },
+    { "@type": "Question", "name": "Which AI apps does it work with?", "acceptedAnswer": { "@type": "Answer", "text": "As a skill with about 80 agents, among them Claude Code, Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot. As an MCP server with any app that speaks MCP. As one file with any chat." } },
+    { "@type": "Question", "name": "Can it do UI animation too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes: menus, sheets, page transitions, loading and small reactions, in your own code, with a calm version for people who asked for less motion." } }
+  ] }
+] }
+</script>
+<style>
+@font-face { font-family: "Instrument Sans"; src: url("media/instrument-sans.woff") format("woff"); font-weight: 400 700; font-display: swap }
+:root { --paper: #F4F2EE; --ink: #121214; --hot: #FF4B1F; --hot-ink: #C93206; --line: #DAD7D0; --soft: #5C5B58; --side: clamp(20px, 5vw, 88px); --gap: clamp(96px, 15vw, 220px); color-scheme: light }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { background: var(--paper); color: var(--ink); font: 400 clamp(18px, 1.35vw, 22px)/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; overflow-x: hidden }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .07em }
+a:hover { color: var(--hot-ink) }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; border-radius: 4px }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.045em; line-height: .95; text-wrap: balance }
+h1 { font-size: clamp(54px, 12.2vw, 210px) }
+h2 { font-size: clamp(42px, 7.6vw, 132px) }
+h3 { font-size: clamp(20px, 1.7vw, 28px); letter-spacing: -.025em; line-height: 1.15 }
+p { max-width: 36em; text-wrap: pretty }
+.lead { font-size: clamp(21px, 2.1vw, 34px); line-height: 1.32; letter-spacing: -.02em; max-width: 27em }
+header, section, footer { padding-inline: var(--side) }
+section { margin-top: var(--gap) }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; font-weight: 600 }
+.top a { text-decoration: none }
+.top nav { display: flex; gap: clamp(16px, 2.4vw, 36px) }
+.hero { margin-top: clamp(28px, 6vw, 90px) }
+.hero .lead { margin-top: clamp(22px, 3vw, 44px) }
+.act { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 2.6vw, 40px) }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 28px; border: 0; background: var(--ink); color: var(--paper); font: 600 1em/1 "Instrument Sans", sans-serif; letter-spacing: -.015em; text-decoration: none; cursor: pointer; transition: transform .3s cubic-bezier(.2,1.3,.4,1) }
+.btn:hover { color: var(--paper) } .btn:active { transform: scale(.96) }
+.btn.quiet { background: none; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink) }
+
+/* the dot: a full stop, a play button, a full stop. Without JavaScript, and for people who asked for less motion, it simply sits in every place */
+.spot { display: inline-block; width: .19em; height: .19em; margin-left: .05em; border-radius: 50%; background: var(--hot) }
+.live .spot { background: none }
+#dot { position: fixed; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--hot); pointer-events: none; z-index: 5; display: none; will-change: transform }
+.live #dot { display: block }
+
+.film { position: relative; margin-top: clamp(40px, 6vw, 96px); margin-inline: calc(-1 * var(--side)); background: var(--ink) }
+.film video, .film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9 }
+.play { position: absolute; right: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 64px); width: clamp(72px, 8.6vw, 148px); aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer }
+.play .spot { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 }
+.play svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; fill: var(--ink); transition: transform .3s cubic-bezier(.2,1.3,.4,1) }
+.play:hover svg { transform: scale(1.12) } .play:active svg { transform: scale(.92) }
+.play svg path { transition: fill .12s } .live .play { box-shadow: inset 0 0 0 3px var(--hot) } .live .play:not(.here) path { fill: var(--hot) }
+.play .on, .play[aria-pressed=true] .off { display: none } .play[aria-pressed=true] .on { display: inline }
+
+.say { font-size: clamp(42px, 7.6vw, 132px); font-weight: 700; letter-spacing: -.045em; line-height: .98; max-width: 11em; text-wrap: balance }
+.wide { display: block; width: 100%; height: auto; margin-top: clamp(36px, 5vw, 80px) }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px clamp(28px, 6vw, 110px); margin-top: clamp(28px, 3.4vw, 56px) }
+
+.moves { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(28px, 3vw, 48px) clamp(14px, 1.6vw, 28px); margin-top: clamp(36px, 5vw, 80px) }
+.moves button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; overflow: hidden }
+.moves button::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgb(18 18 20 / .1) }
+.moves video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9 }
+.moves b { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; transition: background .2s, transform .35s cubic-bezier(.2,1.4,.4,1) }
+.moves b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.moves button:hover b { transform: scale(1.14) } .moves [aria-pressed=true] b { background: var(--hot); color: var(--ink) } .moves [aria-pressed=false] .wave { display: none } .moves [aria-pressed=true] .mute { display: none }
+.moves h3 { margin-top: 14px } .moves h3 a { text-decoration-color: #B9B6AE } .moves p { color: var(--soft) }
+
+.dark { background: var(--ink); color: var(--paper); padding-block: clamp(72px, 9vw, 150px); }
+.dark a:hover { color: var(--hot) } .dark p { color: #B9B7B1 }
+.table { position: relative; margin-top: clamp(36px, 5vw, 80px); margin-inline: calc(-1 * var(--side)) }
+.table .wide { margin: 0 }
+.table nav { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr) }
+.table a { text-indent: -999em; overflow: hidden; transition: box-shadow .2s } .table a:hover, .table a:focus-visible { box-shadow: inset 0 0 0 3px var(--hot); outline: 0 }
+
+.menu { display: block; width: calc(100% + 2 * var(--side)); height: 562px; margin: clamp(36px, 5vw, 80px) calc(-1 * var(--side)) 0; border: 0; box-shadow: 0 -1.5px var(--line), 0 1.5px var(--line) } @media (max-width: 700px) { .menu { height: 1122px } }
+
+.steps { display: none }
+@media (max-width: 700px) {           /* a phone: what is written inside the pictures is too small to read there, so it stands below them */
+  .steps { display: block; margin: 18px 0 0; padding-left: 1.2em; font-weight: 600 } .steps li::marker { color: var(--hot-ink) }
+  .table nav { position: static; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 0 20px; padding: 20px var(--side) 0 } .table a { text-indent: 0; padding: 9px 0; font-weight: 600; text-decoration-color: #5B5B60 }
+}
+
+.line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: clamp(32px, 4vw, 64px); padding: clamp(18px, 2vw, 30px) clamp(20px, 2.4vw, 40px); border-radius: 22px; background: var(--ink); color: var(--paper) }
+code { font: 500 .92em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: -.02em; overflow-wrap: anywhere }
+.line code span { display: inline-block } .line code { font-size: clamp(17px, 2.2vw, 36px); line-height: 1.3 }
+.line .btn { background: var(--hot); color: var(--ink) }
+details { border-top: 1.5px solid var(--line) } details:last-of-type { border-bottom: 1.5px solid var(--line) }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(18px, 1.7vw, 28px) 0; font-weight: 600; font-size: clamp(20px, 1.8vw, 30px); letter-spacing: -.025em; line-height: 1.2; cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--ink); transition: background .2s, transform .35s cubic-bezier(.2,1.4,.4,1) } [open] > summary::after { background: var(--hot); box-shadow: none; transform: scale(1.35) }
+details > div { padding: 0 0 clamp(22px, 2.2vw, 36px); display: grid; gap: 14px }
+details pre { padding: 18px 22px; border-radius: 14px; background: #E8E5DE; white-space: pre-wrap }
+.list { margin-top: clamp(32px, 4vw, 64px) }
+footer { margin-top: var(--gap); padding-bottom: 60px }
+footer .act { margin-bottom: clamp(60px, 9vw, 140px) }
+footer small { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 17px; color: var(--soft) }
+.quietly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 640px) { .top nav a:not(:last-child) { display: none } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+</style>
+</head>
+<body>
+<i id="dot" aria-hidden="true"></i>
+
+<header class="top">
+  <a href="#top">Motion Director</a>
+  <nav aria-label="On this page"><a href="#moves">Moves</a><a href="#install">Install</a><a href="#questions">Questions</a><a href="https://github.com/dev-bello/motion-design-director">GitHub</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Motion design for any&nbsp;AI<span class="spot"></span></h1>
+  <p class="lead">One sentence in, a finished film out. Motion Director is a free skill and MCP server for Claude, Codex, Cursor, Gemini and every other AI. It has the idea, finds the pictures, data, music and sounds, animates, renders, and checks its own work.</p>
+  <div class="act"><a class="btn" href="#install">Install it</a><a class="btn quiet" href="https://github.com/dev-bello/motion-design-director">See the code</a></div>
+  <div class="film">
+    <video src="media/a-dot-can.mp4" poster="media/a-dot-can.jpg" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="A dot can: one orange dot falls, stretches, hides, becomes a switch, a song, a price, a place and a crowd, fills the room and stops"></video>
+    <button class="play" aria-pressed="false"><span class="spot"></span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="off" d="M40 31v38l31-19z"/><path class="on" d="M35 33h11v34H35zM54 33h11v34H54z"/></svg><span class="quietly">Play from the start with sound</span></button>
+  </div>
+</section>
+
+<section id="bread">
+  <p class="lead">The whole brief for the next film was one sentence:</p>
+  <p class="say" style="margin-top:.35em">A short film that makes people stop throwing food away<span class="spot"></span></p>
+  <div class="film">
+    <video src="media/one-second.mp4" poster="media/one-second.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="One second: a loaf that is 3,500 years old, and the 11,574 meals households throw away every second"></video>
+    <button class="play" aria-pressed="false"><span class="spot"></span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="off" d="M40 31v38l31-19z"/><path class="on" d="M35 33h11v34H35zM54 33h11v34H54z"/></svg><span class="quietly">Play from the start with sound</span></button>
+  </div>
+  <div class="pair">
+    <p class="lead">Nobody told it what to show. It found the number, a free museum photo and 114 sounds, cut the loaf out, and lit it again.</p>
+    <p>The bread is real: about 3,500 years old, <a href="https://www.metmuseum.org/art/collection/search/548984">photographed by The Met</a>. The number comes from the <a href="https://www.unep.org/resources/publication/unep-food-waste-index-report-2024">UN Environment Programme</a>. No AI pictures, no template. <a href="https://github.com/dev-bello/motion-design-director/tree/main/examples/one-second">All of its code</a> is open.</p>
+  </div>
+  <video class="wide loop" src="media/making-of.mp4" poster="media/making-of.jpg" muted loop playsinline preload="none" width="1800" height="1120" aria-label="Six steps from a sentence to a film: the sentence, a checked number, a free picture, cut out, lit again, 114 sounds"></video>
+  <ol class="steps"><li>One sentence</li><li>A checked number</li><li>A free picture</li><li>Cut out</li><li>Lit again</li><li>114 sounds</li></ol>
+</section>
+
+<section id="moves">
+  <h2>Twelve moves to start from<span class="spot"></span></h2>
+  <p class="lead" style="margin-top:.9em">Small finished films, one idea each. Press one to hear it.</p>
+  <ul class="moves"></ul>
+</section>
+
+<section class="dark">
+  <h2>Everything motion design is<span class="spot"></span></h2>
+  <p class="lead" style="margin-top:.9em">27 chapters behind 24 squares. Press a square to read. Every rule says how sure it is: measured, seen, craft, or a guess.</p>
+  <div class="table"><video class="wide loop" src="media/twenty-four.mp4" poster="media/twenty-four.jpg" muted loop playsinline preload="none" width="1800" height="1200" aria-hidden="true"></video><nav aria-label="Chapters"></nav></div>
+</section>
+
+<section id="interface">
+  <h2>The same menu, twice<span class="spot"></span></h2>
+  <p class="lead" style="margin-top:.9em">UI animation is the same craft with a smaller budget. These are real: press both, choose Copy link, and change your mind halfway.</p>
+  <iframe class="menu" src="menu/" title="Two working share menus: one the way it usually comes out, one directed" loading="lazy"></iframe>
+  <p style="margin-top:1.4em">In the directed one the button becomes the menu, and the menu becomes the answer, right where your finger is. Plain CSS, no library. <a href="https://github.com/dev-bello/motion-design-director/tree/main/examples/menu">Read the code</a>.</p>
+</section>
+
+<section>
+  <h2>It checks its own work<span class="spot"></span></h2>
+  <p class="lead" style="margin-top:.9em">An AI has never seen its own film. So it takes it apart: frame by frame, movement by movement, sound by sound.</p>
+  <video class="wide loop" src="media/anatomy.mp4" poster="media/anatomy.jpg" muted loop playsinline preload="none" width="1800" height="1010" aria-label="The first film taken apart: frames, movement, sound, the name of each effect, and seven checks passed"></video>
+</section>
+
+<section id="install">
+  <h2>One line<span class="spot"></span></h2>
+  <p class="lead" style="margin-top:.9em">For about 80 AI agents: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and many more.</p>
+  <div class="line"><code>npx skills add <span>dev-bello/motion-design-director</span></code><button class="btn" data-copy="npx skills add dev-bello/motion-design-director">Copy</button></div>
+  <div class="list">
+    <details><summary>Claude Code, as a plugin</summary><div><pre><code>/plugin marketplace add dev-bello/motion-design-director
+/plugin install motion-director@dev-bello</code></pre></div></details>
+    <details><summary>The Claude app, without a terminal</summary><div><p>Download <a href="https://github.com/dev-bello/motion-design-director/raw/main/downloads/motion-director.zip">motion-director.zip</a> and do not unzip it. Open <a href="https://claude.ai/plugins">claude.ai/plugins</a>, choose Add, then Upload plugin. There it can direct, write and judge. Rendering a film needs your own computer.</p></div></details>
+    <details><summary>Any app that speaks MCP</summary><div><pre><code>{ "mcpServers": { "motion-director": { "command": "npx", "args": ["-y", "https://github.com/dev-bello/motion-design-director/releases/download/v2.0.1/motion-director.tgz"] } } }</code></pre><p>MCP is a common plug between AI apps and tools. This one adds 13 tools: find and take material, cut out, describe a sound, start a film, look at it, render it, check it, and read the library.</p></div></details>
+    <details><summary>ChatGPT, Gemini, or any other chat</summary><div><p>Attach <a href="https://github.com/dev-bello/motion-design-director/raw/main/downloads/motion-director-any-ai.md">this one file</a>. It holds the whole library. You get the idea, the timing, the sound list and the finished page as code.</p></div></details>
+    <details><summary>What your computer needs to render</summary><div><p>Node.js 22 or newer, Python 3, ffmpeg, and Chrome, Edge or Brave. No packages, no keys, no accounts, and nothing is uploaded. Built and tested on a Mac. Windows and Linux should work and have not been tried yet.</p></div></details>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Questions<span class="spot"></span></h2>
+  <div class="list">
+    <details><summary>Can an AI like Claude or ChatGPT make motion graphics?</summary><div><p>Yes. The AI writes the film as code and your own computer renders it to video, with motion blur and sound. In a chat without a computer it gives you the idea, the timing, the sound list and the finished page.</p></div></details>
+    <details><summary>Does it use an AI video generator?</summary><div><p>No. Text stays sharp, numbers stay right, your logo stays your logo, and one word can be changed without making the film again.</p></div></details>
+    <details><summary>Do I need After Effects, or to know how to code?</summary><div><p>No. You talk, it makes the film. If you already use After Effects, DaVinci Resolve, Remotion, GSAP, Motion or CSS, it gives you the timing and curves for that tool.</p></div></details>
+    <details><summary>Can it do UI animation too?</summary><div><p>Yes: menus, sheets, page transitions, loading and small reactions, in your own code, with a calm version for people who asked for less motion.</p></div></details>
+    <details><summary>Is it free? May I sell what I make?</summary><div><p>Yes and yes. MIT licence. It only finds pictures and music whose licences allow commercial use, and writes the credits. You need your own AI, and that may cost something.</p></div></details>
+    <details><summary>What can it not do?</summary><div><p>It cannot hear: it measures sound, so use your ears before you publish. It checks for faults, not for taste. Free modern footage is rare without your own free Pexels key. Real 3D and acting characters need other tools.</p></div></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Now say one sentence<span class="spot"></span></h2>
+  <div class="act"><a class="btn" href="https://github.com/dev-bello/motion-design-director">Get it on GitHub</a></div>
+  <small><span>MIT licence</span><a href="https://github.com/dev-bello/motion-design-director/blob/main/CREDITS.md">Credits</a><a href="llms.txt">For AI programs</a><span>Independent. Not made or endorsed by Anthropic, OpenAI, Google or Cursor.</span></small>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same menu, twice</title>
+<link rel="stylesheet" href="menu.css">
+<main class="twice">
+  <section class="side"><h2>By default</h2>
+    <div class="box usual"><button class="main" aria-expanded="false" aria-controls="a">Share</button><ul id="a"><li><button class="item">Copy link</button></li><li><button class="item">Message</button></li><li><button class="item">Mail</button></li><li><button class="item">More</button></li></ul></div>
+    <div class="toast">Link copied!</div>
+  </section>
+  <section class="side"><h2>Directed</h2>
+    <div class="box share"><div class="panel"><button class="main" aria-expanded="false" aria-controls="b"><span class="label">Share</span><span class="done" aria-hidden="true"><b><svg viewBox="0 0 28 28"><path d="M5 14.5l6.2 6L23 8"/></svg>Copied</b></span></button>
+      <ul id="b"><li><button class="item" style="--i:0">Copy link</button></li><li><button class="item" style="--i:1">Message</button></li><li><button class="item" style="--i:2">Mail</button></li><li><button class="item" style="--i:3">More</button></li></ul></div></div>
+  </section>
+</main>
+<p class="status" role="status"></p>
+<script src="menu.js"></script>
+</html>
