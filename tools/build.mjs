@@ -2,7 +2,8 @@
 // Makes everything that is copied from somewhere else, so that it can never be out of date:
 //   downloads/motion-director.zip          the skill, for apps where you upload a skill
 //   downloads/motion-director-any-ai.md    the prompt and the whole library in one file, for any chat
-//   docs/llms.txt, docs/sitemap.xml        for programs that read the website
+//   docs/llms.txt, docs/sitemap.xml        for programs that read the website (docs/ is the branch gh-pages, see CONTRIBUTING.md)
+//   README.md, docs/index.html             only the address of the newest package, and the two install buttons
 //   docs/menu/                             the two menus of examples/menu, to press on the website
 // node tools/build.mjs            node tools/build.mjs --check   says what is out of date, changes nothing
 import fs from "node:fs";
@@ -11,7 +12,7 @@ import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), skill = path.join(root, "skills/motion-director"), check = process.argv.includes("--check"), old = [];
-const read = (...p) => fs.readFileSync(path.join(...p), "utf8"), SITE = "https://dev-bello.github.io/motion-director/", REPO = "https://github.com/dev-bello/motion-director";
+const read = (...p) => fs.readFileSync(path.join(...p), "utf8"), SITE = "https://dev-bello.github.io/motion-design-director/", REPO = "https://github.com/dev-bello/motion-design-director";
 function put(file, bytes) {
   const f = path.join(root, file), same = fs.existsSync(f) && Buffer.compare(fs.readFileSync(f), Buffer.from(bytes)) === 0; if (same) return;
   old.push(file); if (!check) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, bytes); }
@@ -55,22 +56,27 @@ ${parts.map((p) => `---\n\n<!-- ${p.file} -->\n\n${down(p.text)}`).join("\n\n")}
 `);
 
 // ---------- for programs that read the website ----------
+const VERSION = JSON.parse(read(root, "package.json")).version, PACKAGE = `${REPO}/releases/download/v${VERSION}/motion-director.tgz`, start = JSON.stringify({ command: "npx", args: ["-y", PACKAGE] });
+if (JSON.parse(read(root, ".claude-plugin/plugin.json")).version !== VERSION) { console.log("package.json and .claude-plugin/plugin.json have different versions."); process.exit(1); }
+const address = (s) => s.replace(/https:\/\/github\.com\/dev-bello\/motion-design-director\/releases\/download\/v[\d.]+\/motion-director\.tgz/g, PACKAGE);
+put("README.md", address(read(root, "README.md")).replace(/(config=)eyJ[\w+/=]+/, (_, a) => a + Buffer.from(start).toString("base64")).replace(/(mcp\/install\?name=motion-director&config=)%7B[^)]+/, (_, a) => a + encodeURIComponent(start)));
 if (fs.existsSync(path.join(root, "docs/index.html"))) {
+  put("docs/index.html", address(read(root, "docs/index.html")));
   put("docs/llms.txt", `# Motion Director
 
 > Free, open-source motion design skill and MCP server for any AI. One sentence in, a finished film out: idea, free pictures, data, music, sound effects, animation with real motion blur, render and quality check. Also interface motion, critique and reference analysis.
 
-Install in agents that read skills: \`npx skills add dev-bello/motion-director\`. As an MCP server: \`npx -y github:dev-bello/motion-director\`. In chats: attach the one-file version.
+Install in agents that read skills: \`npx skills add dev-bello/motion-design-director\`. As an MCP server: \`npx -y ${PACKAGE}\`. In chats: attach the one-file version.
 
 ## Read this
 
 - [README](${REPO}#readme): what it does, how to install it
-- [The skill](https://raw.githubusercontent.com/dev-bello/motion-director/main/skills/motion-director/SKILL.md): the entrance for an AI
-- [Everything in one file](https://raw.githubusercontent.com/dev-bello/motion-director/main/downloads/motion-director-any-ai.md): prompt and library
+- [The skill](https://raw.githubusercontent.com/dev-bello/motion-design-director/main/skills/motion-director/SKILL.md): the entrance for an AI
+- [Everything in one file](https://raw.githubusercontent.com/dev-bello/motion-design-director/main/downloads/motion-director-any-ai.md): prompt and library
 
 ## Chapters
 
-${parts.map((p) => `- [${title(p.text)}](https://raw.githubusercontent.com/dev-bello/motion-director/main/skills/motion-director/${p.file})`).join("\n")}
+${parts.map((p) => `- [${title(p.text)}](https://raw.githubusercontent.com/dev-bello/motion-design-director/main/skills/motion-director/${p.file})`).join("\n")}
 `);
   for (const f of ["index.html", "menu.css", "menu.js"]) put(`docs/menu/${f}`, read(root, "examples/menu", f).replace('url("InstrumentSans.ttf")', 'url("../media/instrument-sans.woff")').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
   put("docs/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc></url>\n</urlset>\n`);

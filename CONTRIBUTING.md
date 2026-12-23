@@ -4,7 +4,7 @@ Thank you. The most useful things, easiest first:
 
 | You have | Do this |
 |---|---|
-| **Five minutes** | Say one sentence to it and [show what came out](https://github.com/dev-bello/motion-director/issues), good or bad. Bad is more useful |
+| **Five minutes** | Say one sentence to it and [show what came out](https://github.com/dev-bello/motion-design-director/issues), good or bad. Bad is more useful |
 | **Windows or Linux** | Try it and say what broke. It was built on a Mac |
 | **A film you love** | Take it apart with [`analyse-reference.md`](skills/motion-director/workflows/analyse-reference.md) and send the notes. Links and numbers only, never the film |
 | **A film that breaks a rule and is good** | Send that first. A counterexample is worth more than a tenth example |
@@ -46,3 +46,20 @@ node tools/build.mjs
 ```
 
 The last line makes the files in `downloads/` and says when a number in the README is no longer true. How the folders fit together is in [`AGENTS.md`](AGENTS.md).
+
+## The website and the pictures
+
+They live on their own branch, `gh-pages`, so that installing the skill does not download films. To work on them, put that branch into the folder `docs/`:
+
+```bash
+git worktree add docs gh-pages
+node tools/build.mjs                       # also refreshes docs/llms.txt, docs/sitemap.xml and docs/menu/
+```
+
+Commit there and push `gh-pages`: the site is online a minute later. Main ignores the folder.
+
+## A new version
+
+1. Change the version in `package.json` and `.claude-plugin/plugin.json`.
+2. `node tools/build.mjs` writes the new address into the README, the website and both install buttons.
+3. `npm pack`, rename the file to `motion-director.tgz`, and attach it to a release called `v` and the version, together with the two files in `downloads/`.

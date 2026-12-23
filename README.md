@@ -1,4 +1,4 @@
-<a href="https://dev-bello.github.io/motion-director/"><img src="docs/media/a-dot-can.webp" width="100%" alt="A motion design film made by an AI with Motion Director. One orange dot falls onto the word fall, stretches into a button, hides in the letter i, becomes a switch, a song, a price, a place on a map and one face in a crowd, then fills the room and stops."></a>
+<a href="https://dev-bello.github.io/motion-design-director/"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/a-dot-can.webp" width="100%" alt="A motion design film made by an AI with Motion Director. One orange dot falls onto the word fall, stretches into a button, hides in the letter i, becomes a switch, a song, a price, a place on a map and one face in a crowd, then fills the room and stops."></a>
 
 <div align="center">
 
@@ -14,7 +14,7 @@ It has the idea, finds the pictures, data, music and sounds, animates, renders, 
 [![No keys, no accounts](https://img.shields.io/badge/keys_and_accounts-none-FF4B1F?style=flat-square&labelColor=121214)](#-what-it-finds-by-itself)
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF4B1F?style=flat-square&labelColor=121214)](LICENSE)
 
-**[▶ Watch with sound](https://dev-bello.github.io/motion-director/)** &nbsp;·&nbsp; [See it in action](#-see-it-in-action) &nbsp;·&nbsp; [Install](#-install) &nbsp;·&nbsp; [What to say](#-what-to-say) &nbsp;·&nbsp; [Questions](#-questions)
+**[▶ Watch with sound](https://dev-bello.github.io/motion-design-director/)** &nbsp;·&nbsp; [See it in action](#-see-it-in-action) &nbsp;·&nbsp; [Install](#-install) &nbsp;·&nbsp; [What to say](#-what-to-say) &nbsp;·&nbsp; [Questions](#-questions)
 
 </div>
 
@@ -26,11 +26,11 @@ The whole brief was one sentence:
 
 > **A short film that makes people stop throwing food away.**
 
-<a href="https://dev-bello.github.io/motion-director/#bread"><img src="docs/media/one-second.webp" width="100%" alt="The finished film. A crust that looks like the surface of a planet: This is not Mars. A lamp goes on: It's bread. The years run from 1490 BC to 2026: Nobody threw it away. Then: We throw away a billion meals a day. In exactly one second 11,574 loaves fall into the picture. Too old to eat. Yours isn't."></a>
+<a href="https://dev-bello.github.io/motion-design-director/#bread"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/one-second.webp" width="100%" alt="The finished film. A crust that looks like the surface of a planet: This is not Mars. A lamp goes on: It's bread. The years run from 1490 BC to 2026: Nobody threw it away. Then: We throw away a billion meals a day. In exactly one second 11,574 loaves fall into the picture. Too old to eat. Yours isn't."></a>
 
 Nobody told it what to show. This is what it did with the sentence, by itself:
 
-<img src="docs/media/making-of.webp" width="100%" alt="Six steps from one sentence to a film: the sentence is typed; a billion meals a day from the UN Environment Programme is worked out as 11,574 a second; four free museum photos are found and one is chosen; the loaf is cut out of its background; a lamp moves around it and lights it from every side; 114 sounds are placed on the timeline.">
+<img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/making-of.webp" width="100%" alt="Six steps from one sentence to a film: the sentence is typed; a billion meals a day from the UN Environment Programme is worked out as 11,574 a second; four free museum photos are found and one is chosen; the loaf is cut out of its background; a lamp moves around it and lights it from every side; 114 sounds are placed on the timeline.">
 
 The bread is real: about 3,500 years old, [photographed by The Met](https://www.metmuseum.org/art/collection/search/548984), free for any use. The number is from the [United Nations](https://www.unep.org/resources/publication/unep-food-waste-index-report-2024). No AI pictures, no template, no paid library. [All of its code](examples/one-second) is here.
 
@@ -42,24 +42,24 @@ Small finished films with sound, one idea in one file. Say what should be in the
 
 <table>
 <tr>
-<td width="33%"><a href="skills/motion-director/kit/moves/match.html"><img src="docs/media/moves/match.webp" alt="Match cut animation: a circle in the same spot is a coffee, a wheel, a record and a moon"></a><br><b>Match cut</b><br><sub>One circle, one whole day.</sub></td>
-<td width="33%"><a href="skills/motion-director/kit/moves/through.html"><img src="docs/media/moves/through.webp" alt="Kinetic typography transition: the camera flies through the letter o into the next scene"></a><br><b>Through the letter</b><br><sub>The next scene was already inside.</sub></td>
-<td width="33%"><a href="skills/motion-director/kit/moves/freeze.html"><img src="docs/media/moves/freeze.webp" alt="3D freeze frame: flying cards stop in the air while the camera moves around one red card"></a><br><b>Freeze</b><br><sub>Time stops. The camera does not.</sub></td>
+<td width="33%"><a href="skills/motion-director/kit/moves/match.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/match.webp" alt="Match cut animation: a circle in the same spot is a coffee, a wheel, a record and a moon"></a><br><b>Match cut</b><br><sub>One circle, one whole day.</sub></td>
+<td width="33%"><a href="skills/motion-director/kit/moves/through.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/through.webp" alt="Kinetic typography transition: the camera flies through the letter o into the next scene"></a><br><b>Through the letter</b><br><sub>The next scene was already inside.</sub></td>
+<td width="33%"><a href="skills/motion-director/kit/moves/freeze.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/freeze.webp" alt="3D freeze frame: flying cards stop in the air while the camera moves around one red card"></a><br><b>Freeze</b><br><sub>Time stops. The camera does not.</sub></td>
 </tr>
 <tr>
-<td><a href="skills/motion-director/kit/moves/pullback.html"><img src="docs/media/moves/pullback.webp" alt="Pull back animation: from a woman reading at a window to the building, the city, and the full stop of a sentence"></a><br><b>Pull back</b><br><sub>A window, a city, a full stop.</sub></td>
-<td><a href="skills/motion-director/kit/moves/become.html"><img src="docs/media/moves/become.webp" alt="UI animation: a send button becomes its own progress and then its own receipt"></a><br><b>Become</b><br><sub>A button turns into its result.</sub></td>
-<td><a href="skills/motion-director/kit/moves/people.html"><img src="docs/media/moves/people.webp" alt="Animated chart: 800 dots are a crowd, then a bar chart, then one single person"></a><br><b>People</b><br><sub>Every dot is somebody.</sub></td>
+<td><a href="skills/motion-director/kit/moves/pullback.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/pullback.webp" alt="Pull back animation: from a woman reading at a window to the building, the city, and the full stop of a sentence"></a><br><b>Pull back</b><br><sub>A window, a city, a full stop.</sub></td>
+<td><a href="skills/motion-director/kit/moves/become.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/become.webp" alt="UI animation: a send button becomes its own progress and then its own receipt"></a><br><b>Become</b><br><sub>A button turns into its result.</sub></td>
+<td><a href="skills/motion-director/kit/moves/people.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/people.webp" alt="Animated chart: 800 dots are a crowd, then a bar chart, then one single person"></a><br><b>People</b><br><sub>Every dot is somebody.</sub></td>
 </tr>
 <tr>
-<td><a href="skills/motion-director/kit/moves/glass.html"><img src="docs/media/moves/glass.webp" alt="Liquid glass animation: a lens slides over the words morning, noon, evening and night while the light changes"></a><br><b>Glass</b><br><sub>It bends what is behind it.</sub></td>
-<td><a href="skills/motion-director/kit/moves/speak.html"><img src="docs/media/moves/speak.webp" alt="Kinetic typography: a sentence builds at the speed of speech, then one word fills the screen"></a><br><b>Speak</b><br><sub>Words at the speed of speech.</sub></td>
-<td><a href="skills/motion-director/kit/moves/focus.html"><img src="docs/media/moves/focus.webp" alt="Depth of field animation: the focus walks from one floating app card to the next"></a><br><b>Focus</b><br><sub>The lens does the pointing.</sub></td>
+<td><a href="skills/motion-director/kit/moves/glass.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/glass.webp" alt="Liquid glass animation: a lens slides over the words morning, noon, evening and night while the light changes"></a><br><b>Glass</b><br><sub>It bends what is behind it.</sub></td>
+<td><a href="skills/motion-director/kit/moves/speak.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/speak.webp" alt="Kinetic typography: a sentence builds at the speed of speech, then one word fills the screen"></a><br><b>Speak</b><br><sub>Words at the speed of speech.</sub></td>
+<td><a href="skills/motion-director/kit/moves/focus.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/focus.webp" alt="Depth of field animation: the focus walks from one floating app card to the next"></a><br><b>Focus</b><br><sub>The lens does the pointing.</sub></td>
 </tr>
 <tr>
-<td><a href="skills/motion-director/kit/moves/hundred.html"><img src="docs/media/moves/hundred.webp" alt="Animated map: one hundred dots leave the world map and form a square, 18 of them light up"></a><br><b>A hundred of us</b><br><sub>A map becomes a number.</sub></td>
-<td><a href="skills/motion-director/kit/moves/mark.html"><img src="docs/media/moves/mark.webp" alt="Logo animation: two half circles roll towards each other and become the logo"></a><br><b>The mark</b><br><sub>A logo that explains itself.</sub></td>
-<td><a href="skills/motion-director/kit/moves/scale.html"><img src="docs/media/moves/scale.webp" alt="Animated line chart: solar power grows out of the top of the chart and the scale opens to hold it"></a><br><b>The scale opens</b><br><sub>The chart cannot hold it.</sub></td>
+<td><a href="skills/motion-director/kit/moves/hundred.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/hundred.webp" alt="Animated map: one hundred dots leave the world map and form a square, 18 of them light up"></a><br><b>A hundred of us</b><br><sub>A map becomes a number.</sub></td>
+<td><a href="skills/motion-director/kit/moves/mark.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/mark.webp" alt="Logo animation: two half circles roll towards each other and become the logo"></a><br><b>The mark</b><br><sub>A logo that explains itself.</sub></td>
+<td><a href="skills/motion-director/kit/moves/scale.html"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/moves/scale.webp" alt="Animated line chart: solar power grows out of the top of the chart and the scale opens to hold it"></a><br><b>The scale opens</b><br><sub>The chart cannot hold it.</sub></td>
 </tr>
 </table>
 
@@ -67,7 +67,7 @@ Small finished films with sound, one idea in one file. Say what should be in the
 
 ## 🎛️ Everything motion design is
 
-<img src="docs/media/twenty-four.webp" width="100%" alt="The 24 parts of motion design, each shown by the same orange dot: timing, curves, weight, wind-up, follow-through, arcs, becoming, match cut, order, rhythm, camera, focus, depth, light, type, data, sound, colour, reveal, loop, crowds, glass, interface and stillness.">
+<img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/twenty-four.webp" width="100%" alt="The 24 parts of motion design, each shown by the same orange dot: timing, curves, weight, wind-up, follow-through, arcs, becoming, match cut, order, rhythm, camera, focus, depth, light, type, data, sound, colour, reveal, loop, crowds, glass, interface and stillness.">
 
 <div align="center">
 
@@ -83,9 +83,9 @@ Small finished films with sound, one idea in one file. Say what should be in the
 
 The same menu, twice. Left, the way it usually comes out. Right, directed.
 
-<a href="https://dev-bello.github.io/motion-director/#interface"><img src="docs/media/menu.webp" width="100%" alt="UI animation, before and after. Left, by default: the menu fades in below the button, and a message appears at the bottom of the screen, far from the finger. Right, directed: the share button itself opens into the menu, closes again, and says Copied, right where the finger is."></a>
+<a href="https://dev-bello.github.io/motion-design-director/#interface"><img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/menu.webp" width="100%" alt="UI animation, before and after. Left, by default: the menu fades in below the button, and a message appears at the bottom of the screen, far from the finger. Right, directed: the share button itself opens into the menu, closes again, and says Copied, right where the finger is."></a>
 
-The button becomes the menu, and the menu becomes the answer, right where your finger is. You can turn it around in the middle, it works with a keyboard, and it is plain CSS. **[Press them both](https://dev-bello.github.io/motion-director/#interface)** or [read the code](examples/menu).
+The button becomes the menu, and the menu becomes the answer, right where your finger is. You can turn it around in the middle, it works with a keyboard, and it is plain CSS. **[Press them both](https://dev-bello.github.io/motion-design-director/#interface)** or [read the code](examples/menu).
 
 <br>
 
@@ -93,7 +93,7 @@ The button becomes the menu, and the menu becomes the answer, right where your f
 
 It never saw its film. So it takes it apart: frame by frame, movement by movement, sound by sound.
 
-<img src="docs/media/anatomy.webp" width="100%" alt="The first film taken apart: eight frames, a graph of how much moves, the sound wave with the name of every sound effect, and seven checks passed with 0 to fix.">
+<img src="https://raw.githubusercontent.com/dev-bello/motion-design-director/gh-pages/media/anatomy.webp" width="100%" alt="The first film taken apart: eight frames, a graph of how much moves, the sound wave with the name of every sound effect, and seven checks passed with 0 to fix.">
 
 ```text
 $ python3 doctor.py a-dot-can.mp4
@@ -114,17 +114,17 @@ $ python3 doctor.py a-dot-can.mp4
 **One line, for about 80 AI agents:** Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and many more.
 
 ```bash
-npx skills add dev-bello/motion-director
+npx skills add dev-bello/motion-design-director
 ```
 
-[![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-121214?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=motion-director&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjpkZXYtYmVsbG8vbW90aW9uLWRpcmVjdG9yIl19)
-[![Add to VS Code](https://img.shields.io/badge/Add_to-VS_Code-121214?style=for-the-badge&logo=githubcopilot&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=motion-director&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Adev-bello%2Fmotion-director%22%5D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-121214?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=motion-director&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImh0dHBzOi8vZ2l0aHViLmNvbS9kZXYtYmVsbG8vbW90aW9uLWRlc2lnbi1kaXJlY3Rvci9yZWxlYXNlcy9kb3dubG9hZC92Mi4wLjEvbW90aW9uLWRpcmVjdG9yLnRneiJdfQ==)
+[![Add to VS Code](https://img.shields.io/badge/Add_to-VS_Code-121214?style=for-the-badge&logo=githubcopilot&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=motion-director&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22https%3A%2F%2Fgithub.com%2Fdev-bello%2Fmotion-design-director%2Freleases%2Fdownload%2Fv2.0.1%2Fmotion-director.tgz%22%5D%7D)
 
 <details>
 <summary><b>Claude Code</b>, as a plugin</summary><br>
 
 ```text
-/plugin marketplace add dev-bello/motion-director
+/plugin marketplace add dev-bello/motion-design-director
 /plugin install motion-director@dev-bello
 ```
 
@@ -134,7 +134,7 @@ Then just ask for something that moves. To be sure it is used, start with `/moti
 <details>
 <summary><b>The Claude app</b> (web, desktop), without a terminal</summary><br>
 
-1. Download **[motion-director.zip](https://github.com/dev-bello/motion-director/raw/main/downloads/motion-director.zip)**. Do not unzip it.
+1. Download **[motion-director.zip](https://github.com/dev-bello/motion-design-director/raw/main/downloads/motion-director.zip)**. Do not unzip it.
 2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add**, then **Upload plugin**, and give it the zip. In the older menu it is *Customize → Skills → + → Create skill → Upload a skill*.
 3. If it asks: *code execution and file creation* must be on, under Settings → Capabilities.
 
@@ -145,10 +145,10 @@ There it can direct, write and judge. Rendering a film needs a computer with the
 <summary><b>Any app that speaks MCP</b> (Claude Desktop, Cursor, Windsurf, VS Code, Codex …)</summary><br>
 
 ```json
-{ "mcpServers": { "motion-director": { "command": "npx", "args": ["-y", "github:dev-bello/motion-director"] } } }
+{ "mcpServers": { "motion-director": { "command": "npx", "args": ["-y", "https://github.com/dev-bello/motion-design-director/releases/download/v2.0.1/motion-director.tgz"] } } }
 ```
 
-In Claude Code: `claude mcp add motion-director -- npx -y github:dev-bello/motion-director`
+In Claude Code: `claude mcp add motion-director -- npx -y https://github.com/dev-bello/motion-design-director/releases/download/v2.0.1/motion-director.tgz`
 
 MCP is a common plug between AI apps and tools. This one gives your AI 13 tools: find and take material, cut out, describe a sound, start a film, look at it, render it, check it, and read the library.
 </details>
@@ -156,7 +156,7 @@ MCP is a common plug between AI apps and tools. This one gives your AI 13 tools:
 <details>
 <summary><b>ChatGPT, Gemini, Grok, DeepSeek, or any other chat</b></summary><br>
 
-Download **[motion-director-any-ai.md](https://github.com/dev-bello/motion-director/raw/main/downloads/motion-director-any-ai.md)** and attach it to a chat. It is the whole library in one file. You get the idea, the timing, the sound list and the finished page as code.
+Download **[motion-director-any-ai.md](https://github.com/dev-bello/motion-design-director/raw/main/downloads/motion-director-any-ai.md)** and attach it to a chat. It is the whole library in one file. You get the idea, the timing, the sound list and the finished page as code.
 </details>
 
 <details>
@@ -170,7 +170,7 @@ winget install OpenJS.NodeJS Python.Python.3.13 Gyan.FFmpeg              # Windo
 sudo apt install nodejs python3 ffmpeg chromium                          # Linux: check that node is 22 or newer
 ```
 
-Built and tested on a Mac. Windows and Linux should work and have not been tried: [tell me](https://github.com/dev-bello/motion-director/issues) what happens.
+Built and tested on a Mac. Windows and Linux should work and have not been tried: [tell me](https://github.com/dev-bello/motion-design-director/issues) what happens.
 </details>
 
 <br>

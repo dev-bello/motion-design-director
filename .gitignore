@@ -12,8 +12,7 @@ work/
 *.mov
 *.webm
 *.wav
-# our own films on the website
-!docs/media/*.mp4
-!docs/media/moves/*.mp4
+# the website: a branch of its own (git worktree add docs gh-pages)
+/docs/
 
 .DS_Store

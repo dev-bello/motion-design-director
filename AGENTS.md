@@ -22,7 +22,7 @@ Read [`skills/motion-director/SKILL.md`](skills/motion-director/SKILL.md) and fo
 | `skills/motion-director/scripts/` | the Python tools |
 | `mcp/server.mjs` | the MCP server and the short command |
 | `examples/` | two films, a menu, and the moving pictures of the README, all with source |
-| `docs/` | the website. `docs/media/` holds the finished pictures and films |
+| branch `gh-pages` | the website, its films, and the pictures of the README. See `CONTRIBUTING.md` |
 | `tests/` | known answers. Run them after every change |
 | `tools/build.mjs` | makes `downloads/`, `docs/menu/`, `docs/llms.txt` and `docs/sitemap.xml`. Never edit those by hand |
 

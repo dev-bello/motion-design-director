@@ -8,7 +8,7 @@
 | [`readme/`](readme) | the moving pictures in the README, and the cover | they are small films too |
 | [`remotion-tests/`](remotion-tests) | the first tests, for people who work in React | nine small pieces in Remotion |
 
-Watch the two films with sound: **[dev-bello.github.io/motion-director](https://dev-bello.github.io/motion-director/)**
+Watch the two films with sound: **[dev-bello.github.io/motion-design-director](https://dev-bello.github.io/motion-design-director/)**
 
 Make one of them yourself. It takes a few minutes on a laptop:
 
