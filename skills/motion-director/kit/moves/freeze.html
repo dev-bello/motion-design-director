@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Time stops, the camera doesn't</title>
+<!-- TIME STOPS, THE CAMERA DOESN'T. Everything is flying, then everything hangs in the air while we walk around it.
+     Use it once in a film, on the moment you want remembered: the peak, the before and after, the one that matters.
+     What makes it work: two clocks. The world's clock runs down to a stop in a quarter of a second, the camera's never does.
+     The stillness is only visible because something still moves. Cards pass wide of the hero near the lens, so nothing blocks it. Then one thing keeps its light, and time lets go.
+     Don't: freeze and hold the camera too. That is a paused video. -->
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js"; import { clamp, during, ease, hash, mix, spring, wander } from "/kit/motion.js";
+const family = `"Helvetica Neue", Inter, Arial, sans-serif`, INK = "#0F1014", HOT = "#FF4B1F", N = 54, T = { stop: 1.35, go: 3.7 };
+// the world's own clock: normal speed, a quick brake, a crawl, then away again
+const world = (() => { const rate = (t) => (t < T.stop ? 1 : t < T.go ? 1 - 0.985 * during(t, T.stop, 0.28, ease.camera) : 0.015 + 1.6 * during(t, T.go, 0.35, ease.camera)), sum = [0]; for (let i = 1; i <= 6000; i++) sum[i] = sum[i - 1] + rate((i - 0.5) / 1000) / 1000; return (t) => { const x = clamp(t, 0, 5.999) * 1000, i = Math.floor(x); return mix(sum[i], sum[i + 1], x - i); }; })();
+film({ width: 1920, height: 1080, fps: 60, seconds: 5, ground: INK, samples: 24,
+  cues: [{ at: 0.1, file: "whoosh-deep", gain: -10 }, { at: T.stop + 0.05, file: "rise-short", gain: -10 }, { at: T.stop + 0.12, file: "glass", gain: -8 }, { at: T.stop + 0.14, file: "land-stone", gain: -9 }, { at: T.go + 0.3, file: "whoosh-deep", gain: -5 }],
+  draw(s, t) {
+    const looks = [["#F4F2EE", 0], ["#E4E1DA", 1], ["#2B2D35", 2], ["#F4F2EE", 3], ["#3A3D47", 4]]; looks.forEach(([color, k]) => s.card("c" + k, 380, 500, (c) => { c.translate(10, 10); box(c, 0, 0, 360, 480, 40).fillStyle = color; c.fill(); const soft = k === 2 || k === 4 ? "#FFFFFF22" : "#12121218"; if (k === 0 || k === 4) { box(c, 34, 34, 292, 250, 24).fillStyle = soft; c.fill(); for (let i = 0; i < 3; i++) { box(c, 34, 318 + i * 44, 292 - i * 70, 22, 11).fillStyle = soft; c.fill(); } } else if (k === 1 || k === 2) { dot(c, 180, 190, 96).fillStyle = soft; c.fill(); box(c, 70, 350, 220, 56, 28).fillStyle = soft; c.fill(); } else for (let i = 0; i < 5; i++) { box(c, 40 + i * 60, 420 - 260 * hash(i, 4), 38, 260 * hash(i, 4), 19).fillStyle = soft; c.fill(); } }));
+    s.card("hero", 380, 500, (c) => { c.translate(10, 10); box(c, 0, 0, 360, 480, 40).fillStyle = HOT; c.fill(); dot(c, 180, 200, 92).fillStyle = "#FFFFFF"; c.fill(); c.strokeStyle = HOT; c.lineWidth = 22; c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(138, 202); c.lineTo(168, 232); c.lineTo(224, 170); c.stroke(); box(c, 80, 356, 200, 52, 26).fillStyle = "#FFFFFF55"; c.fill(); });
+    const w = world(t), still = during(t, T.stop, 0.3, ease.camera) - during(t, T.go, 0.35, ease.camera), walk = -34 + 92 * during(t, T.stop - 0.5, 3.4, ease.camera), a = (walk * Math.PI) / 180, far = 260;
+    s.camera({ ry: walk * 0.72, x: 1050 * Math.sin(a * 0.72), z: 1050 * (Math.cos(a * 0.72) - 1) + far * (1 - still), rx: -4, y: 20, lens: 46, focus: 0, aperture: 34 });
+    const all = []; for (let i = 0; i < N; i++) { const lane = hash(i, 1) * 6.2832, r = 330 + 720 * hash(i, 2), speed = 900 + 700 * hash(i, 3), z = ((hash(i, 4) * 4200 + w * speed) % 4200) - 3000; const wide = r + 560 * clamp((z + 700) / 900); all.push({ name: "c" + (i % 5), x: 960 + Math.cos(lane) * wide * 1.25, y: 540 + Math.sin(lane) * wide * 0.72, z, rx: 40 * wander(w * 0.8 + i, 5), ry: 60 * wander(w * 0.7 + i * 2, 6), rz: 50 * wander(w * 0.6 + i * 3, 7), alpha: clamp((z + 3000) / 500) * clamp((1200 - z) / 200), tint: INK, tintBy: 0.62 * still }); }
+    const p = clamp(w / world(T.stop)), out = Math.max(0, w - world(T.go)); all.push({ name: "hero", x: 960 + 320 * (1 - p) - 200 * out, y: 540 - 260 * (1 - p), z: -1900 * (1 - p) + 2300 * out, rx: 26 * (1 - p), ry: -70 * (1 - p) - 10, rz: 24 * (1 - p) - 7, scale: 1.06, alpha: 1 });
+    all.sort((a, b) => a.z - b.z).forEach(({ name, ...o }) => s.put(name, o));
+  } });
+</script></html>

@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Known answers: a lamp over a cut-out picture</title>
+<!-- three times the same even grey disc: lit from the left, lit from the right, not lit at all -->
+<script type="module">
+import { film } from "/kit/stage.js";
+film({ width: 800, height: 450, fps: 30, seconds: 1, ground: "#000000", samples: 1,
+  load(s) { const c = new OffscreenCanvas(400, 400), x = c.getContext("2d"); x.fillStyle = "#808080"; x.beginPath(); x.arc(200, 200, 198, 0, 7); x.fill(); s.relief("disc", c, { w: 200 }); },
+  draw(s) { [180, 0, null].forEach((from, i) => s.put("disc", { x: 120 + 240 * i, y: 120, lamp: from === null ? undefined : { from, height: 30, dark: 0.1, power: 1.2 } })); } });
+</script></html>

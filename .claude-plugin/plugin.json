@@ -1,0 +1,10 @@
+{
+  "name": "motion-director",
+  "version": "2.0.0",
+  "description": "Motion design director for any AI: one sentence in, a finished film out. Finds pictures, data, music and sounds by itself, with free licences.",
+  "author": { "name": "dev-bello", "url": "https://github.com/dev-bello" },
+  "homepage": "https://dev-bello.github.io/motion-director/",
+  "repository": "https://github.com/dev-bello/motion-director",
+  "license": "MIT",
+  "keywords": ["motion-design", "motion-graphics", "ui-animation", "kinetic-typography", "video", "sound-design", "data-visualization", "logo-animation"]
+}

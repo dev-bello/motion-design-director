@@ -1,44 +1,59 @@
-# Workflow: critique and refine a render
+# Judge a film, then make it better
 
-Never critique from memory of the code. Inspect the actual render with the analysis tools (`workflows/analyse-reference.md`), the same way as a reference.
+Works for your own render and for somebody else's film. **Judge the file, not the code and not your memory.** You need its pictures in front of you.
 
-## 0. Place it on the quality ladder
-Use `knowledge/quality-levels.md` (basic → strong professional → exceptional → outstanding), with reference examples. Say which level and why in one line before the detailed fixes.
+## 1. Collect
 
-## 1. Measure first
-- Run `analyze.sh` + `bursts.py` on the render.
-- Compare the burst shapes against the motion-system table from the brief. Does each move type keep its curve family (P-001)?
-- Strip every transition at native frame rate. Find the swap frame. Is it hidden by occlusion (P-004)?
+```bash
+python3 -I scripts/doctor.py film.mp4                     # faults
+python3 -I scripts/pulse.py film.mp4 --out look           # rhythm, on one picture
+python3 -I scripts/eyes.py sheet film.mp4 look/sheet.jpg  # the whole film
+python3 -I scripts/eyes.py phone film.mp4 look/phone.png  # in a hand
+python3 -I scripts/eyes.py strip film.mp4 look/join1.jpg --at 5.7 --for 0.8     # one for every join and for the moment
+```
 
-## 2. Score each dimension: 1–5, with evidence, and a fix for anything ≤3
-| Dimension | Question | Typical fixes |
+Open all of them. Then watch, if you can. If you cannot watch or hear, say so in the first line of your answer.
+
+## 2. Say what it is
+
+One sentence: "The one where …". If you cannot finish it, that is the first finding, and probably the most important.
+
+Then the score sheet from `knowledge/quality-levels.md`, with a reason and a time for every point.
+
+## 3. Go through it in this order
+
+Large things first. There is no point in correcting a curve in a scene that should not exist.
+
+| | Ask | Typical fix |
 |---|---|---|
-| Idea | Is there one ownable idea? Would it survive with the effects removed? | Rework the concept, not the effects |
-| Clarity | One focal point per moment? Can a first-time viewer read every hold? | Lengthen holds to ≥0.4 s; remove competing motion |
-| Timing | Exits faster than entrances? Holds before key reveals? | Cut exits to 30–50 % of the entrance; add 6–10 f of stillness before the hero move |
-| Easing | Consistent per move type? Hand-offs end at speed? | Swap the hand-off to ease-in; unify the entrance curve |
-| Transitions | Built from a bridge element? Any preset wipes? | Replace the wipe with a bridge (P-012) or a clean cut |
-| Hierarchy | Does build order match importance (P-015)? | Reorder the stagger: emphasis first or in reading order |
-| Typography | Legible during motion? Any decorative-only animation? | Animate per word, not per letter, for body text; cut any decoration that has no meaning |
-| Vocabulary | Is every shape from the inventory (P-016)? | Delete the foreign shapes |
-| Rhythm | Is there a deliberate change before the end (P-014)? Any flat stretches? | Insert a staccato beat or a held pause |
-| Sound | Does audio add weight where motion lands? Is there silence where it should be calm? | Add or remove specific hits; no blanket whooshes |
-| Polish | Aliasing, jitter, sub-pixel crawl on text, colour banding, a missing motion blur on fast moves | Fix at the source; check at 1× scale on a phone |
+| **Idea** | Take away blur, glow, grain, particles. What is left? | a new idea for one scene, not an effect |
+| **Order** | Does it begin with a question and end on the answer? | swap scenes, cut the introduction |
+| **The moment** | Is there one? Is it quiet before and still after? | take away sound and movement 0.2 s before, hold 0.8 s after |
+| **Clear** | One thing at a time? Readable on the phone picture? | larger, fewer, later |
+| **Joins** | On the strip: does anything pop, vanish, overlap, stall? | hand over at rising speed, leave covered things in place |
+| **Rhythm** | In the pulse picture: is it a flat carpet? | one place faster, one place still |
+| **Curves** | One curve for each kind of move? Does something creep at the end? | `timing.md` |
+| **Look** | Squint. One grey? More than one accent? | light against dark, take colours away |
+| **Sound** | Which hits have no cause? Which causes have no sound? Gone on a phone? | fewer sounds, one world |
+| **Finish** | Everything the doctor said | fix every FIX, answer every LOOK |
+| **Truth** | Every number, button, person, claim | source, or out |
 
-## 2b. Render-level checks (each one caught a real bug in testing, see knowledge/tests.md)
-- **Zoom targets:** measure the anchor point from a rendered frame. A 27 px error at ×90 zoom sends the target off-screen (T1).
-- **Occlusion exits:** never unmount the covered element while the cover is moving (T3). Check every swap frame at native fps.
-- **Tail:** no black or dead frames at the end (L02, IG01, IG05).
-- **Legibility:** look at the frame at phone size (1080 px wide shown at ~390 pt). UI text inside tilted phones is usually unreadable (L12, IG10).
+**Zoom targets:** measure the centre from a frame. **Covered things:** never remove them early. **Digits:** change between frames. These three were our own most common mistakes.
 
-## 3. Strip test (mandatory)
-Mentally (or literally) remove blur, glow, particles and grain.
-- If the piece collapses, the idea is too weak. Say so plainly.
-- Exception: an effect that does a job (L11's blur hides content swaps) is load-bearing, not decorative. Name its job.
+## 4. Write it so that somebody can do it
 
-## 4. Output format
-For each issue:
-`[timecode] what's wrong → why it matters → exact change (element, property, frames, curve)`
+> `0:07.4` The card needs 0.6 s to leave and competes with the new headline. → Let it leave in 0.2 s, speeding up, and start the headline 0.1 s after it.
 
-Bad feedback: "make it smoother".
-Good feedback: "[02:14] the card's exit takes 18 f and competes with the incoming headline → cut the exit to 6 f with ease-in, and start the headline at f+4."
+Time, what is wrong, why it matters, exactly what to change. "Make it smoother" is not a note.
+
+- At most **five** notes in a round, the most important first. Somebody who gets thirty does the easy ones.
+- Say what is good and must stay. People repair things that were not broken.
+- Personal taste is marked as taste.
+
+## 5. After the changes
+
+- The whole film again, not only the changed place.
+- Compare: `eyes.py pair old.mp4 new.mp4 pair.jpg`.
+- Score it again. If the sum did not rise, the change was only a change.
+
+**Somebody else's comments** ("make it pop"): `knowledge/clients.md` section 5 says what they usually mean.

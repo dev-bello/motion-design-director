@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pull back</title>
+<!-- PULL BACK. Someone reading by a lamp. Pull back: a building. Again: a city. Again: the full stop of a sentence.
+     Use it for scale ("one of eight million"), for context, or for the best kind of ending: it was something else all along.
+     What makes it work: every level is a finished picture and rests long enough to be believed. The zoom multiplies, it
+     does not add, so it feels like one steady speed. One lamp is a different colour from every other light, and it is never
+     allowed to become smaller than a few pixels, so the eye can hold on to it the whole way out.
+     Don't: rush the levels, use a level that is only decoration, or lose the thing we started with. -->
+<script type="module">
+import { box, dot, film } from "/kit/stage.js"; import { clamp, during, ease, hash, mix, mixColor, remap, wander } from "/kit/motion.js";
+const PAPER = "#F4F2EE", INK = "#121212", LAMP = "#FF6A2B", BOLD = `700 1000px "Helvetica Neue", Inter, Arial, sans-serif`;
+// sizes are in the world of the window: 1 unit = 1 pixel when we stand in front of it
+const BAY = 900, FLOOR = 1080, GROUND = 5400, SIZE = [1.32, 0.098, 0.0148, 0.00074], STOP = 62000, T = [0.85, 2.35, 4.0], LONG = [1.05, 1.15, 1.35];
+const zoomAt = (t) => { let k = Math.log(SIZE[0]); SIZE.slice(1).forEach((v, i) => { k += Math.log(v / SIZE[i]) * during(t, T[i], LONG[i], ease.camera); }); return Math.exp(k - 0.02 * t); };    // never quite still
+let word, towers;
+
+/** our window: warm, close, a person, a cat, a lamp */
+function home(c, t) {
+  const g = c.createRadialGradient(-60, -120, 20, -60, -60, 560); g.addColorStop(0, "#FFE0A0"); g.addColorStop(0.35, "#FFB255"); g.addColorStop(1, "#EC6A28"); c.fillStyle = g; c.fillRect(-280, -350, 560, 700); const dark = "#3A1428", mid = "#8E3A24";
+  c.fillStyle = mid; c.fillRect(96, -250, 184, 12); c.fillRect(96, -128, 184, 12); [30, 22, 38, 26, 20, 34].reduce((x, w, i) => { const h = 62 + 34 * hash(i, 5); c.fillStyle = ["#A8482A", "#7A2C24", "#C2602F"][i % 3]; c.fillRect(x, -250 - h, w - 3, h); return x + w; }, 104); [24, 34, 20, 30].reduce((x, w, i) => { const h = 60 + 30 * hash(i, 9); c.fillStyle = ["#7A2C24", "#C2602F", "#A8482A"][i % 3]; c.fillRect(x, -128 - h, w - 3, h); return x + w; }, 118);
+  c.fillStyle = dark; c.fillRect(-63, -350, 6, 96); c.beginPath(); c.moveTo(-60, -262); c.bezierCurveTo(-120, -262, -150, -214, -152, -182); c.lineTo(32, -182); c.bezierCurveTo(30, -214, 0, -262, -60, -262); c.fill(); c.fillStyle = "#FFF6DC"; box(c, -126, -182, 132, 15, 8); c.fill();
+  // the reader breathes, and turns a page now and then
+  const b = 3 * Math.sin(t * 2), nod = 0.05 * wander(t * 0.7, 3); c.fillStyle = dark; c.beginPath(); c.moveTo(-2, 350); c.bezierCurveTo(0, 190, 26, 128 + b, 92, 112 + b); c.lineTo(134, 112 + b); c.bezierCurveTo(206, 126 + b, 226, 210, 230, 350); c.fill();
+  c.save(); c.translate(110, 100 + b); c.rotate(-0.16 + nod); box(c, -25, -44, 48, 70, 18); c.fill(); c.beginPath(); c.ellipse(-8, -86, 54, 63, 0.1, 0, 7); c.fill(); c.beginPath(); c.arc(44, -132, 36, 0, 7); c.fill(); c.beginPath(); c.ellipse(4, -104, 60, 54, 0, 0, 7); c.fill(); c.restore();
+  c.fillStyle = "#6B2620"; c.fillRect(-280, 246, 560, 104); c.fillStyle = "#FFE9C4"; c.save(); c.translate(-46, 206); c.rotate(-0.1); c.beginPath(); c.moveTo(0, 34); c.lineTo(-88, 12); c.lineTo(-78, -84); c.lineTo(4, -52); c.lineTo(82, -78); c.lineTo(84, 20); c.closePath(); c.fill(); c.strokeStyle = "#E9B77C"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 34); c.lineTo(4, -52); c.stroke(); c.restore(); c.fillStyle = dark; box(c, 8, 176, 54, 40, 20); c.fill();
+  // the cat sits on the sill and its tail keeps time
+  c.save(); c.translate(-196, 350); c.beginPath(); c.moveTo(-52, 0); c.bezierCurveTo(-62, -96, -34, -132, 0, -134); c.bezierCurveTo(40, -130, 58, -80, 50, 0); c.fill(); c.beginPath(); c.arc(-8, -156, 39, 0, 7); c.fill(); for (const x of [-34, 10]) { c.beginPath(); c.moveTo(x - 8, -178); c.lineTo(x + 2, -214); c.lineTo(x + 20, -184); c.fill(); } c.strokeStyle = dark; c.lineWidth = 17; c.lineCap = "round"; const w = 26 * Math.sin(t * 2.4); c.beginPath(); c.moveTo(38, -10); c.bezierCurveTo(96, -6, 104 + w, -50, 84 + w, -92); c.stroke(); c.restore();
+}
+function windows(c, x, y, i, j, z) { // everyone else's evening, each one different
+  const a = hash(i * 31 + j, 1), lit = a > 0.42; c.fillStyle = lit ? ["#F3D9A4", "#E9C987", "#FBE7BE", "#D9C5A0"][Math.floor(hash(i * 7 + j, 2) * 4)] : "#26305E"; c.fillRect(x - 280, y - 350, 560, 700); if (z < 0.03) return;
+  const kind = hash(i * 13 + j, 3), deep = lit ? "#B98F52" : "#1C2450"; c.fillStyle = deep;
+  if (kind < 0.3) { c.fillRect(x - 280, y - 350, 120, 700); c.fillRect(x + 160, y - 350, 120, 700); } else if (kind < 0.5) for (let k = 0; k < 7; k++) c.fillRect(x - 280, y - 350 + k * 46, 560, 24); else if (kind < 0.66) { c.beginPath(); c.arc(x + 40, y + 60, 80, 0, 7); c.fill(); box(c, x - 70, y + 150, 220, 220, 90); c.fill(); } else if (kind < 0.8) { box(c, x - 190, y + 210, 90, 140, 10); c.fill(); for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x - 145 + (k - 2) * 34, y + 150 - 60 * Math.cos(k - 2), 22, 82, (k - 2) * 0.42, 0, 7); c.fill(); } }
+  c.fillStyle = lit ? "#8E7550" : "#1A2147"; c.fillRect(x - 8, y - 350, 16, 700); c.fillRect(x - 280, y - 108, 560, 14);
+}
+function building(c, t, z) {
+  c.fillStyle = "#3A2F55"; c.fillRect(-3.6 * BAY, -4.7 * FLOOR, 7.2 * BAY, 4.7 * FLOOR + GROUND); c.fillStyle = "#463A66"; for (let j = -4; j < 5; j++) c.fillRect(-3.6 * BAY, (j + 0.5) * FLOOR - 24, 7.2 * BAY, 48); c.fillStyle = "#54467A"; c.fillRect(-3.8 * BAY, -4.86 * FLOOR, 7.6 * BAY, 0.24 * FLOOR);
+  for (let j = -4; j <= 3; j++) for (let i = -3; i <= 3; i++) if (i || j) { c.fillStyle = "#594B80"; c.fillRect(i * BAY - 318, j * FLOOR - 388, 636, 776); windows(c, i * BAY, j * FLOOR, i + 9, j + 9, z); c.fillStyle = "#6A5A95"; c.fillRect(i * BAY - 340, j * FLOOR + 372, 680, 44); }
+  c.fillStyle = "#1F183A"; c.fillRect(-3.6 * BAY, 3.9 * FLOOR, 7.2 * BAY, GROUND - 3.9 * FLOOR); c.fillStyle = "#FBE7BE"; c.fillRect(-2900, 4400, 2500, 900); c.fillRect(1500, 4400, 1500, 900); c.fillStyle = "#1F183A"; for (const x of [-2300, -1650, -1000, 2240]) c.fillRect(x, 4400, 60, 900); c.fillStyle = "#E3503A"; c.beginPath(); c.moveTo(-3000, 4260); c.lineTo(-300, 4260); c.lineTo(-180, 4560); c.lineTo(-3120, 4560); c.fill(); c.fillStyle = "#6E5B3E"; c.fillRect(200, 4300, 760, 1100);
+  c.fillStyle = "#F1E8D6"; c.fillRect(-326, -396, 652, 792); home2(c, t); c.fillStyle = "#F1E8D6"; c.fillRect(-352, 350, 704, 52);
+}
+const home2 = (c, t) => { c.save(); c.beginPath(); c.rect(-280, -350, 560, 700); c.clip(); home(c, t); c.restore(); };
+function city(c, t, z, x0, x1) { // x0 to x1: the part of the world we can see
+  c.fillStyle = (() => { const g = c.createLinearGradient(0, -STOP, 0, GROUND); g.addColorStop(0, "#0B1033"); g.addColorStop(0.55, "#3A3C80"); g.addColorStop(0.86, "#B8688C"); g.addColorStop(1, "#FFB37A"); return g; })(); c.fillRect(-90000, -90000, 180000, 90000 + GROUND);
+  if (z < 0.05) { c.fillStyle = "#DDE3FF"; for (let i = 0; i < 90; i++) { const r = Math.max(60, 0.8 / z) * (0.6 + hash(i, 23)); c.globalAlpha = 0.25 + 0.6 * hash(i, 24); dot(c, 118000 * (hash(i, 21) - 0.5), -58000 + 34000 * hash(i, 22) ** 1.4, r); c.fill(); } c.globalAlpha = 1; dot(c, 30000, -33000, 4200).fillStyle = "#FFF1D0"; c.fill(); }
+  const seen = remap(z, 0.0016, 0.005); // far away, single windows melt into the colour of the wall
+  for (const b of towers) { if (b.x > x1 || b.x + b.w < x0) continue; c.fillStyle = b.wall; c.fillRect(b.x, GROUND - b.h, b.w, b.h + 200); if (b.top) c.fillRect(b.x + b.w * 0.3, GROUND - b.h - b.top, b.w * 0.4, b.top + 10); if (seen <= 0) continue; c.globalAlpha = seen; for (const [color, list] of b.lights) { c.fillStyle = color; c.beginPath(); for (const [x, y] of list) c.rect(x, y, 430, 620); c.fill(); } c.globalAlpha = 1; }
+  c.fillStyle = "#141A45"; c.fillRect(-90000, GROUND, 180000, 90000); if (z > 0.06) { c.fillStyle = "#2A2850"; c.fillRect(-90000, GROUND, 180000, 500); return; } c.fillStyle = "#FFB37A"; for (let i = 0; i < 150; i++) { const x = 124000 * (hash(i, 31) - 0.5), y = GROUND + 1500 + 46000 * hash(i, 32) ** 1.7, w = (1200 + 4200 * hash(i, 33)) * (0.75 + 0.25 * wander(t * 1.6 + i, i)); c.globalAlpha = 0.16 + 0.3 * hash(i, 34); c.fillRect(x - w / 2, y, w, 260 + 500 * hash(i, 35)); } c.globalAlpha = 1; c.fillStyle = "#0E1334"; c.fillRect(-90000, GROUND, 180000, 900);
+}
+film({ width: 1920, height: 1080, fps: 60, seconds: 7, ground: PAPER, samples: 28,
+  cues: [...T.map((at, i) => ({ at: at + LONG[i] * 0.5, file: "whoosh-deep", gain: -7 })), { at: 5.95, file: "chime", gain: -14 }],
+  load() {
+    const c = document.createElement("canvas").getContext("2d"); c.font = BOLD; c.letterSpacing = "-40px"; word = { w: c.measureText("You are here").width / 1000 }; towers = [];
+    for (let row = 0; row < 2; row++) for (let i = 0, x = -64000 - row * 3000; x < 64000; i++) { // two rows, the far one paler
+      const n = i + row * 100, w = 4600 + 5200 * hash(n, 11), h = (row ? 9000 : 6000) + (row ? 22000 : 15000) * hash(n, 12) ** 2 * (1.15 - Math.abs(x) / 90000); if (!row && x < 4300 && x + w > -4300) { x = 4400; continue; }
+      const b = { x, w: w + 60, h, top: hash(n, 13) > 0.7 ? 2600 * hash(n, 14) + 700 : 0, wall: row ? "#6B4F86" : mixColor("#241C46", "#352A5C", hash(n, 15)), lights: new Map(), row }; for (let y = GROUND - h + 900; y < GROUND - 1200; y += 1500) for (let q = x + 600; q < x + w - 700; q += 1050) { const on = hash(q | 0, y | 0) > (row ? 0.72 : 0.6), color = row ? (on ? "#E9A98C" : "#5F4579") : on ? (hash(q | 0, 7) > 0.3 ? "#F3D9A4" : "#C9D4FF") : "#2C3468"; b.lights.set(color, [...(b.lights.get(color) ?? []), [q, y]]); } towers.push(b); x += w + (row ? 0 : 300 + 1900 * hash(n, 16)); }
+    towers.sort((a, b) => b.row - a.row);
+  },
+  draw(s, t) {
+    const z = zoomAt(t), k = during(t, T[2] + 0.1, LONG[2] - 0.1, ease.camera), r = STOP * SIZE[3], size = 268, q = z / SIZE[3], all = word.w * size + 34, small = Math.min(q, 1), end = { x: 960 + (all / 2) * small, y: 540 + (94 - r) * small }, x = mix(960, end.x, k), y = mix(mix(540, 560, during(t, T[0], LONG[0], ease.camera)) + 170 * during(t, T[1], LONG[1], ease.camera) * (1 - k), end.y, k), R = STOP * z;
+    s.paint((c) => {
+      c.save(); if (R < 2300) { dot(c, x, y + 0, R); c.clip(); } c.translate(x, y); c.scale(z, z); if (z < 0.4) city(c, t, z, -x / z, (1920 - x) / z); if (z > 0.0022) building(c, t, z); else { c.fillStyle = "#3A2F55"; c.fillRect(-3.6 * BAY, -4.7 * FLOOR, 7.2 * BAY, 4.7 * FLOOR + GROUND); } c.restore();
+      if (R < 2300) { c.save(); c.translate(x, y); c.scale(q * (size / 1000), q * (size / 1000)); c.font = BOLD; c.letterSpacing = "-40px"; c.fillStyle = INK; c.fillText("You are here", (-(all + r) * 1000) / size, (r * 1000) / size); c.restore(); }
+      // the lamp: the same light all the way out, never smaller than this
+      const far = remap(z, 0.05, 0.012), wink = 1 + 0.9 * Math.exp(-(((t - 5.95) / 0.16) ** 2)); if (far > 0) { const m = Math.max(330 * z, 3.4) * wink, g = c.createRadialGradient(x, y, 0, x, y, m * 5.5); g.addColorStop(0, `rgba(255,120,50,${0.75 * far})`); g.addColorStop(1, "rgba(255,120,50,0)"); c.fillStyle = g; c.fillRect(x - m * 6, y - m * 6, m * 12, m * 12); c.globalAlpha = far; box(c, x - m * 0.85, y - m, m * 1.7, m * 2, m * 0.35).fillStyle = mixColor(LAMP, "#FFD9A0", 0.35); c.fill(); }
+    });
+  } });
+</script></html>

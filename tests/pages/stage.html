@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Known answers, on the stage</title>
+<!-- a square that moves 960 px a second, a word that creeps 3 px a second, and a still ground -->
+<script type="module">
+import { film, type } from "/kit/stage.js";
+const clear = new URLSearchParams(location.search).has("clear") || document.title.includes("clear"); let word;
+film({ width: 480, height: 270, fps: 30, seconds: 1, ground: clear ? null : "#204060", samples: 32,
+  load() { word = type("still", { size: 60, weight: 700, family: "Arial, sans-serif" }); },
+  draw(s, t) { s.paint((c) => { c.fillStyle = "#FF8000"; c.fillRect(-300 + 960 * t, 20, 80, 80); word.draw(c, 150 + 3 * t, 220, { color: "#FFFFFF" }); }); } });
+</script></html>

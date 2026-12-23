@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A hundred of us</title>
+<!-- A HUNDRED OF US. Eight billion people become one hundred, standing where they live. The world tips over, they leave the map
+     and line up, and some of them light up. A share of the world is now something you can count with a finger.
+     Use it to turn a percentage into people: customers, voters, patients, a village.
+     What makes it work: the same hundred dots all the way. The map tells you who they are, so that the grid can be plain.
+     Don't: say "100 people" and draw 97. These are counted: 1,478 of 8,092 million people live in Africa, 18.3 in 100, and each dot stands
+     in the country with the most people who had no dot yet. UN World Population Prospects (2024), year 2023, processed by Our World in
+     Data, CC BY 4.0, https://ourworldindata.org/grapher/population-unwpp. Borders: Natural Earth, public domain. -->
+<script type="module">
+import { film, type } from "/kit/stage.js"; import { hundred, look, map, number } from "/kit/charts.js"; import { clamp, drop, during, ease, hash, mix, spring } from "/kit/motion.js";
+const family = `"Helvetica Neue", Inter, Arial, sans-serif`, L = look("#101014", "#FF4B1F", family), T = { map: -0.4, rain: 0.75, tip: 2.3, fly: 2.75, count: 4.2, leave: 7.1 }, C = { x: 960, y: 600 }, N = 100, AFRICA = 18, W = 1700, K = W / 1000, CREAM = [0.957, 0.949, 0.933], HOT = [1, 0.294, 0.122];
+const WHERE = [[501,215],[475,234],[481,213],[582,218],[604,237],[556,169],[538,139],[525,262],[566,285],[543,369],[574,252],[542,210],[557,265],[483,165],[454,132],[512,321],[459,219],[578,327],[156,127],[171,173],[173,89],[201,132],[211,178],[223,88],[237,290],[248,251],[289,313],[301,406],[310,65],[316,350],[343,286],[452,111],[454,52],[465,95],[490,69],[508,105],[524,70],[555,77],[565,108],[575,133],[601,127],[616,190],[618,91],[640,27],[641,146],[646,123],[654,157],[663,139],[666,168],[667,109],[669,154],[680,131],[680,168],[681,143],[685,154],[687,183],[687,88],[692,166],[695,210],[696,196],[697,154],[698,112],[698,227],[699,178],[704,164],[708,34],[708,95],[709,187],[711,130],[718,152],[722,172],[722,111],[732,164],[735,128],[736,178],[742,152],[749,190],[752,112],[756,137],[763,168],[763,199],[764,62],[774,93],[777,133],[777,113],[780,154],[787,216],[793,169],[803,139],[805,264],[805,250],[807,87],[815,114],[816,278],[817,258],[820,246],[824,195],[833,139],[836,211],[844,121]];
+const grid = hundred({ box: [150, 190, 720, 720], value: AFRICA, start: 0, point: T.count, count: 1.15, look: L }), eighteen = number({ value: AFRICA, start: T.count, count: 1.15, x: 990, y: 610, size: 420, look: L, leave: T.leave }), dots = new Float32Array(N * 8), lands = WHERE.map((_, i) => T.rain + 0.32 + hash(i, 1) * 0.75); let world, high, words;
+film({ width: 1920, height: 1080, fps: 60, seconds: 7.6, ground: L.ground, samples: 20,
+  cues: () => [{ at: 0.1, file: "page-1", gain: -10 }, ...[...lands].sort((a, b) => a - b).filter((_, i) => i % 9 === 4).map((at, i) => ({ at, file: "tap-*", gain: -13, pan: hash(i, 8) - 0.5 })), { at: T.fly + 0.25, file: "whoosh-round", gain: -7 }, { at: T.fly + 0.95, file: "land-soft-*", gain: -9 }, ...[0, 3, 6, 9, 12, 15].map((i, n) => ({ at: when(i), file: "tick-*", gain: -13 + n * 0.8 })), ...eighteen.cues],
+  async load() {
+    const place = await (await fetch("/kit/world.json")).json(); high = place.height * K; world = map({ place, box: [0, 0, W, high], from: "NGA", start: T.map, spread: 0.6, look: L });
+    const t = (s, size) => type(s, { size, weight: 700, family, tracking: -0.035 }); words = [t("If the world were 100 people", 118), t("live in Africa", 150)];
+  },
+  draw(s, t) {
+    const tip = spring(t - T.tip, { duration: 1.1 }), tilt = 24 + 34 * tip, cs = Math.cos((tilt * Math.PI) / 180), sn = Math.sin((tilt * Math.PI) / 180), away = during(t, T.fly + 0.1, 0.8, ease.camera), gone = during(t, T.leave, 0.3, ease.exit);
+    s.camera({ lens: 34, focus: 0, aperture: 22 * (1 - away), z: 120 - 170 * during(t, 0, T.fly + 0.4, ease.camera), y: 40 * tip });
+    if (away < 1) { const now = Math.min(s.now, 1.4); s.card("world", W, high, (c) => { c.clearRect(0, 0, W, high); world.draw(c, now); }, now); s.put("world", { ...C, y: C.y + 260 * away, z: -500 * away, rx: tilt, alpha: 1 - away }); }
+    for (let i = 0; i < N; i++) {
+      const [px, py] = WHERE[i], x = px * K - W / 2, y = py * K - high / 2, fall = drop(t - lands[i] + 0.32, { height: 760, fall: 0.32, keep: 0.12, hits: 3 }), up = fall.up + 13 + 60 * tip * hash(i, 5), k = spring(t - T.fly - hash(i, 2) * 0.22 - (i % 10) * 0.012, { duration: 0.85 }), cell = grid.cells[i], lit = i < AFRICA ? grid.lit(i, t) : 0, arc = 190 * Math.sin(Math.PI * clamp(k)) * (0.4 + hash(i, 7));
+      const r = mix(13, cell.r, clamp(k)) * (1 + 0.2 * Math.sin(Math.PI * lit)) * (1 - gone), shine = clamp((t - lands[i] + 0.32) / 0.08) * (1 - gone), rest = 1 - 0.68 * during(t, T.count - 0.15, 0.5, ease.camera);
+      dots.set([mix(C.x + x, cell.x, k), mix(C.y + y * cs - up * sn, cell.y, k) - arc, mix(y * sn + up * cs, 0, k), r, ...CREAM.map((v, j) => mix(v, HOT[j], lit)), shine * (i < AFRICA ? 1 : rest)], i * 8);
+    }
+    s.dots(dots, N);
+    s.paint((c) => {
+      const say = (w, x, y, a, b) => w.draw(c, x, y, { color: L.ink, each: (g) => { const p = spring(t - a - g.i * 0.012, { duration: 0.42 }), q = during(t, b + g.i * 0.004, 0.18, ease.exit); return { dy: 60 * (1 - p) - 46 * q, alpha: clamp(p * 1.5) * (1 - q), blur: 8 * (1 - clamp(p)) }; } });
+      say(words[0], 130, 170, -0.1, T.fly - 0.05); eighteen.draw(c, t); say(words[1], 990, 800, T.count + 0.35, T.leave);
+    });
+  } });
+function when(i) { let a = T.count, b = T.count + 1.2; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; grid.counted(m) > i ? (b = m) : (a = m); } return b; }
+</script></html>

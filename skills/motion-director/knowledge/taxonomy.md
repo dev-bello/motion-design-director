@@ -1,37 +1,43 @@
-# Taxonomy: 20 categories → principles, references and honest coverage
+# The whole field, and how sure we are about each part
 
-Coverage: **strong** = several independent refs + measurements · **medium** = 1–2 refs · **thin** = mentioned, little evidence · **gap** = no real evidence, so don't present general knowledge as research.
+Use this to find the right chapter, and to know when you stand on solid ground. **Strong:** several independent references, measured or tested. **Medium:** one or two references, or measured in one place only. **Craft:** long taught by the trade, not measured here. **Thin:** little of either: say so, and look for more before you promise something.
 
-| # | Category | Principles | Refs | Coverage |
+| # | Part of the craft | Read | Try | How sure |
 |---|---|---|---|---|
-| 1 | Motion fundamentals / physics | P-028, P-029, P-026 | L09, IG09, IG11 | medium |
-| 2 | Timing, rhythm, pacing | P-005, P-011, P-014, P-025 | L01, L08, L12, IG06, IG09 | strong |
-| 3 | Easing, inertia, overshoot | P-001, P-013, curves.md | L01, L08 (tracked), T1 | medium (overshoot: gap) |
-| 4 | Kinetic typography | P-002, P-015, P-017, P-019, P-032 | L01, L04, L08, IG06, IG01 | strong |
-| 5 | Shape language / geometry | P-043, P-016 | IG02, L04, IG06 | medium |
-| 6 | Transitions & continuity | P-012, P-004, P-009, P-013, P-030 | L04, IG06, L08, L11, L07, IG11, T1–T3 | **strong** |
-| 7 | Composition & staging | P-003, P-008, P-041, P-030 | L01, L06, IG11, L07 | medium |
-| 8 | Camera & 3D | P-006, P-003, P-021 | L01, L11, L09, IG05 | medium (true 3D: thin) |
-| 9 | Materials, lighting, compositing | P-028 | L09 | thin |
-| 10 | Procedural / systems | P-034 | IG03, L09 | thin |
-| 11 | Product / UI storytelling | P-016, P-018, P-038, P-039, P-006 | L01, L04, L08, L11, L07, L12, IG10 | **strong** |
-| 12 | Brand motion / identity | P-001, P-016, P-031, studio model (IG07) | L04, IG06, L06, Saasflash set | medium |
-| 13 | Data viz / information motion | P-026, P-035, P-022 | IG09, IG03, IG08, IG11 | medium |
-| 14 | Logo animation | P-007, P-015 | L01, IG06, L11 | medium |
-| 15 | Sound & AV sync | P-025 (scoped) | IG09, IG01, IG02, IG05, IG08 (measured) | thin (no listening) |
-| 16 | Art direction & storytelling | P-022, P-024, P-027, P-040, P-044 | IG09, IG01, L09, IG11, IG05 | medium |
-| 17 | Experimentation / original concepts | P-042, P-037 | IG02, IG07 | thin |
-| 18 | Production workflow | workflows/*, tests.md | T1–T3 | medium |
-| 19 | QC, critique, refinement | workflows/critique.md, anti-patterns | all | medium |
-| 20 | Adapting to software / hardware | curves.md (tool table), L09 feasibility note | — | thin |
+| 1 | Idea, one memorable moment | `wow.md`, `taste.md` | `kit/moves/*` | medium |
+| 2 | Story, script, pace | `story.md` | `readTime()`, `speak()` | medium |
+| 3 | Easing, springs, weight | `timing.md` | `ease`, `spring`, `drop` | strong for curves, craft for weight |
+| 4 | Rhythm, holds, overlap | `timing.md`, `story.md` | `pulse.py` | strong |
+| 5 | How scenes become each other | `transitions.md` | `through`, `become`, `match`, `pullback` | strong |
+| 6 | Type in motion | `type.md` | `speak`, `through` | strong |
+| 7 | Composition, light and dark | `frame.md` | `eyes.py phone` | strong for quiet space, craft for the rest |
+| 8 | Colour | `frame.md`, `taste.md` | `mixColor()`, `contrast()` | medium |
+| 9 | Light, shadow, material, glass | `frame.md` | `glass`, `s.put(shadow)` | medium |
+| 10 | Camera, lens, focus | `camera.md` | `focus`, `freeze` | medium |
+| 11 | Real 3D, simulation | `camera.md`, section 7 | not in the kit | thin |
+| 12 | Graphics in real footage | `camera.md`, `people.md` | | medium |
+| 13 | Data, charts, maps | `data.md` | `scale`, `hundred`, `people`, `charts.js` | medium, truth rules strong |
+| 14 | Product films, first-time tours | `product.md` | `become`, `focus` | strong |
+| 15 | Real interfaces: apps, websites | `interface.md` | `scout.py refs` | craft |
+| 16 | Logos, motion identity | `logos.md` | `mark` | medium |
+| 17 | People, founders, characters | `people.md` | | medium for speech, craft for characters |
+| 18 | Drawn character animation | `people.md`, section 5 | | thin |
+| 19 | Sound effects, mix | `sound.md`, `vibes.md` | `kit/sounds`, `mix.py` | medium. Levels are tested |
+| 20 | Music, feeling | `vibes.md` | `ears.py` | medium: the program agrees with the composer's own labels 9 times in 10 on energy, 7 to 8 times on mood |
+| 21 | Finding material, licences | `sourcing.md` | `scout.py`, `cutout.py` | tested |
+| 22 | Generated pictures and film | `generated.md` | | methods from makers, not measured |
+| 23 | Formats, export, loops | `formats.md` | `render.mjs`, `doctor.py` | tested |
+| 24 | Safety, access, rights, truth | `safety.md` | `doctor.py` | from published standards |
+| 25 | Clients, feedback | `clients.md` | | from real rounds |
+| 26 | Judging and improving | `quality-levels.md`, `workflows/critique.md` | `doctor.py`, `eyes.py` | tested |
 
-## Added categories (found in the references)
-- **21 Editorial explainer grammar** (one metaphor per claim, two-tier text, continuous camera vs cut-driven): IG01, IG03, IG07–IG11. *One studio dominates this evidence.*
-- **22 Trust and money moments** (dim-to-spotlight, no-overshoot confirms, guarantees as the hero beat): P-039, L12 critique, IG10, IG02 permission dialogs.
+## Where we are weak
 
-## Biggest gaps (get more references before claiming expertise)
-- True 3D / simulation / materials (only L09).
-- Overshoot and spring personalities (no product ref uses visible overshoot).
-- Sound design (nothing listened to; only timing measured).
-- Logo animation beyond "the mark reveals the wordmark".
-- Long-form brand films (> 60 s) with emotional arcs.
+Say this openly when a job depends on it.
+
+- **Real 3D, fluids, cloth, crowds with bodies.** Knowledge only. Use Blender, Houdini or a 3D artist.
+- **Characters that act.** The rules are here, the hand is not.
+- **Listening.** All sound work in this library was measured, not heard.
+- **Films longer than two and a half minutes.** No reference is longer than that.
+- **Cultures.** Nobody has checked these rules with audiences in different countries. Ask somebody local.
+- **One or two studios** made eight of the older references. Their habits may look like rules. The principles say where this matters.

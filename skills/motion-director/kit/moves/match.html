@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Match cut</title>
+<!-- MATCH CUT. One circle, nailed to the same spot, is a sunrise, a coffee, a wheel, a clock, a record and a moon.
+     Use it to say "these different things are the same thing", or to cross a day, a year or a world in four seconds.
+     What makes it work: the shape has exactly the same centre and size on both sides of every cut, to the pixel, and it
+     keeps turning the same way. The first shot is longer, so the eye learns the rule. The last one says what it meant.
+     Everything AROUND the shape changes completely: colour, scale, place. Light always comes from the upper left.
+     Don't: let the shape drift by even a few pixels, soften the cuts, or show more than six or seven worlds. -->
+<script type="module">
+import { dot, film, box, type } from "/kit/stage.js"; import { clamp, during, ease, hash, mix, mixColor, wander } from "/kit/motion.js";
+const X = 960, Y = 540, R = 300, CUTS = [0, 0.8, 1.35, 1.9, 2.45, 3.0, 3.75], END = 5.2, turn = (t) => 2.6 * t;          // the turning never stops, the world does
+let line;
+const flood = (c, color) => { c.fillStyle = color; c.fillRect(0, 0, 1920, 1080); }, disc = (c, r, color, x = X, y = Y) => { dot(c, x, y, r).fillStyle = color; c.fill(); }, ring = (c, r, w, color) => { dot(c, X, Y, r).strokeStyle = color; c.lineWidth = w; c.stroke(); };
+const down = (c, y0, y1, stops) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([k, v]) => g.addColorStop(k, v)); return g; };
+const shadow = (c, r, long, color) => { c.beginPath(); c.moveTo(X, Y); c.lineTo(X + long, Y + long); c.lineWidth = 2 * r; c.lineCap = "round"; c.strokeStyle = color; c.stroke(); };
+const about = (c, a, fn, x = X, y = Y) => { c.save(); c.translate(x, y); c.rotate(a); fn(); c.restore(); };
+
+const WORLDS = [
+  function sunrise(c, t, k) { // it is whole exactly when the cut comes
+    const sea = mix(600, 852, during(k, 0, 1, ease.camera)); c.fillStyle = down(c, 0, sea, [[0, "#F0906F"], [0.55, "#F9C795"], [1, "#FFE7C2"]]); c.fillRect(0, 0, 1920, 1080);
+    const g = c.createRadialGradient(X, Y, R * 0.9, X, Y, 900); g.addColorStop(0, "rgba(255,120,50,.55)"); g.addColorStop(1, "rgba(255,120,50,0)"); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); disc(c, R, "#FF4B1F");
+    c.fillStyle = down(c, sea, 1080, [[0, "#3B4377"], [1, "#1A2046"]]); c.fillRect(0, sea, 1920, 1080 - sea); c.fillStyle = "#FF7A45";
+    for (let i = 0; i < 22; i++) { const y = sea + 6 + i * i * 1.15 + i * 5, w = (330 - i * 8) * (0.62 + 0.38 * wander(t * 2.2 + i * 1.7, i)); if (y < 1090 && w > 0) { c.globalAlpha = 0.95 - i * 0.03; box(c, X - w / 2 + 34 * wander(t * 1.4 + i, 50), y, w, 3.5 + i * 0.75, 9); c.fill(); } } c.globalAlpha = 1;
+  },
+  function coffee(c, t) {
+    flood(c, "#F6B82E"); shadow(c, 452, 900, "#DF9A14"); disc(c, 452, "#FFF6E2"); ring(c, 372, 5, "#EFDFBE"); shadow(c, 0, 0, "#0000"); c.save(); dot(c, X, Y, 452); c.clip(); shadow(c, R, 300, "#E7D3AB"); c.restore();
+    about(c, 0.62, () => { box(c, 250, -52, 214, 104, 52).lineWidth = 34; c.strokeStyle = "#FFFFFF"; c.stroke(); }); disc(c, R, "#FFFFFF"); disc(c, 266, "#7A3F1D"); disc(c, 262, "#4A2110", X + 5, Y + 5);
+    about(c, turn(t), () => { for (let a = 0; a < 3; a++) for (let i = 0; i < 90; i++) { const u = i / 90, q = a * 2.094 + u * 3.7, r = 26 + 196 * u; c.beginPath(); c.arc(Math.cos(q) * r, Math.sin(q) * r, 25 * Math.sin(Math.PI * clamp(u * 1.02)) ** 0.8 + 3, 0, 7); c.fillStyle = mixColor("#F7DDB4", "#B9793F", u ** 1.6); c.fill(); } });
+  },
+  function wheel(c, t) {
+    flood(c, "#E8E3D8"); c.fillStyle = "#33363E"; c.fillRect(0, 800, 1920, 280); c.fillStyle = "#F1EDE3"; for (let i = -1; i < 6; i++) c.fillRect((((i * 640 - 3600 * t) % 3840) + 3840) % 3840 - 900, 960, 330, 20);
+    c.fillStyle = "#1D8F7D"; c.beginPath(); c.moveTo(-40, 716); c.lineTo(-40, -40); c.lineTo(1960, -40); c.lineTo(1960, 716); c.closePath(); c.fill(); c.fillStyle = "#26A592"; c.fillRect(0, 150, 1920, 20); c.fillStyle = "#15705F"; c.fillRect(1486, -10, 7, 726); c.fillRect(0, 676, 1920, 40); box(c, 1530, 236, 170, 30, 15).fillStyle = "#15705F"; c.fill();
+    disc(c, 352, "#11302B"); c.fillStyle = "#33363E"; c.fillRect(X - 352, 800, 704, 100); disc(c, R, "#17181B"); ring(c, 262, 5, "#303238"); disc(c, 208, "#D5D9DE"); disc(c, 186, "#22242A");
+    about(c, turn(t) * 3.2, () => { for (let i = 0; i < 5; i++) { c.rotate((Math.PI * 2) / 5); c.beginPath(); c.moveTo(-34, -20); c.lineTo(-22, -196); c.lineTo(22, -196); c.lineTo(34, -20); c.fillStyle = "#D5D9DE"; c.fill(); } disc(c, 56, "#D5D9DE", 0, 0); disc(c, 26, "#FF4B1F", 0, 0); });
+  },
+  function clock(c, t, k) {
+    flood(c, "#3A5BFF"); shadow(c, R, 900, "#2C47D6"); disc(c, R, "#101A4A"); disc(c, 266, "#FFFDF7");
+    for (let i = 0; i < 12; i++) about(c, (i * Math.PI) / 6, () => { box(c, -6, -246, 12, i % 3 ? 22 : 46, 3).fillStyle = "#101A4A"; c.fill(); });
+    const m = turn(t) * 3.2; about(c, m / 12 + 1.2, () => { box(c, -12, -138, 24, 160, 12).fillStyle = "#101A4A"; c.fill(); }); about(c, m, () => { box(c, -8, -214, 16, 244, 8).fillStyle = "#101A4A"; c.fill(); }); disc(c, 20, "#FF4B1F");
+  },
+  function record(c, t) {
+    flood(c, "#F7A9BC"); shadow(c, R, 900, "#EE8FA6"); disc(c, R, "#141416"); for (let r = 128; r < 292; r += 7) ring(c, r, 1.6, r % 5 ? "#26262A" : "#33333A");
+    c.save(); dot(c, X, Y, R - 5); c.clip(); const g = c.createConicGradient(-0.35, X, Y); [[0, 0], [0.06, 0.3], [0.13, 0], [0.5, 0], [0.56, 0.3], [0.63, 0], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); c.fillStyle = g; c.fillRect(X - R, Y - R, 2 * R, 2 * R); c.restore();   // light stays where the lamp is, it does not spin
+    disc(c, 112, "#FFD23F"); about(c, turn(t) * 1.5, () => { box(c, -62, -60, 124, 13, 6).fillStyle = "#141416"; c.fill(); box(c, -38, -36, 76, 9, 4); c.fill(); disc(c, 13, "#FF4B1F", 0, 66); }); disc(c, 9, "#F7A9BC");
+    const arm = (dx, color) => { c.beginPath(); c.moveTo(1500 + dx, 170 + dx); c.bezierCurveTo(1530 + dx, 520 + dx, 1400 + dx, 640 + dx, 1190 + dx, 690 + dx); c.lineWidth = 22; c.lineCap = "round"; c.strokeStyle = color; c.stroke(); about(c, -0.24, () => { box(c, -58, -25, 82, 50, 8).fillStyle = color; c.fill(); }, 1190 + dx, 690 + dx); }; arm(20, "rgba(60,0,20,.18)"); disc(c, 72, "#E9849C", 1512, 182); arm(0, "#FFFDF7"); disc(c, 56, "#FFFDF7", 1500, 170); disc(c, 22, "#141416", 1500, 170);
+  },
+  function moon(c, t, k) {
+    c.fillStyle = down(c, 0, 1080, [[0, "#080D28"], [1, "#27306B"]]); c.fillRect(0, 0, 1920, 1080); for (let i = 0; i < 110; i++) { c.globalAlpha = 0.35 + 0.5 * hash(i, 3); disc(c, 1 + 2 * hash(i, 4) ** 3, "#DDE3FF", 1920 * hash(i, 1), 900 * hash(i, 2)); } c.globalAlpha = 1;
+    const g = c.createRadialGradient(X, Y, R, X, Y, 760); g.addColorStop(0, "rgba(200,210,255,.28)"); g.addColorStop(1, "rgba(200,210,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); disc(c, R, "#F5ECD2");
+    c.save(); dot(c, X, Y, R); c.clip(); for (const [x, y, r] of [[-110, -120, 74], [70, -190, 34], [120, -40, 96], [-40, 90, 48], [-190, 60, 40], [60, 170, 70], [200, 130, 30], [-120, 210, 36], [-215, -60, 22], [10, -70, 22]]) { disc(c, r, "#D8CBA6", X + x, Y + y); disc(c, r * 0.94, "#E6DBBB", X + x + r * 0.07, Y + y + r * 0.07); } disc(c, R * 1.02, "rgba(30,37,82,.95)", X + mix(330, 700, during(k, 0, 1, ease.camera)), Y + 60); c.restore();
+    c.fillStyle = "#050919"; let x = -20; for (let i = 0; x < 1940; i++) { const w = 90 + 130 * hash(i, 8), h = 70 + 150 * hash(i, 9) ** 1.5; c.fillRect(x, 1080 - h, w + 1, h); if (hash(i, 10) > 0.62) { c.fillStyle = "#FFC46B"; c.fillRect(x + w * 0.4, 1080 - h + 26, 17, 22); c.fillStyle = "#050919"; } x += w; }
+  },
+  function meaning(c) { flood(c, "#F4F2EE"); disc(c, R, "#121212"); line.draw(c, X - line.w / 2, Y + line.cap / 2 - 2, { color: "#F4F2EE" }); },
+];
+film({ width: 1920, height: 1080, fps: 60, seconds: END, ground: "#F4F2EE", samples: 20, grain: 0.016,
+  cues: [...CUTS.slice(1, -1).map((at) => ({ at, file: "knock", gain: -7 })), { at: CUTS.at(-1), file: "land-logo", gain: -3 }],
+  load() { line = type("One day.", { size: 124, weight: 700, family: `"Helvetica Neue", Inter, Arial, sans-serif`, tracking: -0.04 }); },
+  draw(s, t) { // a hard cut happens between two frames, so every moment of one frame shows the same world
+    const now = Math.round(t * s.fps) / s.fps + 1e-6, i = CUTS.findLastIndex((x) => now >= x), from = CUTS[Math.max(i, 0)], to = CUTS[i + 1] ?? END; s.paint((c) => WORLDS[Math.max(i, 0)](c, t, clamp((t - from) / (to - from))));
+  } });
+</script></html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-bello.github.io/motion-director/sitemap.xml

@@ -1,32 +1,46 @@
-# Render tests: do the principles hold when built?
+# What was tested, and what was not
 
-Project: `examples/remotion-tests/` in this repo (Remotion 4.0.534). Render with `npx remotion render src/index.ts <CompositionId> out/<name>.mp4`. Each render was inspected with the same tools used on the references (frame strips, tracker). These are original placeholder designs, not copies.
+Three kinds of proof stand behind this library: **known answers** (a tool measures a file whose truth we built ourselves), **render tests** (one variable changed, everything else the same), and **review rounds** with real people [R]. Nothing here says that a film is good. It says that the tools do not lie and that the mechanics hold.
 
-**What "tested" means here:** the render was built, inspected frame by frame and measured. **Human judgement of feel has NOT been done.** That needs the user to watch the renders.
+## 1. Known answers
 
-## T1 — Hand-off zoom: ease-in vs ease-out (P-012, P-013)
-- Build: "Think" with a square orange dot over a dotless ı. The layer scales exponentially (×90) around the dot over 22 frames @30fps; the dot's colour becomes the next scene's background, and "Next idea." settles in with an ease-out.
-- **Bug found by the test:** the first render used a guessed `transformOrigin` (540,470). The real dot centre, measured from the render, is (542.5,442.5). A 27 px error × 90 zoom pushed the dot off-frame, so the hand-off never happened and the cut went from blank cream to orange. **Lesson → the skill:** measure the zoom target's centre from a rendered frame. Never estimate it from CSS layout.
-- Result after the fix [O, frame strips]:
-  - **ease-in:** the text barely grows for ~11 frames, then accelerates; the dot fills the frame on the last zoom frame; the incoming text starts immediately. Continuous energy through the cut.
-  - **ease-out:** the dot fills the frame by about frame 11 of 22, then ~11 frames (~370 ms) of flat orange with nothing happening before the next scene. **This is the stall P-013 predicts.**
-- Verdict: **P-013 supported by a controlled test** (one variable changed). Not yet judged by a human viewer.
+In the repository, folder `tests/`. Each runs in under a minute, offline.
 
-## T2 — Blur-masked content swap (P-004)
-- Build: a card scrolls 900 px upward over 22 frames @60fps with expo-out. A vertical SVG Gaussian blur is proportional to per-frame velocity. The content switches when progress passes 0.5 (≈ peak velocity for expo-out).
-- Result [O]: the old and new content are both unreadable during the switch frames. The card is sharp again ≈22 frames after the move starts, which matches the L11 measurement (≈370 ms).
-- Note: the card stays slightly soft while visually almost still (the blur tail of expo-out). It's acceptable, and it matches the reference. For crisper results, cap the blur when velocity < ~8 px/frame.
-- Verdict: **works as specified.**
+| Run | Checks, among others |
+|---|---|
+| `python3 tests/test_tools.py` | `pulse.py` finds every cut and invents none, tells real sync from luck, sees early and late peaks. `doctor.py` finds a single wrong frame, a repeated frame, steps in gradients, flashing, dead air, wrong loudness, and stays quiet on a healthy film |
+| `python3 tests/test_sound.py` | tempo, key, lifts, endings and hits of built songs. The mix: levels, ducking, peaks, and that every hit lands on its moment. All kit sounds are clean and where the list says |
+| `python3 tests/test_scout.py` | licences are read correctly and unknown ones refused, private addresses are refused, scripts in SVG files are refused, credits are complete, values and borders are exact. `--live` asks the real sources |
+| `python3 tests/test_cutout.py` | the outline of known shapes, clean edges, nothing overwritten |
+| `node --test tests/motion.test.mjs` | springs, gravity, areas, spacing, readability |
+| `node --test tests/kit.test.mjs` | colours come out exactly, blur adds up as light, slow type does not tremble, every format has the right length, a browser that dies costs nothing, charts tell the truth, sound arrives at the right time |
 
-## T3 — Product-as-wipe (P-009)
-- Build: "Pay it." at the upper third; a phone rises 1150 → 120 px over 54 frames @60fps with `Easing.bezier(0.25,0.6,0.4,1)` (from the L08 tracked fit).
-- **Bug found by the test, twice:** removing the text on a frame count, and then on a box-top check, both popped the text while glyph tops were still visible. The letter shapes sit below the text box's top edge. **Fix:** never remove the text; layering alone does the exit.
-- **Lesson → the skill:** occlusion exits mean you never unmount the covered element while the cover is still moving. If you must unmount, test it on the frames.
-- Tracker on my own render: it correctly identifies a front-loaded ease-out. **But the fitted bezier values (0.40,1.00,0.90,0.90) differ from the designed curve (0.25,0.6,0.4,1)**, because the first ~19 frames (phone partly off-screen) were dropped and the move was renormalised over the visible part only.
-- **Tool calibration → the skill:** `track.py` reliably finds the curve *family* and the peak position. Exact bezier values are only trustworthy when the whole move is visible on screen. The L08 bezier is therefore approximate (and marked so).
+**Accuracy we measured on material the tools had not seen:**
+- Tempo right, or exactly half or double: 54 of 70 pieces.
+- "More driving than" agrees with the composer's label in 92% of pairs, "brighter than" in 72%.
+- Word times from a script alone: typically 46 ms off, 9 of 10 within 181 ms, worst 308 ms. Listening with a speech model is more exact and was **not** tested here.
 
-## T4 — Tracker on a rotating element (L01 logo mark)
-- Failed: confidence < 0.6 on all moving frames (the mark rotates and blurs). The tool handles translation only; rotation and scale need a different method (feature matching or manual keyframe reading).
+## 2. Render tests
 
-## Not tested yet
-- Word stagger rhythms (P-002), the morphing container (P-019), focus by elimination (P-030), dim-to-spotlight (P-039), springs/overshoot, sound sync.
+Early ones were built in Remotion (`examples/remotion-tests/`), later ones with the kit.
+
+| Test | Changed | Result |
+|---|---|---|
+| **T1 Hand-over** | Zoom into a dot with a rising or a falling speed | Falling speed: 0.37 s of empty colour before the next scene. Rising speed: continuous. P-013 holds |
+| **T1, by accident** | The zoom centre was 27 px off | At ×90 the dot left the picture. **Measure the centre from a rendered frame** |
+| **T2 Blur hides a swap** | Content changed at peak speed | Neither the old nor the new is readable during the swap. Sharp again after 0.37 s |
+| **T3 Cover** | Text removed when "covered" | It popped, twice: letters reach below their box. **Never remove what is being covered, let it lie underneath** |
+| **T4 Following a turning logo** | | `track.py` lost it. It follows movement in a straight line only |
+| **T5 Averaged moments** | How many moments make one frame | 16 are enough for most moves. Very fast ones show separate copies until about 44. A hard cut inside a frame makes a ghost: switch scenes with the frame's time |
+| **T6 Slow type** | Letters drawn by the browser against letters drawn as pictures | The browser snaps letters to pixels, so slow zooms tremble. The kit draws them as pictures |
+| **T7 Dark gradients** | mp4 quality 19 and 17, with and without grain | Steps at 19, none at 17 |
+| **T8 Counters** | Digits following time inside a frame | They smear into an 8. Digits must change between frames |
+| **T9 A curve that creeps** | Expo-out against `ease.slide` on a counter | The usual curve still counts for half a second after the sound says stop |
+| **T10 Bass hits** | The same hit on a phone's range | A pure low thud disappears. A quiet wooden click on top brings it back |
+
+## 3. Not tested
+
+- Nobody has judged these renders for feel in a controlled way. The makers of this library looked at frames.
+- Colours on real televisions and LED walls.
+- The kit on Windows. It was built on a Mac. Linux needs a Chromium browser and should work.
+- Whether films made this way sell more. That is your test: change one thing, show it to people.

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Glass with a job</title>
+<!-- GLASS WITH A JOB. A piece of glass slides over a line of words and stops on the one that matters.
+     Use it as a selector, a magnifier or a player control: something that sits on top of content and picks a part of it.
+     What makes it work: the glass is only visible by what it bends. There is real content behind it, its front edge leads and its
+     back edge follows, and what it stops on changes for real: that word lights up.
+     Don't: put glass over an empty background, or on everything. One piece, one job, readable text. -->
+<script type="module">
+import { film, type } from "/kit/stage.js"; import { clamp, edges, mix, mixColor, spring, track } from "/kit/motion.js";
+const family = `"Helvetica Neue", Inter, Arial, sans-serif`, LIST = ["Morning", "Noon", "Evening", "Night"], SKY = [["#FFD9B8", "#F7A98B"], ["#CFE6F7", "#8EC1E8"], ["#F6B27E", "#C9597A"], ["#2C3A63", "#12162B"]], T = [0, 0.9, 1.9, 2.9, 4.1]; let words, at;
+film({ width: 1920, height: 1080, fps: 60, seconds: 4.8, ground: "#F7A98B", samples: 20, grain: 0.016,
+  cues: T.slice(1).flatMap((at) => [{ at: at + 0.12, file: "flick-*", gain: -13 }, { at: at + 0.4, file: "glass", gain: -11 }]),
+  load() { words = LIST.map((w) => type(w, { size: 112, weight: 700, family, tracking: -0.04 })); const gap = 92, all = words.reduce((x, w) => x + w.w, 0) + gap * 3; let x = 960 - all / 2; at = words.map((w) => { const a = x; x += w.w + gap; return a; }); },
+  draw(s, t) {
+    const order = [0, 1, 2, 3, 0], on = LIST.map((_, i) => order.reduce((k, o, n) => k + (o === i ? spring(t - T[n] + (n ? 0 : 9), { duration: 0.5 }) - (n < 4 ? spring(t - T[n + 1], { duration: 0.5 }) : 0) : 0), 0));
+    const mixAll = (row) => { let c = SKY[0][row]; for (let n = 1; n < 5; n++) c = mixColor(c, SKY[order[n]][row], clamp(spring(t - T[n], { duration: 0.7 }))); return c; }, top = mixAll(0), low = mixAll(1);
+    s.paint((c) => {
+      const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, top); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080);
+      const sun = track([[0, 0], [T[1], 1], [T[2], 2], [T[3], 3], [T[4], 4]], { duration: 0.9 })(t), a = Math.PI * (0.78 - 0.29 * (sun % 4)), r = c.createRadialGradient(960 + Math.cos(a) * 760, 760 - Math.sin(a) * 560, 0, 960 + Math.cos(a) * 760, 760 - Math.sin(a) * 560, 620); r.addColorStop(0, "#FFFFFFD8"); r.addColorStop(0.16, "#FFFFFF80"); r.addColorStop(1, "#FFFFFF00"); c.fillStyle = r; c.fillRect(0, 0, 1920, 1080);
+      words.forEach((w, i) => w.draw(c, at[i], 540 + w.cap / 2, { color: "#FFFFFF", alpha: mix(0.62, 1, clamp(on[i])) }));
+    });
+    const mid = T.map((when, n) => [when, at[order[n]] + words[order[n]].w / 2]), wide = track(T.map((when, n) => [when, words[order[n]].w + 120]), { duration: 0.5 }), e = edges(mid, wide, { lead: 0.42, trail: 0.72, bounce: 0.12 })(t), tall = 204 * Math.min(1, ((wide(t) + 60) / e.len) ** 0.28);
+    s.glass({ x: e.mid, y: 540, w: e.len, h: tall, r: tall / 2, rim: 52, bend: 62, frost: 0.6, light: 0.75, split: 0.09, tintBy: 0.1 });
+  } });
+</script></html>

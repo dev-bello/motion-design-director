@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Twenty seconds, taken apart</title>
+<!-- The film ../a-dot-can as its own measurements: eight frames, how much moves, what sounds, which sound it is, and what the check says.
+     anatomy.json was measured on the finished film (400 steps), the names are its sound list, the last row is the output of doctor.py. -->
+<style>@font-face { font-family: "Instrument Sans"; src: url("InstrumentSans.ttf"); font-weight: 400 700 }</style>
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js";
+import { clamp, during, ease, mix, mixColor, spring } from "/kit/motion.js";
+
+const W = 1800, H = 1010, LOOP = 8, INK = "#121214", LINE = "#2B2B2F", PAPER = "#F4F2EE", DIM = "#3F3F44", GREY = "#8A8A90", HOT = "#FF4B1F";
+const say = (text, size, weight = 600) => type(text, { size, weight, family: "Instrument Sans", tracking: -0.02 });
+const CHECKS = ["format", "stray frames", "stutter", "first frame", "ending", "gradients", "loudness"];
+const FH = 253 / 2;                                                                                                                           // height of a small frame
+let data, strip, heads, names, checks, zero;
+
+film({ width: W, height: H, fps: 60, seconds: LOOP, ground: INK, samples: 10,
+  async load() {
+    [data, strip] = await Promise.all([(await fetch("anatomy.json")).json(), createImageBitmap(await (await fetch("anatomy.webp")).blob())]);
+    heads = { move: say("What moves", 36), sound: say("What you hear", 36), check: say("What it checks", 36) }; zero = say("0 to fix", 36, 700); checks = CHECKS.map((n) => say(n, 30, 500));
+    const seen = {}, ends = [0, 0, 0, 0]; names = [];                                                       // each name once, and again when it comes back much later
+    for (const e of data.cues) { const n = e.file.replace(/-(\d|\*)$/, ""); if (e.at - (seen[n] ?? -9) < 3.5) continue; const w = say(n, 28, 500), x = Math.min(W - w.w - 20, (W * e.at) / data.seconds), row = ends.findIndex((end) => x > end + 26); if (row < 0) continue; seen[n] = e.at; ends[row] = x + w.w; names.push({ w, x, row, at: e.at }); }
+  },
+  draw(s, t) {
+    const now = (data.seconds + 0.4) * clamp((t - 0.35) / 4.9), off = during(t, LOOP - 0.55, 0.5, ease.camera), px = Math.min(W, (W * now) / data.seconds), N = data.move.length, step = W / N;
+    const lit = (at) => clamp((now - at) * 3) * (1 - off);
+    s.paint((c) => {
+      for (let i = 0; i < 8; i++) { const a = lit(i * 2.5 + 0.2); c.globalAlpha = 0.28 + 0.72 * a; c.drawImage(strip, (i * strip.width) / 8, 0, strip.width / 8, strip.height, i * 225, 0, 225, FH); } c.globalAlpha = 1;
+      for (let i = 1; i < 8; i++) { box(c, i * 225 - 1.5, 0, 3, FH, 0).fillStyle = INK; c.fill(); }
+      for (let i = 0; i < N; i++) {
+        const at = (i / N) * data.seconds, a = lit(at), x = i * step, m = 4 + 196 * data.move[i], v = 4 + 178 * Math.min(1, data.sound[i] * 1.15), fresh = Math.exp(-6 * Math.max(0, now - at)) * a;
+        box(c, x + 0.7, 408 - m, step - 1.4, m, 1.5).fillStyle = mixColor(DIM, PAPER, a); c.fill();
+        box(c, x + 0.7, 576 - v / 2, step - 1.4, v, 1.5).fillStyle = mixColor(DIM, HOT, a); c.fill();
+        if (fresh > 0.02) { c.globalAlpha = 0.5 * fresh; box(c, x + 0.7, 408 - m, step - 1.4, m, 1.5).fillStyle = HOT; c.fill(); c.globalAlpha = 1; }
+      }
+      for (const n of names) { const a = lit(n.at - 0.2), y = 712 + n.row * 40; if (a > 0) { c.globalAlpha = a; box(c, n.x, 678, 2, y - 690, 1).fillStyle = DIM; c.fill(); } } c.globalAlpha = 1;
+      for (const n of names) { if (lit(n.at - 0.2) > 0) { box(c, n.x + 4, 688 + n.row * 40, n.w.w + 8, 34, 0).fillStyle = INK; c.fill(); } }
+      for (const n of names) { const k = spring(now / 4.08 - n.at / 4.08, { duration: 0.35, bounce: 0.2 }), a = lit(n.at - 0.2), y = 712 + n.row * 40; if (a <= 0) continue; c.globalAlpha = a; n.w.draw(c, n.x + 8, y + 10 * (1 - k), { color: PAPER }); c.globalAlpha = 1; }
+      heads.move.draw(c, 24, 178, { color: GREY }); heads.sound.draw(c, 24, 474, { color: GREY });
+      box(c, 0, 868, W, 2, 0).fillStyle = LINE; c.fill();
+      let x = 24; heads.check.draw(c, x, 954, { color: GREY }); x += heads.check.w + 44;
+      checks.forEach((w, i) => {
+        const go = t - 5.35 - i * 0.11, k = spring(go, { duration: 0.35, bounce: 0.3 }) * (1 - off), up = 14; dot(c, x + 13, 943, 13).fillStyle = mixColor(DIM, HOT, clamp(k)); c.fill();
+        if (k > 0.05) { c.save(); c.translate(x + 13, 943); c.scale(Math.max(0, k), Math.max(0, k)); c.beginPath(); c.moveTo(-5.5, 0.5); c.lineTo(-1.5, 4.5); c.lineTo(6, -4.5); c.strokeStyle = INK; c.lineWidth = 3.4; c.lineCap = c.lineJoin = "round"; c.stroke(); c.restore(); }
+        w.draw(c, x + 36, 953, { color: mixColor(GREY, PAPER, clamp(k)) }); x += 36 + w.w + 34;
+      });
+      const z = spring(t - 6.25, { duration: 0.45, bounce: 0.1 }) * (1 - off); zero.draw(c, W - 24 - zero.w, 954 + 16 * (1 - z), { color: HOT, alpha: clamp(z) });
+      if (off < 1 && t > 0.3) { c.globalAlpha = clamp((t - 0.3) * 8) * (1 - during(t, 5.3, 0.3, ease.linear)); box(c, px - 2, 0, 4, 868, 0).fillStyle = HOT; c.fill(); c.globalAlpha = 1; }
+    });
+  } });
+</script>
+</html>

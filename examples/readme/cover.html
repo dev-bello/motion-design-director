@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cover</title>
+<!-- The picture that appears when somebody shares the link. 1280 x 640. The dot arrives in three bounces and stays as the full stop. -->
+<style>@font-face { font-family: "Instrument Sans"; src: url("InstrumentSans.ttf"); font-weight: 400 700 }</style>
+<script type="module">
+import { dot, film, type } from "/kit/stage.js";
+import { mixColor } from "/kit/motion.js";
+
+const W = 1280, H = 640, PAPER = "#F4F2EE", INK = "#121214", HOT = "#FF4B1F", LEFT = 64, BASE = 452, R = 19;
+const say = (text, size, weight = 700, tracking = -0.045) => type(text, { size, weight, family: "Instrument Sans", tracking });
+let a, b, name, what;
+
+film({ width: W, height: H, seconds: 1, ground: PAPER, samples: 1,
+  load() { a = say("Motion design", 168); b = say("for any AI", 168); name = say("Motion Director", 38, 600, -0.02); what = say("Free skill and MCP server. One sentence in, a finished film out.", 33, 500, -0.015); },
+  draw(s) {
+    s.paint((c) => {
+      const end = LEFT + b.w + R + 9, floor = BASE - R;
+      // the way of the dot: falls in from the right, two smaller hops, rest
+      const hops = [[1262, 1160, 620, 0.5, 9], [1160, 985, 122, 0, 9], [985, 865, 66, 0, 7], [865, end, 28, 0, 5]], way = [];          // equal steps in time: far apart is fast
+      for (const [x0, x1, high, from, n] of hops) for (let i = 0; i < n; i++) { const k = from + (1 - from) * (i / n); way.push([x0 + (x1 - x0) * ((k - from) / (1 - from)), floor - 4 * high * k * (1 - k)]); }
+      way.forEach(([x, y], i) => { const k = i / way.length; dot(c, x, y, R).fillStyle = mixColor(PAPER, HOT, 0.1 + 0.45 * k ** 1.5); c.fill(); });
+      name.draw(c, LEFT + 4, 92, { color: INK }); a.draw(c, LEFT - 6, 290, { color: INK }); b.draw(c, LEFT - 2, BASE, { color: INK }); what.draw(c, LEFT + 4, 562, { color: INK });
+      dot(c, end, floor, R).fillStyle = HOT; c.fill();
+    });
+  } });
+</script>
+</html>

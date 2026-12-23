@@ -11,7 +11,12 @@ because elements usually settle there). Run with .venv/bin/python.
 Limits: translation only (no scale/rotation); frames with confidence < 0.6 are dropped.
 """
 import sys, math
-import cv2, numpy as np
+if len(sys.argv) < 8 or "--help" in sys.argv:
+    sys.exit(__doc__.strip())
+try:
+    import cv2, numpy as np
+except ImportError:
+    sys.exit("track.py needs OpenCV and numpy. In a folder of your own:\n  python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy\nthen start it with .venv/bin/python. Without them, 'eyes.py curves' draws the easing as a picture and needs nothing.")
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 opts = dict(a[2:].split("=") for a in sys.argv[1:] if a.startswith("--") and "=" in a)

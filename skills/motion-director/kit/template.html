@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>My film</title>
+<!-- A film to start from. Copy it next to your files and change it.
+       node render.mjs film.html                                        preview in your browser, with sound
+       node render.mjs film.html sheet.jpg --at 0.3,0.9,1.7,2,2.6,3.8   look at the key moments before anything else
+       node render.mjs film.html film.mp4                               picture and sound, finished
+     The idea of this one: a sentence ends in a full stop. The full stop becomes the next scene, and comes back to end
+     the last one. One object, no cuts, one colour. Everything is a function of the time t, in seconds. -->
+<style>/* @font-face { font-family: "My Font"; src: url("my-font.woff2"); font-weight: 100 900; } */</style>
+<script type="module">
+import { dot, film, type } from "/kit/stage.js";
+import { clamp, cover, drop, during, ease, mix, spring, squash } from "/kit/motion.js";
+import { look, number } from "/kit/charts.js";
+
+// 1. The look: one ground, one ink, one accent, one typeface, for the whole film.
+const L = look("#F4F2EE", "#FF4B1F", `"Helvetica Neue", Inter, Arial, sans-serif`), ON = look(L.accent, "#121212", L.family);
+
+// 2. The score: when everything happens. Change a time here, and picture and sound move together.
+const T = { hook: -1, land: 0.6, grow: 1.6, count: 2.0, back: 4.0, name: 4.2, end: 6 };          // the first words are there from the first frame: it is the cover
+
+const saved = number({ value: 1240, prefix: "$", start: T.count, count: 1.2, x: 960, y: 610, size: 360, align: "center", look: ON, leave: T.back - 0.05 });
+let hook, sub, name, stop1, stop2;
+
+film({
+  width: 1920, height: 1080, fps: 60, seconds: T.end, ground: L.ground, samples: 20,
+
+  // 3. The sound: one for every event you see. Names from kit/sounds, or files of your own.
+  //    With music: { effects: [...], music: { file: "song.mp3", from: 12, gain: -8 } }
+  cues: [
+    { at: T.land, file: "tap-*", gain: -5 }, { at: T.grow + 0.3, file: "whoosh-deep", gain: -6 }, ...saved.cues,
+    { at: T.back + 0.25, file: "whoosh-round", gain: -8 }, { at: T.back + 0.55, file: "land-logo", gain: -4 },
+  ],
+
+  // 4. What is made once: words, pictures, data. Everything is measured here, so nothing is placed by eye.
+  load() {
+    const t = (text, size) => type(text, { size, weight: 700, family: L.family, tracking: -0.045 });
+    hook = t("Lunch, cooked at home", 158); sub = t("saved in a year", 104); name = t("Your name", 300);
+    stop1 = { x: 960 + hook.w / 2 + 6, y: 580 - 20, r: 20 }; stop2 = { x: 960 + name.w / 2 + 14, y: 630 - 36, r: 36 };
+  },
+
+  // 5. The picture at time t, painted from the back to the front.
+  draw(s, t) {
+    const line = (c, w, x, y, from, until, color) => w.draw(c, x, y, { color, each: (g) => {
+      const p = spring(t - from - g.i * 0.012, { duration: 0.42 }), q = during(t, until + g.i * 0.004, 0.16, ease.exit);
+      return { dy: w.size * 0.4 * (1 - p) - w.size * 0.3 * q, alpha: clamp(p * 1.5) * (1 - q), blur: 8 * (1 - clamp(p)) };
+    } });
+    // the full stop: falls, lands, takes a breath, fills the frame, and comes back somewhere else
+    const fall = drop(t - T.land + 0.3, { height: 640, fall: 0.3, keep: 0.14, hits: 3 }), breath = 0.3 * (during(t, T.grow - 0.16, 0.16, ease.camera) - during(t, T.grow, 0.12));
+    const grow = during(t, T.grow, 0.55, ease.camera), back = during(t, T.back, 0.6, ease.camera), at = t < (T.grow + T.back) / 2 ? stop1 : stop2;
+    const flat = squash(-0.5 * fall.force * Math.exp(-16 * fall.since) * Math.cos(30 * fall.since)), full = cover(at.x, at.y, s.W, s.H);
+    s.paint((c) => {
+      if (at === stop1) line(c, hook, 960 - hook.w / 2 - 20, 580, T.hook, 99, L.ink);                                       // gone while it is covered
+      if (t > T.back - 0.1) line(c, name, 960 - name.w / 2 - 36, 630, T.name, 99, L.ink);
+      const r = at === stop1 ? at.r * (1 - breath) * (full / at.r) ** grow : at.r * (full / at.r) ** (1 - back);        // sizes multiply, so the growth feels even
+      if (t > T.land - 0.3) { c.save(); c.translate(at.x, at.y + at.r - fall.up); c.scale(grow > 0 ? 1 : flat.across, grow > 0 ? 1 : flat.along); dot(c, 0, -(grow > 0 ? at.r : r), r).fillStyle = L.accent; c.fill(); c.restore(); }
+      saved.draw(c, t); line(c, sub, 960 - sub.w / 2, 790, T.count + 0.35, T.back - 0.05, ON.ink);
+    });
+  },
+});
+</script></html>

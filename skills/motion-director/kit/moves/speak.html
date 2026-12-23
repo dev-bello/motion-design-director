@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Words at the speed of speech</title>
+<!-- WORDS AT THE SPEED OF SPEECH. A sentence that builds as if someone is saying it, one phrase lit, then a jump in size.
+     Use it when words carry the scene: a hook, a claim, a voiceover that must also work with the sound off.
+     What makes it work: words land in clusters with breaths at the commas, like a voice, never at an even tick. The camera
+     keeps the newest word near the same place, so the eye rests. Only one phrase has colour. The last word is ten times
+     bigger than the first line, and nothing is in between. That jump is the point.
+     Don't: animate every letter, or make each word enter in a new way. One way in, one surprise. -->
+<script type="module">
+import { box, film, type } from "/kit/stage.js"; import { clamp, during, ease, mix, mixColor, speak, spring, track, zoom } from "/kit/motion.js";
+const PAPER = "#F4F2EE", INK = "#121212", HOT = "#FF4B1F", GREY = "#A9A59C", family = `"Helvetica Neue", Inter, Arial, sans-serif`, SIZE = 172, LEAD = 208;
+const LINES = ["You can say it slowly,", "you can say it", "all at once,", "but say it"], BIG = "first"; let words = [], last, T;
+film({ width: 1920, height: 1080, fps: 60, seconds: 6.05, ground: (t) => (T && t >= T + 0.02 ? HOT : PAPER), samples: 24,
+  cues: () => ({ room: -52, effects: [...words.filter((w) => w.at > 0).map((w) => ({ at: w.at + 0.05, file: "tick-*", gain: -16 })), { at: T, file: "rise-short", gain: -16 }, { at: T + 0.03, file: "land-heavy", gain: -3 }, { at: 5.8, file: "whoosh-round", gain: -12 }] }),
+  load() {
+    let at = -0.14; words = [];                       // it is already speaking when the film starts: the first frame is the cover
+    LINES.forEach((line, row) => { let x = 0; for (const w of speak(line, { start: at, perSecond: 3.6 })) { const t = type(w.word, { size: SIZE, weight: 700, family, tracking: -0.045 }); words.push({ ...w, t, x, row, hot: row === 2 }); x += t.w + SIZE * 0.24; at = w.until + (/[,.]$/.test(w.word) ? 0.16 : 0); } });
+    T = at + 0.34; last = type(BIG, { size: 1000, weight: 700, family, tracking: -0.055 });
+  },
+  draw(s, t) {
+    const rows = [[0, 0], ...[1, 2, 3].map((r) => [words.find((w) => w.row === r).at - 0.1, r])], y = track(rows, { duration: 0.6 })(t), push = 1 + 0.012 * t, hit = spring(t - T, { duration: 0.4, bounce: 0.14 });
+    s.paint((c) => {
+      if (t < T + 0.02) { c.translate(960, 540); c.scale(push, push); c.translate(-960, -540); for (const w of words) { if (t < w.at) continue; const k = spring(t - w.at, { duration: 0.34, bounce: 0.1 }), old = clamp(y - w.row), lit = w.hot ? HOT : mixColor(INK, GREY, clamp(old * 1.2)); w.t.draw(c, 150 + w.x, 600 + (w.row - y) * LEAD, { color: lit, each: (g) => ({ dy: 60 * (1 - k), alpha: clamp(k * 1.7) * clamp(1.5 - 0.42 * old), blur: 10 * (1 - clamp(k)) }) }); } return; }
+      const z = mix(1.5, 1, clamp(hit, 0, 1.2)) * (1 + 0.02 * (t - T)), x = 960 - last.w / 2; c.translate(960, 540); c.scale(z, z); c.translate(-960, -540); last.draw(c, x, 540 + last.cap / 2, { color: INK });
+    });
+    const out = during(t, 5.65, 0.4, ease.camera); if (out > 0) s.paint((c) => { c.fillStyle = PAPER; c.fillRect(0, 1080 * (1 - out), 1920, 1080 * out + 1); });
+  } });
+</script></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Known answers, without the stage</title>
+<style>html, body { margin: 0; background: #204060; } div { position: absolute; top: 20px; width: 80px; height: 80px; background: #FF8000; }</style>
+<div></div>
+<script>
+const box = document.querySelector("div");
+window.film = { width: 480, height: 270, fps: 30, seconds: 1, samples: 8, seek: (t) => { box.style.left = -300 + 960 * t + "px"; } };
+</script></html>

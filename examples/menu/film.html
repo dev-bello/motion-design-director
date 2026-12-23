@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The same menu, twice: filmed</title>
+<!-- Films the real page: same markup, same menu.css. Five presses, and every transition of the browser is set to the exact moment. -->
+<link rel="stylesheet" href="menu.css">
+<style>body { width: 1200px } .twice { grid-template-columns: 1fr 1fr } .finger { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgb(150 148 144 / .62); box-shadow: 0 0 0 2px rgb(255 255 255 / .5); z-index: 9 } * { cursor: none !important }</style>
+<body></body>
+<script type="module">
+import { ease, mix, spring, track } from "/kit/motion.js";
+const page = new DOMParser().parseFromString(await (await fetch("index.html")).text(), "text/html"); document.body.append(page.querySelector("main"));
+const [usual, share] = document.querySelectorAll(".box"), toast = document.querySelector(".toast"), sides = document.querySelectorAll(".side"), fingers = [...sides].map((s) => { const f = document.createElement("i"); f.className = "finger"; s.append(f); return f; });
+const set = (el, name, on) => el.toggleAttribute(name, on), first = share.querySelector(".item");
+// the score
+const STEPS = [
+  [0.75, () => { set(usual, "data-open", true); set(share, "data-open", true); }], [1.95, () => set(first, "data-under", true)], [2.35, () => set(first, "data-press", true)],
+  [2.47, () => { set(usual, "data-open", false); set(share, "data-open", false); set(share, "data-done", true); set(toast, "data-open", true); set(first, "data-under", false); set(first, "data-press", false); }],
+  [4.15, () => { set(share, "data-done", false); set(toast, "data-open", false); }],
+];
+const clear = () => { for (const [el, names] of [[usual, ["data-open"]], [share, ["data-open", "data-done"]], [toast, ["data-open"]], [first, ["data-under", "data-press"]]]) for (const n of names) el.removeAttribute(n); };
+const still = document.createElement("style"); still.textContent = "* { transition: none !important }"; let now = -2, moving = [];
+const fx = track([[-1, 420], [0.45, 318, { duration: 0.55, bounce: 0 }], [1.55, 236, { duration: 0.5, bounce: 0 }], [3.1, 420, { duration: 0.8, bounce: 0 }]]), fy = track([[-1, 470], [0.4, 156, { duration: 0.55, bounce: 0 }], [1.6, 232, { duration: 0.5, bounce: 0 }], [3.05, 470, { duration: 0.8, bounce: 0 }]]);
+const down = (t, at) => spring(t - at + 0.09, { duration: 0.12, bounce: 0 }) - spring(t - at - 0.02, { duration: 0.22, bounce: 0 });
+window.film = { width: 1200, height: 560, fps: 60, seconds: 5, samples: 6,
+  seek(t) {
+    const step = STEPS.findLastIndex(([at]) => at <= t);
+    if (step !== now || !moving.length) { // stand still in the state before this step, then let the browser start its transitions
+      if (step !== now) { document.head.append(still); clear(); STEPS.slice(0, Math.max(0, step)).forEach(([, go]) => go()); document.body.offsetWidth; still.remove(); document.body.offsetWidth; STEPS[step]?.[1](); document.body.offsetWidth; moving = document.getAnimations(); for (const a of moving) a.pause(); now = step; }
+    }
+    for (const a of moving) a.currentTime = Math.min(a.effect.getComputedTiming().endTime - 0.01, (t - (STEPS[step]?.[0] ?? 0)) * 1000);
+    const press = Math.max(down(t, 0.75), down(t, 2.42)); share.querySelector(".panel").style.transform = `scale(${1 - 0.03 * down(t, 0.75)})`;
+    fingers.forEach((f, i) => { const x = fx(t), y = fy(t) + (i === 0 && t > 1.55 && t < 3.6 ? 14 * spring(t - 1.6, { duration: 0.5, bounce: 0 }) * (1 - spring(t - 3.05, { duration: 0.8, bounce: 0 })) : 0); f.style.transform = `translate(${x}px, ${y}px) scale(${1 - 0.22 * press})`; });
+  } };
+</script>
+</html>

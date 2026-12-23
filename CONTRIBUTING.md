@@ -1,19 +1,48 @@
-# Contributing to Motion Director
+# Help out
 
-Thanks for helping make this skill smarter. The bar is **evidence, not opinion**.
+Thank you. The most useful things, easiest first:
 
-## Ways to help
-- **Add a reference analysis.** Study a motion piece with `workflows/analyse-reference.md` and add `knowledge/refs/<ID>.md`. Tag every claim:
-  - `[O]` seen on frames
-  - `[M]` measured
-  - `[I]` inferred
-  - `[H]` hypothesis
-- **Strengthen or challenge a principle.** In `knowledge/principles.md`, add your reference as evidence or as a counterexample. Counterexamples are just as valuable.
-- **Add a render test.** Build the principle in `examples/remotion-tests`, render it, inspect the frames, and write what happened in `knowledge/tests.md`. Include what failed.
-- **Fill a gap.** See "Biggest gaps" in `knowledge/taxonomy.md` (true 3D, springs/overshoot, sound design).
+| You have | Do this |
+|---|---|
+| **Five minutes** | Say one sentence to it and [show what came out](https://github.com/dev-bello/motion-director/issues), good or bad. Bad is more useful |
+| **Windows or Linux** | Try it and say what broke. It was built on a Mac |
+| **A film you love** | Take it apart with [`analyse-reference.md`](skills/motion-director/workflows/analyse-reference.md) and send the notes. Links and numbers only, never the film |
+| **A film that breaks a rule and is good** | Send that first. A counterexample is worth more than a tenth example |
+| **A move** | One file in [`kit/moves/`](skills/motion-director/kit/moves), one idea, 4 to 8 seconds, with sound, and it passes `doctor.py` |
+| **Ears** | All sound here was measured and never heard. Tell us which of the [47 sounds](skills/motion-director/kit/sounds) are wrong for their job |
+| **Another language or culture** | Tell us what reads differently where you live |
+
+## Say how sure you are
+
+Every statement in the library carries a tag. Please keep that up.
+
+| Tag | Means |
+|---|---|
+| `[M]` | measured |
+| `[O]` | seen on the frames |
+| `[tested]` | built, rendered and looked at |
+| `[C]` | craft: taught for a long time, not tested here |
+| `[P]` | from a maker's own notes |
+| `[R]` | from feedback on real work |
+| `[I]` | worked out from what can be seen |
+| `[H]` | a guess, waiting for a test |
+
+Several films from one studio count as **one** source.
 
 ## Rules
-1. **Never commit video files, frames or transcripts of other people's work.** Describe and measure; don't redistribute.
-2. Count references from the same studio or creator as **one** source.
-3. Don't present general knowledge as research. If you didn't inspect it, say so.
-4. Keep `SKILL.md` short. Detail goes in `knowledge/`.
+
+1. **Never add other people's films, frames, music or transcripts.** Describe them and link to them.
+2. New sounds, pictures and typefaces need a licence that allows any use, and a line in [`CREDITS.md`](CREDITS.md).
+3. No new dependencies. Python uses its standard library and ffmpeg, JavaScript uses Node and the browser.
+4. Plain words. If your neighbour would not understand it, write it again.
+5. `SKILL.md` stays short. Details go into chapters.
+
+## Before you send it
+
+```bash
+node --test tests/*.test.mjs
+python3 tests/test_tools.py; python3 tests/test_sound.py; python3 tests/test_scout.py; python3 tests/test_cutout.py
+node tools/build.mjs
+```
+
+The last line makes the files in `downloads/` and says when a number in the README is no longer true. How the folders fit together is in [`AGENTS.md`](AGENTS.md).

@@ -1,413 +1,267 @@
+<a href="https://dev-bello.github.io/motion-director/"><img src="docs/media/a-dot-can.webp" width="100%" alt="A motion design film made by an AI with Motion Director. One orange dot falls onto the word fall, stretches into a button, hides in the letter i, becomes a switch, a song, a price, a place on a map and one face in a crowd, then fills the room and stops."></a>
+
 <div align="center">
 
-# 🎬 Motion Director
+# Motion Director
 
-### Teach Claude to think like a motion designer.
+### Motion design for any AI. One sentence in, a finished film out.
 
-**A free, open-source [Claude skill](#-wait-whats-a-skill) built by studying real motion graphics frame by frame,**<br>
-**measuring them, and testing the findings in real renders.**
+A free **skill** and **MCP server** for Claude, Codex, Cursor, Gemini CLI and every other AI agent.<br>
+It has the idea, finds the pictures, data, music and sounds, animates, renders, and checks its own work.
 
-<br>
+[![Agent skill](https://img.shields.io/badge/agent-skill-FF4B1F?style=flat-square&labelColor=121214)](#-install)
+[![MCP server](https://img.shields.io/badge/MCP-server-FF4B1F?style=flat-square&labelColor=121214)](#-install)
+[![No keys, no accounts](https://img.shields.io/badge/keys_and_accounts-none-FF4B1F?style=flat-square&labelColor=121214)](#-what-it-finds-by-itself)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FF4B1F?style=flat-square&labelColor=121214)](LICENSE)
 
-[![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](#-install-in-2-minutes)
-[![Principles](https://img.shields.io/badge/principles-44-16181d?style=for-the-badge)](skills/motion-director/knowledge/principles.md)
-[![References](https://img.shields.io/badge/references_studied-23-ff5a1f?style=for-the-badge)](skills/motion-director/knowledge/refs)
-[![License: MIT](https://img.shields.io/badge/license-MIT-1f9d55?style=for-the-badge)](LICENSE)
-
-[![GitHub stars](https://img.shields.io/github/stars/dev-bello/motion-director?style=social)](https://github.com/dev-bello/motion-director/stargazers)
-
-<br>
-
-<img src="assets/handoff-comparison.gif" width="640" alt="The same zoom transition twice. Left: it speeds up into the cut and flows into the next scene. Right: it slows down and stalls on a flat orange screen.">
-
-<sub><b>One finding, tested:</b> the same transition, one setting changed. Speeding up <i>into</i> a cut flows; slowing down stalls.<br>Motion Director knows the difference, and why.</sub>
-
-<br><br>
-
-**[Install](#-install-in-2-minutes)** · **[See it in action](#-see-it-in-action)** · **[What can I use it for?](#-what-can-i-use-it-for)** · **[How it works](#-how-it-works)** · **[FAQ](#-faq)**
+**[▶ Watch with sound](https://dev-bello.github.io/motion-director/)** &nbsp;·&nbsp; [See it in action](#-see-it-in-action) &nbsp;·&nbsp; [Install](#-install) &nbsp;·&nbsp; [What to say](#-what-to-say) &nbsp;·&nbsp; [Questions](#-questions)
 
 </div>
 
 <br>
 
-> [!TIP]
-> **⭐ If this saves you time or makes your videos better, please star the repo.** It's free, it takes one click, and it's the only way I know people want more of this (more references, more tests, more skills).
+## 🎥 See it in action
+
+The whole brief was one sentence:
+
+> **A short film that makes people stop throwing food away.**
+
+<a href="https://dev-bello.github.io/motion-director/#bread"><img src="docs/media/one-second.webp" width="100%" alt="The finished film. A crust that looks like the surface of a planet: This is not Mars. A lamp goes on: It's bread. The years run from 1490 BC to 2026: Nobody threw it away. Then: We throw away a billion meals a day. In exactly one second 11,574 loaves fall into the picture. Too old to eat. Yours isn't."></a>
+
+Nobody told it what to show. This is what it did with the sentence, by itself:
+
+<img src="docs/media/making-of.webp" width="100%" alt="Six steps from one sentence to a film: the sentence is typed; a billion meals a day from the UN Environment Programme is worked out as 11,574 a second; four free museum photos are found and one is chosen; the loaf is cut out of its background; a lamp moves around it and lights it from every side; 114 sounds are placed on the timeline.">
+
+The bread is real: about 3,500 years old, [photographed by The Met](https://www.metmuseum.org/art/collection/search/548984), free for any use. The number is from the [United Nations](https://www.unep.org/resources/publication/unep-food-waste-index-report-2024). No AI pictures, no template, no paid library. [All of its code](examples/one-second) is here.
 
 <br>
 
-## 🤔 Wait, what's a "skill"?
+## 🧩 Twelve moves to start from
 
-If you've never used one, here's the short version.
-
-**Claude** is an AI assistant (made by Anthropic). A **skill** is a folder of instructions and knowledge that Claude can load when a task needs it, a bit like handing a new colleague a detailed playbook before they start.
-
-Without this skill, if you ask Claude to *"make a launch video for my app"*, you get generic motion: things fade in, things slide, maybe a bounce. **With** this skill, Claude:
-
-- 🎯 asks what each movement is *for* before animating it
-- 🔀 designs transitions from the **relationship between two scenes** instead of picking a preset wipe
-- ⏱️ uses measured timing (how many frames, which speed curve) instead of guessing
-- 🧪 checks its own renders frame by frame, and catches its own bugs
-- 🚫 avoids the clichés that make videos look like every other "AI product" ad
-
-You don't need to know any of the jargon. Talk to Claude normally; the skill does the rest.
-
-<br>
-
-## 🎞️ See it in action
-
-Every clip below was **made with this skill**: an original design, rendered in [Remotion](https://www.remotion.dev/), then inspected frame by frame. Each one demonstrates a principle the skill teaches.
+Small finished films with sound, one idea in one file. Say what should be in them, or open the code.
 
 <table>
 <tr>
-<td align="center" width="33%">
-<img src="assets/flip-pay.gif" width="260" alt="A payment card flips over and becomes a green Paid confirmation"><br>
-<b>Flip as a state change</b><br>
-<sub>The content swaps at the exact moment the card is edge-on. You never see the "cut".</sub>
-</td>
-<td align="center" width="33%">
-<img src="assets/trust-moment.gif" width="260" alt="The background dims, a payment dialog stays sharp, the user confirms, a check mark draws in"><br>
-<b>The trust moment</b><br>
-<sub>For money apps: dim the world, keep the decision sharp, hold, then confirm.</sub>
-</td>
-<td align="center" width="33%">
-<img src="assets/product-wipe.gif" width="260" alt="A phone rises from below and covers the words Pay it"><br>
-<b>The product is the wipe</b><br>
-<sub>The claim gets covered by its proof. No extra transition needed.</sub>
-</td>
+<td width="33%"><a href="skills/motion-director/kit/moves/match.html"><img src="docs/media/moves/match.webp" alt="Match cut animation: a circle in the same spot is a coffee, a wheel, a record and a moon"></a><br><b>Match cut</b><br><sub>One circle, one whole day.</sub></td>
+<td width="33%"><a href="skills/motion-director/kit/moves/through.html"><img src="docs/media/moves/through.webp" alt="Kinetic typography transition: the camera flies through the letter o into the next scene"></a><br><b>Through the letter</b><br><sub>The next scene was already inside.</sub></td>
+<td width="33%"><a href="skills/motion-director/kit/moves/freeze.html"><img src="docs/media/moves/freeze.webp" alt="3D freeze frame: flying cards stop in the air while the camera moves around one red card"></a><br><b>Freeze</b><br><sub>Time stops. The camera does not.</sub></td>
 </tr>
 <tr>
-<td align="center">
-<img src="assets/slot-pill.gif" width="260" alt="Send followed by an orange pill whose word changes and whose width adjusts"><br>
-<b>Morphing container</b><br>
-<sub>Your eye stays anchored while the words roll and the pill resizes.</sub>
-</td>
-<td align="center">
-<img src="assets/material.gif" width="260" alt="A heavy coin drops and lands hard; a light paper flutters down"><br>
-<b>Material defines motion</b><br>
-<sub>Same drop, two materials: heavy lands hard, light drifts and tumbles.</sub>
-</td>
-<td align="center">
-<img src="assets/blur-swap.gif" width="260" alt="A card scrolls up with motion blur and arrives showing new content"><br>
-<b>Swap hidden in the blur</b><br>
-<sub>The screen changes during the motion blur, so it reads as a single scroll.</sub>
-</td>
+<td><a href="skills/motion-director/kit/moves/pullback.html"><img src="docs/media/moves/pullback.webp" alt="Pull back animation: from a woman reading at a window to the building, the city, and the full stop of a sentence"></a><br><b>Pull back</b><br><sub>A window, a city, a full stop.</sub></td>
+<td><a href="skills/motion-director/kit/moves/become.html"><img src="docs/media/moves/become.webp" alt="UI animation: a send button becomes its own progress and then its own receipt"></a><br><b>Become</b><br><sub>A button turns into its result.</sub></td>
+<td><a href="skills/motion-director/kit/moves/people.html"><img src="docs/media/moves/people.webp" alt="Animated chart: 800 dots are a crowd, then a bar chart, then one single person"></a><br><b>People</b><br><sub>Every dot is somebody.</sub></td>
 </tr>
 <tr>
-<td align="center">
-<img src="assets/word-build.gif" width="260" alt="Get paid the same day builds word by word with same day in orange"><br>
-<b>Emphasis in reading order</b><br>
-<sub>Words land 3 frames apart; weight and colour, not size, carry the key words.</sub>
-</td>
-<td align="center">
-<img src="assets/triplet.gif" width="260" alt="Tap it, Hold it, Own it, with the last on orange"><br>
-<b>The triplet</b><br>
-<sub>Three identical beats build a rhythm. The third carries the payload.</sub>
-</td>
-<td align="center">
-<img src="assets/handoff-comparison.gif" width="260" alt="Side-by-side comparison of two zoom transitions"><br>
-<b>Hand-offs speed up</b><br>
-<sub>A transition into a new scene should end <i>fast</i>. The new scene does the slowing down.</sub>
-</td>
+<td><a href="skills/motion-director/kit/moves/glass.html"><img src="docs/media/moves/glass.webp" alt="Liquid glass animation: a lens slides over the words morning, noon, evening and night while the light changes"></a><br><b>Glass</b><br><sub>It bends what is behind it.</sub></td>
+<td><a href="skills/motion-director/kit/moves/speak.html"><img src="docs/media/moves/speak.webp" alt="Kinetic typography: a sentence builds at the speed of speech, then one word fills the screen"></a><br><b>Speak</b><br><sub>Words at the speed of speech.</sub></td>
+<td><a href="skills/motion-director/kit/moves/focus.html"><img src="docs/media/moves/focus.webp" alt="Depth of field animation: the focus walks from one floating app card to the next"></a><br><b>Focus</b><br><sub>The lens does the pointing.</sub></td>
+</tr>
+<tr>
+<td><a href="skills/motion-director/kit/moves/hundred.html"><img src="docs/media/moves/hundred.webp" alt="Animated map: one hundred dots leave the world map and form a square, 18 of them light up"></a><br><b>A hundred of us</b><br><sub>A map becomes a number.</sub></td>
+<td><a href="skills/motion-director/kit/moves/mark.html"><img src="docs/media/moves/mark.webp" alt="Logo animation: two half circles roll towards each other and become the logo"></a><br><b>The mark</b><br><sub>A logo that explains itself.</sub></td>
+<td><a href="skills/motion-director/kit/moves/scale.html"><img src="docs/media/moves/scale.webp" alt="Animated line chart: solar power grows out of the top of the chart and the scale opens to hold it"></a><br><b>The scale opens</b><br><sub>The chart cannot hold it.</sub></td>
 </tr>
 </table>
 
-<div align="center"><sub>All demo source code is in <a href="examples/remotion-tests"><code>examples/remotion-tests</code></a>. Copy it, change it, learn from it.</sub></div>
+<br>
+
+## 🎛️ Everything motion design is
+
+<img src="docs/media/twenty-four.webp" width="100%" alt="The 24 parts of motion design, each shown by the same orange dot: timing, curves, weight, wind-up, follow-through, arcs, becoming, match cut, order, rhythm, camera, focus, depth, light, type, data, sound, colour, reveal, loop, crowds, glass, interface and stillness.">
+
+<div align="center">
+
+[Timing](skills/motion-director/knowledge/timing.md) · [Transitions](skills/motion-director/knowledge/transitions.md) · [Type](skills/motion-director/knowledge/type.md) · [Camera](skills/motion-director/knowledge/camera.md) · [Light and colour](skills/motion-director/knowledge/frame.md) · [Sound](skills/motion-director/knowledge/sound.md) · [Mood](skills/motion-director/knowledge/vibes.md) · [Charts](skills/motion-director/knowledge/data.md) · [Logos](skills/motion-director/knowledge/logos.md) · [Interfaces](skills/motion-director/knowledge/interface.md) · [Products](skills/motion-director/knowledge/product.md) · [People](skills/motion-director/knowledge/people.md) · [Story](skills/motion-director/knowledge/story.md) · [Taste](skills/motion-director/knowledge/taste.md) · [Wow](skills/motion-director/knowledge/wow.md) · [Safety](skills/motion-director/knowledge/safety.md)
+
+</div>
+
+27 chapters, readable for people too. Behind them are 74 principles, and [each one says how sure it is](skills/motion-director/knowledge/principles.md): measured on real films, seen, craft, or a guess.
 
 <br>
 
-## 🚀 Install in 2 minutes
+## 👆 UI animation too
 
-Pick where you use Claude. You only need **one** of these.
+The same menu, twice. Left, the way it usually comes out. Right, directed.
 
-<details open>
-<summary><b>🖥️ Option A: Claude Code</b> (the Code tab in the Claude desktop app, or the <code>claude</code> terminal command)</summary>
+<a href="https://dev-bello.github.io/motion-director/#interface"><img src="docs/media/menu.webp" width="100%" alt="UI animation, before and after. Left, by default: the menu fades in below the button, and a message appears at the bottom of the screen, far from the finger. Right, directed: the share button itself opens into the menu, closes again, and says Copied, right where the finger is."></a>
 
-<br>
-
-**Step 1. Download this repo.** Open your terminal (on Mac: press <kbd>⌘</kbd> + <kbd>Space</kbd>, type "Terminal", press Enter) and paste:
-
-```bash
-git clone https://github.com/dev-bello/motion-director.git
-```
-
-> Don't have `git`? Click the green **Code** button at the top of this page → **Download ZIP**, then unzip it.
-
-**Step 2. Copy the skill into Claude's skills folder.**
-
-On **Mac / Linux**:
-
-```bash
-mkdir -p ~/.claude/skills && cp -R motion-director/skills/motion-director ~/.claude/skills/
-```
-
-On **Windows** (PowerShell):
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse motion-director\skills\motion-director "$HOME\.claude\skills\"
-```
-
-**Step 3. Start a new Claude Code session.** That's it. The skill loads automatically when your request is about motion.
-
-> **Want it for one project only?** Copy the folder into `.claude/skills/` inside that project instead.
->
-> **How to remove it:** delete the `motion-director` folder from `~/.claude/skills/`.
-
-</details>
-
-<details>
-<summary><b>💬 Option B: claude.ai</b> (the regular chat on the web or desktop app)</summary>
+The button becomes the menu, and the menu becomes the answer, right where your finger is. You can turn it around in the middle, it works with a keyboard, and it is plain CSS. **[Press them both](https://dev-bello.github.io/motion-director/#interface)** or [read the code](examples/menu).
 
 <br>
 
-1. Download **[`downloads/motion-director.zip`](downloads/motion-director.zip)** (click it, then the download button). **Don't unzip it.**
-2. On [claude.ai](https://claude.ai), open **Settings → Capabilities** and find **Skills**.
-   - If it's greyed out, switch on **code execution / file creation** first.
-3. Click **Upload skill**, choose the zip, and make sure **motion-director** is switched on.
+## 🔬 It checks its own work
 
-> **Note:** on claude.ai, the video-measuring scripts usually can't run (they need ffmpeg on your computer). Claude says so openly and works from the screenshots and descriptions you give it. Everything else (planning, critique, timing advice) works fully.
+It never saw its film. So it takes it apart: frame by frame, movement by movement, sound by sound.
 
-</details>
-
-### ✅ Check that it works
-
-Ask Claude:
+<img src="docs/media/anatomy.webp" width="100%" alt="The first film taken apart: eight frames, a graph of how much moves, the sound wave with the name of every sound effect, and seven checks passed with 0 to fix.">
 
 ```text
-Using the motion-director skill, how should a "payment successful" animation move, and why?
+$ python3 doctor.py a-dot-can.mp4
+  LOOK  flashing       a small area changes from light to dark more than 3 times a second
+                       from 0:01.12, over about 3% of the frame
+  OK    single frames  no stray frames
+  OK    stutter        moves have no repeated frames
+  OK    gradients      smooth
+  OK    loudness       -14.6 LUFS (target -14), highest peak -1.3 dB
+  0 to fix, 1 to look at. This checks for faults, not for quality:
+  watch it with the sound on, then off.
 ```
 
-If the answer mentions things like *swapping content at an occluded moment*, *exits faster than entrances* or *no bounce on money confirmations*, you're all set. 🎉
-
-> **Tip:** Claude decides on its own when to use a skill. If it doesn't kick in, start your message with **`/motion-director`** (Claude Code) or say *"use the motion-director skill"*.
-
 <br>
 
-## 💡 What can I use it for?
+## 🚀 Install
 
-| You want to… | Just say something like… | What the skill brings |
-|---|---|---|
-| 🚀 **Make a product launch video** | *"Plan a 15-second launch video for our new instant-transfer feature."* | Three genuinely different concepts, a timing table, a plan for every transition, a trust beat for money flows |
-| ✨ **Animate a logo** | *"Animate our logo. Here's why it's shaped this way…"* | Motion that explains the logo's idea, not a generic spin-and-glint |
-| 🔤 **Do kinetic typography** | *"Turn this 20-word manifesto into a reel."* | Which words carry the meaning, the stagger timing, one "type does what it says" moment |
-| 📚 **Make an explainer** | *"60-second explainer on how escrow protects buyers."* | One physical metaphor per sentence, cuts timed to speech, a recurring visual callback |
-| 🔀 **Design transitions** | *"Connect these 5 app screens seamlessly."* | A designed bridge between each pair of screens, and where to hide each swap |
-| 🔍 **Study a reference video** | *"Break down this video's motion frame by frame."* | Beat timeline, measured durations and speed curves, a reproduction plan (Claude Code) |
-| 🩺 **Critique your own render** | *"Here's my render. What's wrong with it?"* | A quality rating, plus fixes like *"at 0:02, cut the exit to 6 frames"* instead of *"make it pop"* |
-| 🎓 **Learn motion design** | *"Give me an exercise to practise easing."* | Drills built from the research, with what to look for |
+**One line, for about 80 AI agents:** Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and many more.
 
-### Works with your tools
-
-The principles don't depend on any one tool. The skill gives you exact values for:
-
-| | Tool | What you get |
-|---|---|---|
-| ⚛️ | **Remotion** (React video) | `Easing.bezier(...)`, `spring()` configs, ready-to-run examples |
-| 🌐 | **CSS / Framer Motion** | `cubic-bezier()` values, spring settings |
-| 🎛️ | **DaVinci Resolve / Fusion** | How to shape curves in the spline editor |
-| 🧩 | **Tesseract, After Effects, others** | The principle plus the timing in frames, which carry over to any keyframe tool |
-
-<br>
-
-## 🧠 How it works
-
-```mermaid
-flowchart LR
-    A["🎞️ 23 reference videos"] --> B["🔬 Frame-by-frame analysis<br/>contact sheets, cut detection,<br/>motion curves, audio timing"]
-    B --> C["📏 Element tracking<br/>real speed curves<br/>from real pixels"]
-    C --> D["📚 44 principles<br/>each tagged with evidence<br/>and counterexamples"]
-    D --> E["🧪 Render tests<br/>rebuild in Remotion,<br/>inspect, fix, re-render"]
-    E --> F["🎬 Motion Director skill"]
-    E -. "bugs found → new rules" .-> D
+```bash
+npx skills add dev-bello/motion-director
 ```
 
-Most "AI design" prompts are a list of opinions. This skill is different in one way: **every rule says how strong its evidence is.**
-
-| Tag | Meaning |
-|:---:|---|
-| **[O]** | Seen directly on the frames |
-| **[M]** | Measured (frame counts, speed curves, audio timing) |
-| **[I]** | Inferred, i.e. a likely production method, not proven |
-| **[H]** | Hypothesis, still being tested |
-
-Each principle is also marked **single** (one source), **repeated** (2–3 sources) or **established** (4+ independent sources, with no unexplained counterexample). When Claude leans on a weak rule, it's instructed to say so.
+[![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-121214?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=motion-director&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjpkZXYtYmVsbG8vbW90aW9uLWRpcmVjdG9yIl19)
+[![Add to VS Code](https://img.shields.io/badge/Add_to-VS_Code-121214?style=for-the-badge&logo=githubcopilot&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=motion-director&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Adev-bello%2Fmotion-director%22%5D%7D)
 
 <details>
-<summary><b>🔎 A real example: the skill corrected itself</b></summary>
-
-<br>
-
-An early analysis claimed a phone in one reference moved "smoothly at both ends" (ease-in-out), based on whole-frame motion data. The element-tracking tool then followed the phone itself and found a **fast start with a long slow-down** (ease-out). The whole-frame method had blended several overlapping movements together.
-
-So the skill now has a rule: **never claim a speed curve without tracking the element.** That correction is in the files, with the before and after.
-
-</details>
-
-<details>
-<summary><b>🐛 Bugs the render tests caught (now built into the skill as checks)</b></summary>
-
-<br>
-
-1. **Zoom aimed 27 pixels off.** At 90× zoom, that sent the target off-screen and the transition broke. → *Measure the zoom target from a rendered frame. Never guess it from layout.*
-2. **Covered text popped out of view.** It was removed while its edge was still visible behind a moving object. → *Never remove a covered element while its cover is still moving.*
-3. **Text touching the edges** in two demos. → *Check every render at phone size before shipping.*
-
-</details>
-
-<br>
-
-## 📦 What's inside
+<summary><b>Claude Code</b>, as a plugin</summary><br>
 
 ```text
-motion-director/
-├── skills/motion-director/          ← 🎬 THE SKILL (this is what you install)
-│   ├── SKILL.md                     ← the short entry point Claude reads first
-│   ├── workflows/
-│   │   ├── direct-a-brief.md        ← turn a vague idea into a motion plan
-│   │   ├── analyse-reference.md     ← study any video frame by frame
-│   │   └── critique.md              ← review a render with exact fixes
-│   ├── knowledge/
-│   │   ├── principles.md            ← 44 principles with evidence levels
-│   │   ├── curves.md                ← speed curves + values for each tool
-│   │   ├── combinations.md          ← 7 patterns that work together (+ clichés to avoid)
-│   │   ├── quality-levels.md        ← from "basic" to "outstanding", with examples
-│   │   ├── taxonomy.md              ← 22 topics, with honest coverage gaps
-│   │   ├── examples.md              ← how to answer 6 kinds of brief
-│   │   ├── exercises.md             ← practice drills
-│   │   ├── tests.md                 ← render tests and what they found
-│   │   └── refs/                    ← one evidence file per reference studied
-│   └── scripts/                     ← analysis tools (ffmpeg + Python)
-├── examples/remotion-tests/         ← source for every demo GIF above
-├── downloads/motion-director.zip    ← ready-to-upload file for claude.ai
-└── assets/                          ← the GIFs in this README
+/plugin marketplace add dev-bello/motion-director
+/plugin install motion-director@dev-bello
 ```
 
-<details>
-<summary><b>🛠️ Optional: set up the video analysis tools</b> (only for "study this reference video")</summary>
-
-<br>
-
-Planning, critique and advice work without any of this. These tools are only for measuring videos in **Claude Code**.
-
-| Tool | What it does | Install (Mac) |
-|---|---|---|
-| `ffmpeg` | Reads video, extracts frames, measures motion and audio | `brew install ffmpeg` |
-| `yt-dlp` *(optional)* | Downloads a video from a link | `brew install yt-dlp` |
-| Python + OpenCV *(optional)* | Tracks one element to measure its real speed curve | `python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy` |
-| `whisper-cli` *(optional)* | Transcribes voiceover to check if cuts follow speech | `brew install whisper-cpp` + a model file |
-
-Then ask Claude: *"Use the motion-director skill to analyse `my-reference.mp4`."*
-
+Then just ask for something that moves. To be sure it is used, start with `/motion-director`.
 </details>
 
 <details>
-<summary><b>▶️ Run the demos yourself</b></summary>
+<summary><b>The Claude app</b> (web, desktop), without a terminal</summary><br>
 
-<br>
+1. Download **[motion-director.zip](https://github.com/dev-bello/motion-director/raw/main/downloads/motion-director.zip)**. Do not unzip it.
+2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add**, then **Upload plugin**, and give it the zip. In the older menu it is *Customize → Skills → + → Create skill → Upload a skill*.
+3. If it asks: *code execution and file creation* must be on, under Settings → Capabilities.
 
-You need [Node.js](https://nodejs.org/) installed.
+There it can direct, write and judge. Rendering a film needs a computer with the programs below.
+</details>
 
-```bash
-cd examples/remotion-tests
-npm install
-npx remotion studio src/index.ts
+<details>
+<summary><b>Any app that speaks MCP</b> (Claude Desktop, Cursor, Windsurf, VS Code, Codex …)</summary><br>
+
+```json
+{ "mcpServers": { "motion-director": { "command": "npx", "args": ["-y", "github:dev-bello/motion-director"] } } }
 ```
 
-This opens a preview in your browser where you can scrub through every demo. To export one as a video:
+In Claude Code: `claude mcp add motion-director -- npx -y github:dev-bello/motion-director`
+
+MCP is a common plug between AI apps and tools. This one gives your AI 13 tools: find and take material, cut out, describe a sound, start a film, look at it, render it, check it, and read the library.
+</details>
+
+<details>
+<summary><b>ChatGPT, Gemini, Grok, DeepSeek, or any other chat</b></summary><br>
+
+Download **[motion-director-any-ai.md](https://github.com/dev-bello/motion-director/raw/main/downloads/motion-director-any-ai.md)** and attach it to a chat. It is the whole library in one file. You get the idea, the timing, the sound list and the finished page as code.
+</details>
+
+<details>
+<summary><b>What your computer needs</b> to render films</summary><br>
+
+[Node.js](https://nodejs.org) 22 or newer, [Python](https://www.python.org) 3, [ffmpeg](https://ffmpeg.org), and Chrome, Edge or Brave. Nothing else to install, nothing is uploaded.
 
 ```bash
-npx remotion render src/index.ts FlipPay out/flip-pay.mp4
+brew install node python ffmpeg                                          # Mac
+winget install OpenJS.NodeJS Python.Python.3.13 Gyan.FFmpeg              # Windows
+sudo apt install nodejs python3 ffmpeg chromium                          # Linux: check that node is 22 or newer
 ```
 
-> Remotion is free for individuals and small teams. Larger companies need a paid licence, so [check their terms](https://www.remotion.dev/docs/license) before commercial use.
-
+Built and tested on a Mac. Windows and Linux should work and have not been tried: [tell me](https://github.com/dev-bello/motion-director/issues) what happens.
 </details>
 
 <br>
 
-## 🎯 A few principles to start with
+## 💬 What to say
 
-You don't need the skill to use these. They're the most useful findings, in plain English:
+One sentence is enough. It decides the rest and tells you what it assumed.
 
-1. **Design each transition from the two scenes it connects.** Something in scene A should *become* scene B. If nothing can, a clean cut beats a fancy wipe.
-2. **Swap content when nobody can see it:** when a card is edge-on, during a motion blur, or behind a passing object.
-3. **Things leaving should be faster than things arriving.** Attention belongs to what's new.
-4. **Arrivals slow down at the end; hand-offs speed up into the cut.** Pick one curve per type of move and keep it for the whole video.
-5. **Build from your own product.** Use your real buttons, cards and icons as the motion vocabulary. Then no one can mistake your video for someone else's.
-6. **For money, earn trust:** no bouncy confirms, show the amount clearly, hold on the decision for at least a second, and never fake a fast click.
-7. **The strip test:** remove the blur, glow and particles. If the video stops working, the problem is the idea, not the effects.
+| Say | Get |
+|---|---|
+| *"Make a launch film for my app. The code is in this folder."* | A product film with your real screens, colours and words |
+| *"Animate our logo."* | A logo animation that explains the mark, ready for video and web |
+| *"Turn this sentence into a reel."* | Kinetic typography, tall, at the speed of speech |
+| *"Show how fast solar power grew."* | An animated chart from real data, with its source |
+| *"This menu feels cheap. Fix how it moves."* | UI animation in your own code: CSS, Motion, GSAP, React |
+| *"What is wrong with film.mp4?"* | A critique with exact times and exact fixes |
+| *"How did they do this? clip.mp4"* | A motion study: timing, curves, cuts, sound |
+| *"Find a free, warm song for 40 seconds."* | Music that fits, checked for tempo and mood, with the credit to write |
+
+<br>
+
+## 🧭 What it finds by itself
+
+No key, no account, no bill. Only licences that allow changes and commercial use, and the credits are written for you.
+
+| | Where it looks |
+|---|---|
+| **Pictures** | The Met, Smithsonian, Cleveland Museum of Art, Wellcome Collection, NASA, Wikimedia Commons, WordPress Photos, Openverse |
+| **Film** | NASA, Internet Archive, Wikimedia Commons. With your own free key also Pexels and Pixabay |
+| **Music** | Incompetech, ccMixter, Openverse. It measures tempo, key and mood, and finds the best 40 seconds |
+| **Sounds** | 47 built in, free for any use. Then Freesound and Wikimedia Commons |
+| **Numbers and maps** | Our World in Data, geoBoundaries, Natural Earth |
+| **Icons and typefaces** | Iconify, Google Fonts, checked against the letters of your language |
+| **Ideas to study** | [Open UI](https://github.com/21ar/open-ui), Are.na, and any clip you give it |
+
+<br>
+
+## ❓ Questions
+
+<details>
+<summary><b>Does it use an AI video generator?</b></summary><br>
+No. Your AI writes the film as code, and your own computer renders it. So text stays sharp, numbers stay right, your logo stays your logo, and "make it blue" changes one word and not the whole film. If you want generated footage inside a film, there is <a href="skills/motion-director/knowledge/generated.md">a chapter for it</a>.
+</details>
+
+<details>
+<summary><b>Do I need After Effects, or to know how to code?</b></summary><br>
+No. You talk, it makes the film. If you already work in After Effects, DaVinci Resolve, Remotion, GSAP, Motion or CSS, it gives you the timing and the curves for that tool.
+</details>
+
+<details>
+<summary><b>What is a skill? What is an MCP server?</b></summary><br>
+A skill is a folder of knowledge and tools that an AI opens when a task needs it, like a handbook for a new colleague. An MCP server is a small program that gives an AI app new buttons to press. This repository is both. Most people only need the one line under <a href="#-install">Install</a>.
+</details>
+
+<details>
+<summary><b>Is it free? May I sell what I make?</b></summary><br>
+Yes and yes. MIT licence: use it, change it, use it for clients. Pictures and music that it finds have their own licences. It only takes ones that allow commercial use, and writes down who must be named. You need your own AI, and that may cost something.
+</details>
+
+<details>
+<summary><b>Can it also do interface motion?</b></summary><br>
+Yes: menus, sheets, page transitions, loading, small reactions. With springs that can be interrupted, a calm version for people who asked for less motion, and speed that does not make a phone stutter. See <a href="skills/motion-director/knowledge/interface.md">the interface chapter</a>.
+</details>
+
+<details>
+<summary><b>Where does the taste come from?</b></summary><br>
+From more than fifty films that were taken apart frame by frame, from the notes that makers published about their own work, and from what failed on the way. None of those films is in this repository. They belong to their makers.
+</details>
+
+<details>
+<summary><b>Who sees my files?</b></summary><br>
+Nobody new. Everything is made on your computer. Only search words go out, to the sources in the table above. The MCP server works in one folder and never opens hidden files. Your AI app has its own rules: read them too.
+</details>
 
 <br>
 
 ## ⚖️ Honest limits
 
-I'd rather you know these upfront:
-
-- **The research covers 23 references.** That's a solid start, not the whole discipline. Many principles are still marked *single*.
-- **Several references come from one studio**, so they count as **one** source, not many.
-- **Thin areas:** true 3D and simulation, bouncy and springy motion, and sound design. The skill says so when you ask about them.
-- **"Feel" is still yours to judge.** The skill measures and reasons; you decide if it *feels* right.
-- **No reference videos are included.** They belong to their creators. The repo contains only descriptions, measurements and original demos.
-
-<br>
-
-## ❓ FAQ
-
-<details>
-<summary><b>Is it free?</b></summary><br>
-Yes. MIT licence: use it, change it, use it in client work. You need your own Claude account.
-</details>
-
-<details>
-<summary><b>Do I need to know how to code?</b></summary><br>
-No. You can use it purely for planning and critique ("what should this transition do?"). Code only matters if you want Claude to <i>build</i> the animation, for example in Remotion.
-</details>
-
-<details>
-<summary><b>Do I have to mention the skill every time?</b></summary><br>
-Usually not: Claude loads it when your request is about motion. If it doesn't, start your message with <code>/motion-director</code> (Claude Code) or say "use the motion-director skill".
-</details>
-
-<details>
-<summary><b>Will it make every video look the same?</b></summary><br>
-It's designed to do the opposite. It pushes for ideas taken from <i>your</i> product, explicitly flags trendy clichés, and treats other studios' signature looks as things <b>not</b> to copy.
-</details>
-
-<details>
-<summary><b>Is this made by Anthropic?</b></summary><br>
-No. It's an independent community project and isn't affiliated with or endorsed by Anthropic. Brand and product names mentioned in the research notes belong to their owners and are used only for commentary and analysis.
-</details>
-
-<details>
-<summary><b>Can I add my own references?</b></summary><br>
-Yes, please! See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>. The bar is evidence: tag what you saw versus what you guessed, and never upload other people's videos.
-</details>
-
-<br>
-
-## 🤝 Contributing
-
-Found a counterexample? Studied a great piece of motion? Built a test that broke a rule? **That's exactly what this project needs.** Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
+- **It cannot hear.** It measures sound and reads what others wrote about it. You have ears: use them before you publish.
+- **It checks for faults, not for taste.** Two films of the same sentence can differ a lot. Say what you don't like, and it changes that.
+- **Free modern footage is rare.** Without your own free Pexels key it finds nature, science, space and history more easily than an office in 2026.
+- **Real 3D and acting characters** need other tools. It knows the rules, but it has no hands for them.
 
 <br>
 
 <div align="center">
 
-## ⭐ Like it? Star it.
+**[Look inside](skills/motion-director)** &nbsp;·&nbsp; **[For AI agents](AGENTS.md)** &nbsp;·&nbsp; **[Help out](CONTRIBUTING.md)** &nbsp;·&nbsp; **[Credits](CREDITS.md)** &nbsp;·&nbsp; **[MIT licence](LICENSE)**
 
-**Stars tell me this is worth expanding:** more references, more render tests, more tools covered.
+<sub>An independent project. Not made or endorsed by Anthropic, OpenAI, Google, Cursor or any film studied here.</sub>
 
-<a href="https://github.com/dev-bello/motion-director/stargazers">
-  <img src="https://img.shields.io/github/stars/dev-bello/motion-director?style=for-the-badge&logo=github&label=Star%20this%20repo&color=ff5a1f" alt="Star this repo">
-</a>
-
-<br><br>
-
-<a href="https://star-history.com/#dev-bello/motion-director&Date">
-  <img src="https://api.star-history.com/svg?repos=dev-bello/motion-director&type=Date" width="560" alt="Star history chart">
-</a>
-
-<br><br>
-
-<sub>Made with obsessive frame-counting by <a href="https://github.com/dev-bello">@dev-bello</a> and Claude · MIT Licence</sub>
+### ⭐ If it made you look twice, give it a star. That is how the next person finds it.
 
 </div>

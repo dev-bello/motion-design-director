@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>From one sentence to a film</title>
+<!-- What happened between the sentence and ../one-second: six true steps, side by side. Six seconds, loops. cues.json is the film's own sound list. -->
+<style>
+@font-face { font-family: "Instrument Sans"; src: url("InstrumentSans.ttf"); font-weight: 400 700 }
+@font-face { font-family: "Bricolage Grotesque"; src: url("BricolageGrotesque.ttf"); font-weight: 200 800 }
+</style>
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js";
+import { clamp, count, during, ease, mix, mixColor, spring } from "/kit/motion.js";
+
+const CW = 600, CH = 470, ROW = 560, W = 3 * CW, H = 2 * ROW, LOOP = 6;
+const BASE = "#121214", LINE = "#2B2B2F", PAPER = "#F6F1E9", INK = "#17120E", SKY = "#A9CBEA", NIGHT = "#08070A", HOT = "#FF4B1F", GREY = "#6C6C72";
+const big = (text, size, more) => type(text, { size, weight: 800, family: "Bricolage Grotesque", tracking: -0.04, ...more }), small = (text, size = 26, more) => type(text, { size, weight: 500, family: "Bricolage Grotesque", ...more });
+const fill = (c, x, y, w, h, color, r = 0) => { box(c, x, y, w, h, r).fillStyle = color; c.fill(); };
+const SENTENCE = ["A short film that", "makes people stop", "throwing food away."], ALL = SENTENCE.join("").length;
+const LOAF = { x: 245.1 / 2, y: 154.6 / 2, w: 833.1 / 2, h: 674.3 / 2 };                        // where the loaf sits in the photo
+let say, loaf, studio, found, board, sounds;
+
+const CELLS = [
+  ["One sentence", (c, t) => {
+    fill(c, 0, 0, CW, CH, PAPER);
+    const n = Math.floor(ALL * clamp((t - 0.35) / 1.75)), marked = t > 5.45 && t < 5.72, gone = t >= 5.72; let left = gone ? 0 : n, at = [56, 0];
+    say.lines.forEach((line, i) => {
+      const y = 190 + i * 74, shown = Math.min(left, line.glyphs.length + SENTENCE[i].split(" ").length - 1); left -= shown; if (shown <= 0 && !(i === 0 && !left)) return;
+      const spaces = SENTENCE[i].slice(0, shown).split(" ").length - 1, letters = shown - spaces, last = line.glyphs[Math.max(0, letters - 1)], end = letters ? last.x + last.w : 0;
+      if (marked) fill(c, 50, y - 52, line.w + 12, 72, "#BFD7FF");
+      line.draw(c, 56, y, { color: INK, each: (g) => ({ alpha: g.i < shown ? 1 : 0 }) }); if (shown > 0) at = [56 + end, i];
+    });
+    if (!marked && (t < 2.3 || (t * 1.6) % 1 < 0.55)) fill(c, at[0] + 6, 190 + at[1] * 74 - 48, 5, 60, HOT, 2);
+  }],
+  ["A checked number", (c, t) => {
+    fill(c, 0, 0, CW, CH, SKY);
+    const roll = (t) => during(t, 1.5, 1.5, ease.slide) - during(t, 5.45, 0.4, ease.camera), k = roll(c.now), v = Math.round(Math.exp(mix(Math.log(1e9), Math.log(11574), k))), n = big(count(v), 86, { tabular: k > 0 && k < 1 }), b = k > 0.5;
+    n.draw(c, 48, 206, { color: INK }); (b ? say.second : say.day).draw(c, 50, 262, { color: INK });
+    say.source.draw(c, 50, 414, { color: INK, alpha: 0.72 });
+    const w = 500, x = 50; fill(c, x, 330, w, 6, "#86ADD0", 3); fill(c, x, 330, Math.max(6, w * k), 6, INK, 3);
+  }],
+  ["A free picture", (c, t) => {
+    fill(c, 0, 0, CW, CH, NIGHT);
+    for (let i = 0; i < 4; i++) {
+      const on = spring(t - 0.2 - i * 0.11, { duration: 0.5, bounce: 0.12 }) - during(t, 5.55 + i * 0.03, 0.25, ease.exit), pick = during(t, 1.7, 0.35, ease.camera), x = 30 + (i % 2) * 275, y = 50 + Math.floor(i / 2) * 190; if (on <= 0.01) continue;
+      const s = 0.8 + 0.2 * on; c.save(); c.globalAlpha = clamp(on * 1.5) * (i ? 1 - 0.68 * pick : 1); c.translate(x + 132, y + 88); c.scale(s, s); box(c, -132, -88, 265, 177, 12); c.clip(); c.drawImage(found, i * 308 + 1, 1, 298, 198, -132, -88, 265, 177); c.restore();
+      if (!i && pick > 0) { c.save(); c.globalAlpha = clamp(on); box(c, x - 5 - 14 * (1 - pick), y - 5 - 14 * (1 - pick), 275 + 28 * (1 - pick), 187 + 28 * (1 - pick), 16); c.strokeStyle = HOT; c.lineWidth = 6; c.stroke(); c.restore(); }
+    }
+  }],
+  ["Cut out", (c, t) => {
+    const x = CW * (during(t, 0.7, 1.7, ease.camera) - during(t, 3.9, 1.7, ease.camera));
+    c.drawImage(studio, 0, 0, CW, CH);
+    if (x > 0) { c.save(); c.beginPath(); c.rect(0, 0, x, CH); c.clip(); c.drawImage(board, 0, 0); c.drawImage(loaf, LOAF.x, LOAF.y, LOAF.w, LOAF.h); c.restore(); }
+    if (x > 1 && x < CW - 1) { fill(c, x - 3, 0, 6, CH, HOT); dot(c, x, CH / 2, 21).fillStyle = HOT; c.fill(); c.beginPath(); for (const d of [-1, 1]) { c.moveTo(x + d * 5, CH / 2 - 7); c.lineTo(x + d * 12, CH / 2); c.lineTo(x + d * 5, CH / 2 + 7); } c.strokeStyle = PAPER; c.lineWidth = 3.5; c.lineCap = c.lineJoin = "round"; c.stroke(); }
+  }],
+  ["Lit again", (c) => fill(c, 0, 0, CW, CH, NIGHT)],
+  ["", (c, t) => {
+    fill(c, 0, 0, CW, CH, SKY); const x0 = 40, wide = CW - 80, at = (s) => x0 + (wide * s) / sounds.seconds, now = sounds.seconds * clamp((t - 0.15) / 5.6), mid = 236;
+    for (const [i, e] of sounds.effects.entries()) {
+      const since = (now - e.at) / sounds.seconds * 5.6, hit = since > 0 ? Math.exp(-7 * since) : 0, loud = clamp((e.gain + 19) / 18), h = 26 + 200 * loud ** 1.3, x = at(e.at), reset = during(t, 5.6, 0.35, ease.camera);
+      fill(c, x - 2, mid - (h / 2) * (1 + 0.25 * hit), 4, h * (1 + 0.25 * hit), mixColor(since > 0 ? INK : "#7FA6CB", since > 0 ? HOT : "#7FA6CB", since > 0 ? hit : 0), 2); if (reset > 0 && since > 0) { c.save(); c.globalAlpha = reset; fill(c, x - 2.5, mid - (h / 2) * (1 + 0.25 * hit) - 1, 5, h * (1 + 0.25 * hit) + 2, SKY); fill(c, x - 2, mid - h / 2, 4, h, "#7FA6CB", 2); c.restore(); }
+    }
+    const a = clamp(t * 6) * (1 - during(t, 5.6, 0.2, ease.linear)); c.save(); c.globalAlpha = a; fill(c, at(now) - 2, 80, 4, 312, HOT, 2); dot(c, at(now), 76, 11).fillStyle = HOT; c.fill(); c.restore();
+  }],
+];
+
+film({ width: W, height: H, fps: 60, seconds: LOOP, ground: BASE, samples: 14,
+  async load(s) {
+    const picture = async (f) => createImageBitmap(await (await fetch(f)).blob()); [loaf, studio, found, sounds] = await Promise.all([picture("loaf.webp"), picture("studio.webp"), picture("found.webp"), (await fetch("cues.json")).json()]);
+    const clean = new OffscreenCanvas(found.width, found.height), f = clean.getContext("2d"); f.drawImage(found, 0, 0); for (let i = 0; i < 4; i++) f.drawImage(found, i * 308 + 32, 1, 28, 32, i * 308 + 1, 1, 28, 32); found = clean;      // without the numbers of the search sheet
+    CELLS[5][0] = `${sounds.effects.length} sounds`; s.relief("lit", loaf, { w: 430, rough: 0.8 });
+    board = new OffscreenCanvas(CW, CH); const b = board.getContext("2d"); for (let y = 0; y < CH; y += 20) for (let x = 0; x < CW; x += 20) { b.fillStyle = (x + y) % 40 ? "#FFFFFF" : "#DDDDE1"; b.fillRect(x, y, 20, 20); }
+    say = { lines: SENTENCE.map((l) => big(l, 57)), day: big("meals thrown away a day", 40), second: big("a second", 40), source: small("UN Environment Programme, 2024"), names: CELLS.map(([n]) => type(n, { size: 46, weight: 600, family: "Instrument Sans", tracking: -0.02 })), nums: CELLS.map((_, i) => type(String(i + 1), { size: 46, weight: 600, family: "Instrument Sans" })) };
+  },
+  draw(s, t) {
+    s.paint((c) => CELLS.forEach(([, draw], i) => { c.save(); c.translate((i % 3) * CW, Math.floor(i / 3) * ROW); c.beginPath(); c.rect(0, 0, CW, CH); c.clip(); draw(c, t); c.restore(); }));
+    const a = (t / LOOP) * 360 - 60, r = a / 57.3; s.put("lit", { x: CW * 1.5, y: ROW + CH / 2, lamp: { from: a, height: 24, dark: 0.03, power: 1.5 } });
+    s.paint((c) => {
+      dot(c, CW * 1.5 + 268 * Math.cos(r), ROW + CH / 2 + 206 * Math.sin(r), 11).fillStyle = "#FFE9C2"; c.fill();
+      for (let i = 1; i < 3; i++) fill(c, i * CW - 1, 0, 2, H, LINE);
+      say.names.forEach((w, i) => { const x = (i % 3) * CW + 40, y = Math.floor(i / 3) * ROW + CH + 60; say.nums[i].draw(c, x, y, { color: HOT }); w.draw(c, x + 44, y, { color: PAPER }); });
+    });
+  } });
+</script>
+</html>

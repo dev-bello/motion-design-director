@@ -1,0 +1,11 @@
+# The pictures and films of the README and the website are not needed to use the skill:
+# they stay out of the package that npx downloads, and out of "Download ZIP".
+docs/media export-ignore
+docs/media/** export-ignore
+
+# GitHub counts languages: these are made by tools/build.mjs or are text
+downloads/** linguist-generated
+docs/llms.txt linguist-generated
+*.flac binary
+*.webp binary
+*.ttf binary

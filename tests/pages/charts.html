@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Charts whose right answer is known</title>
+<script type="module">
+import { film } from "/kit/stage.js"; import { areas, bars, hundred, line, look, map, number, slope } from "/kit/charts.js"; import { contrast } from "/kit/motion.js";
+const L = look("#000000", "#FF0000", "Arial"), bad = [], ok = (what, yes, got = "") => yes || bad.push(`${what} ${typeof got === "string" ? got : JSON.stringify(got)}`), all = (a, b, f) => { for (let t = a; t <= b; t += 1 / 240) if (!f(t)) return t; return null; };
+const chart = bars({ box: [10, 20, 460, 120], data: [["half", 50], ["whole", 100]], hot: "whole", start: 0.1, grow: 0.4, size: 20, look: L });
+film({ width: 480, height: 270, fps: 30, seconds: 3, ground: L.ground, samples: 2,
+  cues: [{ at: 0.5, file: "tap-*" }, ...chart.cues],
+  load() {
+    // bars: from one baseline, in proportion, never past their value
+    const zero = chart.spot("half", 0).x, w = (n, t) => chart.spot(n, t).x - zero;
+    ok("bars share a baseline", chart.spot("whole", 0).x === zero); ok("half is half as long", Math.abs(w("whole") / w("half") - 2) < 1e-9, w("half")); ok("no bar passes its value", all(0, 3, (t) => w("whole", t) <= w("whole") + 1e-9) === null); ok("bars have stopped when they say so", Math.abs(w("whole", chart.lands[0].at) - w("whole")) < 1e-9);
+    let no = 0; try { bars({ box: [0, 0, 9, 9], data: [["x", -1]], look: L }); } catch { no = 1; } ok("bars refuse values below zero", no);
+    // a number stops on its value, and does not run past it
+    const n = number({ value: 1240.5, start: 0.2, count: 1, look: L }); ok("the number stops exactly", n.value(1.2) === 1240.5, n.value(1.2)); ok("the number never overshoots", all(0, 2, (t) => n.value(t) <= 1240.5) === null); ok("the number keeps its decimals", n.lands[0].what === "1,240.5", n.lands[0].what);
+    // the lights of a hundred and the counter say the same at every moment
+    const h = hundred({ box: [0, 0, 100, 100], value: 37, point: 0.5, count: 1, look: L }), c = number({ value: 37, start: 0.5, count: 1, look: L }); const off = all(0, 2, (t) => Math.abs(h.counted(t) - c.value(t)) < 1.001); ok("lights and counter agree", off === null, `at ${off}`); ok("exactly 37 are lit", h.counted(h.done) === 37 && h.cells.filter((_, i) => h.lit(i, 9) > 0.99).length === 37);
+    // a scale that opens: smoothly, and the pen never leaves the box
+    const grow = Array.from({ length: 21 }, (_, i) => [2000 + i, 1.5 ** i]), l = line({ box: [20, 40, 400, 180], series: grow, start: 0, draw: 2, look: L }); let last = l.top(0); const jump = all(0, 2.5, (t) => { const v = l.top(t), good = v >= last - 1e-9 && v / last < 1.06; last = v; return good; }); ok("the scale opens without a jump", jump === null, `at ${jump}: ${last}`);
+    ok("the pen stays inside", all(0, 2.5, (t) => { const p = l.spot(undefined, t); return p.y >= 40 && p.y <= 220.5 && p.x >= 19.9 && p.x <= 420; }) === null); ok("the pen ends on the last year", l.pen(2) === 2020); ok("equal years take equal room", Math.abs(l.spot(undefined, 1).x - (l.spot(undefined, 0).x + l.spot(undefined, 2).x) / 2) < 0.5);
+    // circles by area
+    const a = areas({ box: [0, 0, 400, 200], data: [["one", 1], ["four", 4]], look: L }); ok("four times the value is twice the width", Math.abs(a.spot("four").r / a.spot("one").r - 2) < 1e-9);
+    // before and after ends where the values are
+    const s = slope({ box: [0, 0, 400, 200], data: [["up", 10, 20], ["down", 20, 10]], look: L }); ok("up goes up, down goes down", s.spot("up", 0).y > s.spot("up").y && Math.abs(s.spot("up").y - s.spot("down", 0).y) < 1e-6);
+    // maps
+    const place = { width: 100, height: 50, places: [{ name: "West", code: "WWW", x: 25, y: 25, path: "M0 0L50 0L50 50L0 50Z" }, { name: "East", x: 75, y: 25, path: "M50 0L100 0L100 50L50 50Z" }] }, m = map({ place, box: [40, 10, 200, 200], hot: "WWW", look: L }); ok("a place is where it should be", m.spot("West").x === 90 && m.spot("West").y === 110, m.spot("West")); no = 0; try { map({ place, box: [0, 0, 9, 9], hot: "North", look: L }); } catch (e) { no = /West, East/.test(e.message); } ok("a wrong place names the right ones", no);
+    // colours that can be read on any ground
+    for (const g of ["#000000", "#FFFFFF", "#F4F2EE", "#1A2B6D", "#FF4B1F", "#7A7A7A"]) { const q = look(g, contrast(g, "#FFFFFF") > 4 ? "#FFFFFF" : "#000000"); ok(`words can be read on ${g}`, contrast(q.ink, g) >= 4.2 && contrast(q.soft, g) >= 4.2, [contrast(q.ink, g), contrast(q.soft, g)]); }
+    if (bad.length) throw new Error("WRONG: " + bad.join(" | "));
+  },
+  draw(s, t) { s.paint((c) => chart.draw(c, t)); } });
+</script>

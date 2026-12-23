@@ -12,5 +12,8 @@ work/
 *.mov
 *.webm
 *.wav
+# our own films on the website
+!docs/media/*.mp4
+!docs/media/moves/*.mp4
 
 .DS_Store

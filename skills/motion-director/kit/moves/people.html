@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>The data is the thing</title>
+<!-- THE DATA IS THE THING. One dot is one real person. The same 800 dots are first a crowd, then the chart, then one life.
+     Use it when a number must be felt. Say what one dot stands for before you count with them.
+     What makes it work: nothing is replaced. Each dot travels to its place in the chart on its own arc, so the viewer
+     sees that the chart is made of the people. Then all but one lose their light, and the number becomes someone.
+     Don't: use dots as decoration behind a chart, or fake the numbers. Count them: there must be exactly as many as you say. -->
+<script type="module">
+import { box, film, type } from "/kit/stage.js"; import { clamp, during, ease, hash, mix, spring, wander } from "/kit/motion.js";
+const family = `"Helvetica Neue", Inter, Arial, sans-serif`, PEOPLE = [96, 148, 212, 344], N = 800, T = { chart: 1.5, one: 3.6, back: 5.3 }, dots = new Float32Array(N * 8), HOT = [1, 0.294, 0.122], CREAM = [0.957, 0.949, 0.933]; let words;
+const home = []; { let i = 0; PEOPLE.forEach((n, bar) => { for (let k = 0; k < n; k++) home[i++] = { bar, x: 420 + bar * 360 + (k % 10) * 25 - 112, y: 850 - Math.floor(k / 10) * 19 - 0 }; }); } const ONE = 96 + 148 + 212 + 187;
+film({ width: 1920, height: 1080, fps: 60, seconds: 6, ground: "#101014", samples: 20,
+  cues: [{ at: T.chart + 0.4, file: "whoosh-round", gain: -8 }, { at: T.chart + 1.0, file: "land-soft-*", gain: -7 }, { at: T.one + 0.35, file: "chime", gain: -9 }, { at: T.back + 0.35, file: "whoosh-round", gain: -10 }],
+  load() { const t = (s, size, weight = 700) => type(s, { size, weight, family, tracking: -0.03 }); words = { all: t("800 people", 150), one: t("This one is Ada.", 150), bars: ["Mon", "Tue", "Wed", "Thu"].map((d) => t(d, 58, 500)) }; },
+  draw(s, t) {
+    const orbit = t * 14 - 20, one = spring(t - T.one, { duration: 0.8 }) - spring(t - T.back, { duration: 0.7 });
+    s.camera({ lens: 36, focus: 0, aperture: 26, x: 560 * one * 0.92, y: 60 * one, z: -760 * one });
+    for (let i = 0; i < N; i++) {
+      const a = hash(i, 1) * 6.2832, up = hash(i, 2) * 2 - 1, r = 520 * hash(i, 3) ** 0.42, ring = Math.sqrt(1 - up * up), th = a + (orbit * Math.PI) / 180, float = wander(t * 0.4 + hash(i, 6) * 9, i) * 26;
+      const wait = home[i].bar * 0.1 + hash(i, 5) * 0.34, k = spring(t - T.chart - wait, { duration: 0.8, bounce: 0.08 }) - spring(t - T.back - hash(i, 5) * 0.12, { duration: 0.6 }), arc = 150 * Math.sin(Math.PI * clamp(k)) * (hash(i, 7) - 0.3);
+      const me = i === ONE, lit = me ? 1 : mix(1, 0.13, clamp(one)), size = mix(6 + 5 * hash(i, 4), 8.6, clamp(k)) * (me ? 1 + 0.9 * one : 1), rgb = me ? HOT.map((v, c) => mix(CREAM[c], v, clamp(one * 1.4))) : CREAM;
+      dots.set([mix(1010 + Math.cos(th) * ring * r * 1.5, home[i].x, k), mix(640 + up * r * 0.7 + float, home[i].y, k) - arc, mix(Math.sin(th) * ring * r * 1.5, me ? 40 * one : 0, k), size, ...rgb, lit], i * 8);
+    }
+    s.dots(dots, N);
+    s.paint((c) => {
+      const say = (w, x, y, a, b) => w.draw(c, x, y, { color: "#F4F2EE", each: (g) => { const p = spring(t - a - g.i * 0.016, { duration: 0.4 }), q = during(t, b + g.i * 0.006, 0.16, ease.exit); return { dy: 70 * (1 - p) - 40 * q, alpha: clamp(p * 1.4) * (1 - q), blur: 9 * (1 - clamp(p)) }; } });
+      say(words.all, 130, 210, -1, T.one - 0.1); if (t > T.back + 0.1) say(words.all, 130, 210, T.back + 0.2, 99); say(words.one, 130, 210, T.one + 0.15, T.back - 0.1);
+      words.bars.forEach((w, i) => { const k = clamp(spring(t - T.chart - 0.35 - i * 0.08, { duration: 0.4 })) * (1 - during(t, T.one - 0.1, 0.2, ease.exit)); w.draw(c, 420 + i * 360 - w.w / 2, 940, { color: "#A5A29B", alpha: k }); });
+    });
+  } });
+</script></html>

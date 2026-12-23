@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>The mark explains itself</title>
+<!-- THE MARK EXPLAINS ITSELF. Two halves roll towards each other, each one half the way, and become the logo.
+     Use it for a logo reveal that answers "why does it look like that?" instead of spinning letters into place.
+     What makes it work: the parts have a life before they are a logo. They have weight, they rock, they notice each other.
+     Every turn is the turn the distance asks for (a wheel that rolls 100 units turns 100 / radius), so nothing slides.
+     The mark uncovers its own name by rolling over it. The last frame is exactly the official logo, flat and still.
+     Don't: add a shine, a flash or a second bounce at the end, or stop on anything but the approved artwork. -->
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js"; import { clamp, during, ease, mix, spring, squash } from "/kit/motion.js";
+const PAPER = "#F4F2EE", INK = "#121212", HOT = "#FF4B1F", R = 120, FLOOR = 660, QUARTER = (Math.PI / 2) * R;
+const T = { land: 0.62, lean: 1.45, go: 1.8, meet: 2.3, back: 2.85, roll: 3.1, rest: 4.1, end: 5.6 };
+const TRAVEL = R * Math.PI * 1.75, HOME = 960 - TRAVEL;       // seven eighths of a turn, so the split comes to rest on the rising diagonal
+let name, nameX;
+
+/** how far each half has rolled, as an angle. 0 is resting on its round side, a quarter turn stands it upright */
+const rock = (t, from, first) => { const s = t - from; return s > 0 ? first * Math.exp(-2.1 * s) * Math.sin(7.4 * s) : 0; };
+function roll(t) {
+  const lean = -0.2 * during(t, T.lean, 0.32, ease.camera), go = clamp((t - T.go) / (T.meet - T.go));
+  return (lean + (Math.PI / 2 - lean) * go ** 2.3) * (t < T.lean ? 0 : 1);     // it tips, then its own weight pulls it over, faster and faster
+}
+function half(c, x, y, turn, side, color, flat = 0) { // side -1 is the left half. The flat side looks up at turn = 0
+  const f = squash(flat); c.save(); c.translate(x, y + R * (1 - f.along)); c.scale(f.across, f.along); c.rotate(-side * turn); c.beginPath(); c.arc(0, 0, R, 0, Math.PI); c.closePath(); c.fillStyle = color; c.fill(); c.restore();
+}
+film({ width: 1920, height: 1080, fps: 60, seconds: T.end, ground: PAPER, samples: 24,
+  cues: [{ at: T.land, file: "land-heavy", gain: -3 }, { at: T.land + 0.23, file: "tap-1", gain: -10 }, { at: T.meet, file: "knock", gain: -4 }, { at: T.roll + 0.45, file: "whoosh-round", gain: -10 }, { at: T.rest, file: "land-logo", gain: -7 }],
+  load() {
+    const make = (size) => type("Halfway", { size, weight: 700, family: `"Helvetica Neue", Inter, Arial, sans-serif`, tracking: -0.045 }), wide = 2 * (960 - HOME + R) - 2 * R - 56;     // the name fills the space the roll leaves, so the logo ends up centred
+    name = make((100 * wide) / make(100).w); nameX = HOME + R + 56;
+  },
+  draw(s, t) {
+    const fall = (when) => FLOOR - R - 980 * (1 - clamp((t - when + 0.42) / 0.42) ** 2), press = (when) => { const q = t - when; return q > 0 ? -0.5 * Math.exp(-15 * q) * Math.sin(36 * q) : 0; };
+    const together = t >= T.meet, squeeze = together ? 0.16 * Math.exp(-13 * (t - T.meet)) * Math.sin(34 * (t - T.meet)) : 0;
+    // after they meet they are one wheel: it leans back, rolls home and settles
+    const gone = -22 * during(t, T.back, 0.26, ease.camera) * (1 - during(t, T.roll, 0.1, ease.linear)) + (t > T.roll ? TRAVEL * during(t, T.roll, T.rest - T.roll, ease.camera) : 0), settle = t > T.rest - 0.1 ? 10 * Math.exp(-9 * (t - T.rest + 0.1)) * Math.sin(17 * (t - T.rest + 0.1)) : 0, x = 960 - gone - settle, spin = (x - 960) / R;
+    const near = mix(1.8, 1, during(t, T.back + 0.1, T.rest - T.back - 0.1, ease.camera));   // close while they are characters, back to make room for the name
+    s.paint((c) => {
+      c.translate(960, 540); c.scale(near, near); c.translate(-960, -540);
+      // the floor is only there while things have weight
+      const ground = 1 - during(t, T.roll + 0.35, 0.6, ease.camera), under = (px, h, k) => { if (k <= 0.01) return; const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(18,18,18,${0.3 * k})`); g.addColorStop(1, "rgba(18,18,18,0)"); c.save(); c.translate(px, FLOOR + 5); c.scale(118 + h * 0.2, 13); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); };
+      // the name, uncovered by the wheel: a letter stands up once the wheel has rolled off it
+      if (t > T.roll) { c.save(); c.beginPath(); c.rect(x, 0, 1920, FLOOR + 60); c.clip(); name.draw(c, nameX, FLOOR - 2, { color: INK, each: (g) => { const free = nameX + g.x + g.w * 0.5, passed = (() => { let a = T.roll, b = T.rest; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; 960 - TRAVEL * during(m, T.roll, T.rest - T.roll, ease.camera) + 40 > free ? (a = m) : (b = m); } return Math.max(b, T.roll + (free - 960) / 3600); })(), k = spring(t - passed, { duration: 0.42, bounce: 0.24 }); return { sy: Math.max(0.001, k), dy: (1 - k) * name.low / 2, alpha: clamp(k * 6) }; } }); c.restore(); }
+      if (!together) {
+        // one is already here, waiting. The other one lands, and the thump makes the first one jump
+        const away = QUARTER, q = roll(t), calm = 1 - during(t, T.lean, 0.3, ease.camera), left = (0.13 * Math.sin(5 * t + 0.6) * Math.exp(-1.2 * t) - rock(t, T.land + 0.05, 0.3)) * calm, right = rock(t, T.land, 0.42) * calm;
+        const ax = 960 - away + (q + left) * R, bx = 960 + away - (q + right) * R, jump = clamp((t - T.land - 0.02) / 0.2), ay = FLOOR - R - 26 * 4 * jump * (1 - jump), by = fall(T.land);
+        under(ax, FLOOR - R - ay, ground * clamp(1 - (FLOOR - R - ay) / 500)); under(bx, FLOOR - R - by, ground * clamp(1 - (FLOOR - R - by) / 500)); half(c, ax, ay, q + left, -1, HOT, press(T.land + 0.22) * 0.4); half(c, bx, by, q + right, 1, INK, press(T.land));
+      } else {
+        under(x, 0, ground); c.save(); c.translate(x, FLOOR - R); const f = squash(squeeze); c.scale(f.across, f.along); c.rotate(spin); c.beginPath(); c.arc(0, 0, R, Math.PI / 2, -Math.PI / 2); c.fillStyle = HOT; c.fill(); c.beginPath(); c.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); c.fillStyle = INK; c.fill(); c.restore();
+      }
+    });
+  } });
+</script></html>

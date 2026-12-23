@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>One container</title>
+<!-- ONE CONTAINER. A button becomes its own progress, then its own receipt. Nothing is swapped, everything becomes.
+     Use it for any "you press, it happens, here is the result" moment: pay, send, book, upload.
+     What makes it work: the shape never leaves the screen, so the eye never searches. Words change only while the
+     shape is moving fast, out in 0.12 s before the next arrives. The tick is drawn, not faded. The result holds.
+     Don't: bounce it when money is involved. Trust looks calm. -->
+<script type="module">
+import { box, film, type } from "/kit/stage.js"; import { clamp, count, during, ease, edges, mix, mixColor, spring, stagger, track } from "/kit/motion.js";
+const PAPER = "#EFEDE8", INK = "#121212", HOT = "#FF4B1F", GOOD = "#0E8A4F", family = `"Helvetica Neue", Inter, Arial, sans-serif`, text = (s, size, weight = 700) => type(s, { size, weight, family, tracking: -0.03, tabular: true });
+const BIG = 1.32, T = { press: 0.9, wait: 1.05, done: 2.15, open: 2.5, close: 5.0 }; let W;
+film({ width: 1920, height: 1080, fps: 60, seconds: 5.6, ground: PAPER, samples: 20,
+  cues: [{ at: T.press, file: "press", gain: -4 }, { at: T.press + 0.12, file: "release", gain: -8 }, { at: T.done + 0.1, file: "success", gain: -5 }, { at: T.open + 0.05, file: "open", gain: -9 }, { at: T.close + 0.1, file: "close", gain: -10 }],
+  load() { W = { pay: text("Send 240.00", 92), sent: text("Sent", 84), big: text("240.00", 190), to: text("to Amara", 64, 500), when: text("Today, 14:02", 50, 500), id: text("Free", 50, 500), a: text("Arrives", 50, 500), b: text("Fee", 50, 500), now: text("in seconds", 50, 500) }; },
+  draw(s, t) {
+    const o = { duration: 0.46, bounce: 0.06 }, w = track([[0, 720], [T.wait, 190, { duration: 0.4 }], [T.open, 980, o], [T.close, 720, o]])(t), h = track([[0, 190], [T.open + 0.04, 760, o], [T.close, 190, o]])(t), r = track([[0, 95], [T.open, 72, o], [T.close, 95, o]])(t);
+    const push = 1 - 0.045 * (during(t, T.press, 0.08) - during(t, T.press + 0.1, 0.22)), fill = mixColor(mixColor(mixColor(INK, GOOD, during(t, T.done, 0.16)), "#FFFFFF", during(t, T.open, 0.2, ease.camera)), INK, during(t, T.close, 0.2, ease.camera)), x = 960, y = 540 + 6 * (push - 1) * 40;
+    const lift = spring(t - T.open, o) - spring(t - T.close, o), show = (when, until = 99) => clamp(spring(t - when, { duration: 0.32 })) * (1 - during(t, until, 0.12, ease.exit));
+    s.card("shadow", 700, 400, (c, a, b) => { box(c, 60, 60, a - 120, b - 120, 90).fillStyle = "#000"; c.fill(); }, "", 1);
+    s.put("shadow", { x, y: 540 + (y - 540 + 40 + 40 * lift) * BIG, sx: (w * 1.14 * BIG) / 700, sy: (h * 1.24 * BIG) / 400, blur: 30 + 34 * lift, alpha: 0.16 + 0.05 * lift });
+    s.paint((c) => {
+      c.translate(960, 540); c.scale(BIG, BIG); c.translate(x - 960, y - 540); c.scale(push, push); box(c, -w / 2, -h / 2, w, h, r).fillStyle = fill; c.fill(); c.save(); c.clip();
+      const line = (word, px, py, k, color, from = 26) => word.draw(c, px, py + from * (1 - k), { color, alpha: k });
+      const label = (t < T.close ? 1 - during(t, T.press + 0.1, 0.12, ease.exit) : show(T.close + 0.16)); line(W.pay, -W.pay.w / 2, W.pay.cap / 2, label, "#FFFFFF", t < T.close ? 0 : 26);
+      // waiting: an arc that chases its own tail, so it never looks stuck
+      const spin = clamp((t - T.wait - 0.16) / 0.12) * (1 - during(t, T.done - 0.02, 0.1, ease.exit)); if (spin > 0) { const e = edges([[0, 0], [T.wait, 3.4], [T.wait + 0.42, 7.6], [T.wait + 0.84, 12]], 0.7, { lead: 0.42, trail: 0.72, bounce: 0 })(t); c.beginPath(); c.arc(0, 0, 44, e.a - 1.6, e.b - 1.6); c.strokeStyle = "#FFFFFF"; c.globalAlpha = spin; c.lineWidth = 13; c.lineCap = "round"; c.stroke(); c.globalAlpha = 1; }
+      // the tick is one stroke, drawn; then it moves up and stays as the head of the receipt
+      const tick = during(t, T.done + 0.04, 0.26, ease.enter) * (1 - during(t, T.close, 0.14, ease.exit)), up = spring(t - T.open, o); if (tick > 0) { c.save(); c.translate(mix(0, -w / 2 + 130, up), mix(0, -h / 2 + 130, up)); const q = mix(1, 0.86, up); c.scale(q, q); if (up > 0.02) { c.beginPath(); c.arc(0, 0, 66 * up, 0, 7); c.fillStyle = GOOD; c.fill(); } const P = [[-34, 2], [-10, 27], [36, -24]], L = [34.7, 68.7]; let d = tick * 103.4; c.beginPath(); c.moveTo(...P[0]); for (let i = 0; i < 2 && d > 0; i++) { const k = Math.min(1, d / L[i]); c.lineTo(mix(P[i][0], P[i + 1][0], k), mix(P[i][1], P[i + 1][1], k)); d -= L[i]; } c.strokeStyle = "#FFFFFF"; c.lineWidth = 14; c.lineCap = c.lineJoin = "round"; c.stroke(); c.restore(); }
+      const L = -430, rows = [[W.sent, L + 160, -224, INK], [W.big, L, 8, INK], [W.to, L, 104, "#77736B"]]; rows.forEach(([word, px, py, color], i) => { const k = show(T.open + 0.1 + i * 0.05, T.close - 0.03); if (k > 0) line(word, px, py, k, color); });
+      [[W.a, W.now, 206], [W.b, W.id, 296]].forEach(([a, b, py], i) => { const k = show(T.open + 0.28 + i * 0.06, T.close - 0.03); if (k <= 0) return; c.globalAlpha = k; c.fillStyle = "#E4E1DA"; c.fillRect(L, py - 62, 860 * k, 3); c.globalAlpha = 1; line(a, L, py + 14, k, "#77736B"); line(b, 430 - b.w, py + 14, k, INK); }); c.restore();
+    });
+    // the finger is a circle that presses, so the cause is on screen
+    const near = spring(t - 0.25, { duration: 0.7 }), gone = during(t, T.press + 0.26, 0.24, ease.exit), hold = during(t, T.press - 0.04, 0.1) - during(t, T.press + 0.1, 0.2); if (gone < 1) s.paint((c) => { c.beginPath(); c.arc(mix(1620, 1200, near), mix(1060, 610, near), mix(58, 46, hold), 0, 7); c.fillStyle = "#FFFFFF"; c.globalAlpha = 0.28 * near * (1 - gone) + 0.25 * hold; c.fill(); c.lineWidth = 5; c.strokeStyle = "#8A867E"; c.globalAlpha = 0.9 * near * (1 - gone); c.stroke(); });
+  } });
+</script></html>

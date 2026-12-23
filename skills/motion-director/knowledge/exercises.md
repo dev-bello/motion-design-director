@@ -1,13 +1,16 @@
-# Exercises: make the principles actionable
+# Exercises
 
-Each one isolates a skill. Build it in Remotion (`examples/remotion-tests/` in the repo is a ready project), render it, then inspect the render with `strip.sh` / `track.py` before judging it. T1–T3 in `knowledge/tests.md` are worked examples.
+Twenty minutes each, with the kit. Build it, make a sheet and strips, then judge the pictures, not the code. They are also a good way to test whether a new model or a new colleague has understood the library.
 
-1. **One shape, four personalities.** A 120 px square travels 600 px. Make four versions: expo-out 14 f, cubic ease-out 22 f, spring with overshoot (damping 12), ease-in-out 30 f. Write one word per version describing how it feels, then check it against curves.md.
-2. **Five transitions between the same two scenes.** Scene A: a headline on cream. Scene B: a product card on dark. Build a hard cut with polarity flip (P-010), a bridge element (P-012), an occlusion wipe (P-009), a blur-masked swap (P-004) and focus by elimination (P-030). Rank them for *this* pair and explain why.
-3. **Hand-off curve A/B (done as T1).** Repeat it with a card expanding to become the background instead of a glyph.
-4. **Three hierarchy strategies for one line.** "Get paid the same day." Build (a) word by word in reading order, (b) the key word first and the rest around it (P-015), (c) everything static except a weight change sweeping across (IG06). Which serves a payments brand best?
-5. **Same claim, three metaphors.** "Your money is protected until delivery." Storyboard three physical metaphors (P-022). Kill any that a competitor could use unchanged.
-6. **No-effects piece.** 8 seconds, 3 elements, flat colour, no blur, no glow, no particles. It must still have a clear idea and a rhythm change.
-7. **Re-implement the same principle a different way.** Do P-004 (swap at occlusion) once as a flip and once as a blur whip. Compare the swap frames.
-8. **Trust moment (C7).** Build the confirm-payment beat: the world dims, the dialog stays sharp, a hold of ≥ 1 s, an explicit confirm, a built success state. Then critique it with workflows/critique.md.
-9. **Critique and fix.** Take L12's caption → phone loop. Restructure it into three acts with different entrances (see refs/L12.md fix list), render it, and compare.
+1. **One square, four characters.** It travels 600 px. Make it proud, shy, drunk and in a hurry, using only time and curve. Show `eyes.py curves` to somebody: can they tell which is which?
+2. **Two scenes, five joins.** A headline on paper, a product on black. Join them by a hard cut, a bridge, a cover, a blur and by taking everything else away. Rank them *for this pair* and say why (`transitions.md`).
+3. **No effects.** 8 seconds, three shapes, two colours. No blur, glow, grain or shadow. It needs an idea and one change of rhythm. If it is boring, effects would only have hidden that.
+4. **The gap.** Take one big hit. Make it with 0, 0.1, 0.2 and 0.4 s of silence before it. Listen to them in a random order.
+5. **One claim, ten pictures.** "Your money is protected until delivery." Ten physical pictures, then cross out the first three and every one a competitor could use.
+6. **Rebuild ten seconds you admire,** from strips only. Then change subject, material and rhythm until its maker would not recognise it. Never publish the first version.
+7. **One number.** Find a true number about your town with `scout.py data` or the statistics office. Make it felt in six seconds without a chart.
+8. **The payment.** The world dims, the amount stays sharp, one explicit press, a second of rest, a result that is built (`product.md`, section 7). Then try to make it feel dishonest. What did you change?
+9. **Blind.** Write the sound list of a film before there is a picture: at least eight sounds from one world. Render only the sound. Ask somebody what happens in it.
+10. **Fix somebody's film.** Take any product film, run `doctor.py`, `pulse.py` and the score sheet, and write the three changes that would help most. Three, not thirty.
+11. **One material.** Make the same six seconds in paper, then in glass. What else had to change besides the look?
+12. **Tall.** Take one of your wide films and compose it again for a phone. If you only cropped it, start again.

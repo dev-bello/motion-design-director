@@ -1,68 +1,94 @@
-# Workflow: direct a new motion piece from a brief
+# From a brief to a score
 
-Work through these in order. Don't animate anything until step 6 is written down.
-Principle IDs (P-0xx) point to `knowledge/principles.md`. Check their support level before leaning on them.
+The thinking part. On your own: do it in one go and carry on with `autopilot.md`. With a client who wants to decide: stop where it says **show**.
 
-## 1. Mode
-Decide which of these the piece is, because each has a different quality bar:
-- **Launch / product film** (L01, L08, L11, L04). The bar is motion craft: precise curves, designed transitions, one focal point at a time.
-- **Brand identity film** (IG06). The bar is the design argument: the film explains *why* the identity looks the way it does.
-- **Editorial explainer with voiceover** (IG09). The bar is ideas per second: one visual metaphor per claim, with the edit following speech.
+Do not animate before step 6 is written down. IDs like P-012 point to `knowledge/principles.md`, which says how sure we are.
 
-## 2. Communication objective
-- One sentence saying what the viewer should know or do at the end.
-- One word for what they should feel.
+## 1. The one change
 
-## 3. Central idea, before any visuals
-Write 3 genuinely different concepts, one line each. For each, answer:
-- What is the single image or behaviour that would make this memorable?
-- What would be lost if the motion were removed?
-- Is it ownable by this brand, or could any brand use it?
+> After this film, **[who]** will **[do or know what]**, because they felt **[one word]**.
 
-Pick one, and write down why in one line.
+If you need an "and", it is two films. If "who" is "everybody", choose the one person who matters most.
 
-## 4. Vocabulary inventory (P-016, P-023)
-- **Product mode:** list 4–8 real UI atoms (buttons, cards, bubbles, icons). Transitions may only be built from these.
-- **Editorial mode:** write the script with a metaphor column, one physical image per clause (P-022).
-- **Palette:** 2 neutrals + 1 accent (+ 1 alarm colour used at most once).
-- **Type:** one family. Hierarchy comes from weight and colour before size (P-002).
+## 2. What kind of film
 
-## 5. Motion system: write it as a table before animating (P-001)
-| Move type | Curve family | Duration (@30fps) | Notes |
-|---|---|---|---|
-| Entrance | expo-out (snappy) **or** ease-in-out (weighty) — one choice | 10–20 f | Type: stagger 2–3 f per word |
-| Exit | fast, 30–50 % of the entrance duration (P-005) | 3–6 f | Often just a cut or fade |
-| Hand-off transition | **ease-in / exponential**, ends at speed (P-013) | 12–24 f | The incoming scene does the settling |
-| Camera / push | follows the action point (P-006) | — | One dominant axis (P-021) |
+| Kind | It is judged by | Read |
+|---|---|---|
+| Launch, product | craft: one thing at a time, joins, the moment | `product.md`, `transitions.md` |
+| First-time explainer | can they do it afterwards? | `product.md` section 5, `story.md` |
+| Idea or data explainer | one picture for each claim | `data.md`, `story.md` |
+| Brand, logo | does it explain why the mark looks like this? | `logos.md` |
+| Type | do the words mean more than on paper? | `type.md` |
+| People | do we believe them? | `people.md` |
+| Loop, screens | can it run for an hour without annoying anyone? | `formats.md` |
 
-Values and per-tool translations: `knowledge/curves.md`. Combination patterns to pick from: `knowledge/combinations.md`. Money/trust moments: C7 is mandatory for payment products.
+## 3. The idea
 
-## 6. Transition plan: design each one from the pair of scenes (P-012)
-For every A → B, fill in:
-- **Bridge element:** what in A becomes, reveals or uncovers B? (a dot → field, a card → background, the product → wipe, a button → bloom)
-- **Swap moment:** where is the occlusion frame? (a flip at 90°, blur peak, an object passing in front) (P-004)
-- **Cause:** is there an on-screen action that triggers it? (P-018)
-- If no bridge exists, use a hard cut, ideally with a polarity flip (P-010). **Never a generic preset wipe.**
+1. Write the promise as a **verb** that a hand could do: opens, carries, clears, catches.
+2. Write **ten pictures** in which that verb really happens. Use the questions in `wow.md`.
+3. Cross out the first three. Cross out everything a competitor could show unchanged. Cross out what needs explaining.
+4. Of what is left, keep three from three different worlds, one line each.
+5. Choose one. Write down why, in one line.
 
-## 7. Rhythm map
-- Plan the beats on a timeline: idea → hold → transition.
-  - Holds ≥ 0.4 s for anything the viewer must read.
-  - Launch films: ~1–2 s per idea.
-  - Explainers: ~2.5 s per clause, cut on clause starts (P-025).
-- Plan one deliberate rhythm change before the resolution (P-014).
-- Decide the ending: a CTA hold, or a loop back to frame 1 (P-020).
+**Test it:** what would be lost if nothing moved? If the answer is "nothing", make a poster.
 
-## 8. Sound role
-- **Voiceover piece:** timestamps drive the edit.
-- **Music-only piece:** don't claim or force beat sync unless you've decided it (no reference so far shows measurable beat-locked cuts).
-- Mark the moments where a sound effect would add weight (a click, a flip, an impact). Leave the rest silent.
+**Show:** three ideas in two lines each, your choice, your reason.
 
-## 9. Implementation plan
-- Pick the tool per scene (Remotion for UI/type/data; Tesseract over footage; Resolve for finishing).
-- Check that every effect you specified is supported in that tool and edition before promising it.
-- True 3D / simulation (L09-class) is not achievable in Remotion, CSS or Tesseract alone. Plan a pre-rendered 3D asset or change the idea.
-- Licensing: Remotion needs a paid company licence above a small team size. Check the current terms before using it for a commercial client.
-- List assets: UI captures (sharp, at 2× resolution), fonts, product renders.
+## 4. The world
 
-## 10. Quality criteria
-Write 3–5 pass/fail checks for this specific piece, then run `workflows/critique.md` on the render.
+Fill this in. One line each, no lists.
+
+```
+GROUND     one colour, or the two that alternate
+ACCENT     one colour, and the moment it takes over
+TYPE       one family, two weights, the largest and the smallest size
+MATERIAL   what things are made of
+LIGHT      from where, how hard
+PARTS      four to eight things that exist in this film. Nothing else may appear
+SOUND      one sound world, one feeling at the start, one at the end
+NEVER      three things you will not do, and what you do instead
+```
+
+PARTS come from the subject: its real buttons, its real objects, its places (P-016). For a voiceover: one physical picture for every sentence (P-022).
+
+**Show:** one finished frame of the moment. Not a mood board.
+
+## 5. How things move
+
+One line for each kind of move, for the whole film (P-001). Values: `knowledge/timing.md`.
+
+| Move | Curve | Length |
+|---|---|---|
+| arrive | | |
+| leave | faster than arrive | |
+| into the next scene | still speeding up | |
+| camera | gentle at both ends | |
+| the one that is different | | only in the moment |
+
+## 6. The score
+
+This table **is** the film. Times go straight into `T` in the page.
+
+| Time | You see | Because | You hear | Becomes the next scene by |
+|---|---|---|---|---|
+| 0.0 | "Lunch, cooked at home" | it is there | nothing | |
+| 0.6 | a full stop drops in | gravity | tap | the stop keeps growing |
+| 1.6 | it fills the frame | it takes a breath first | deep air | we are inside it |
+
+- **Because** must never be empty. "It fades in" is not a reason.
+- For the last column ask what A and B share: a shape, a colour, a place, a movement, a word (`transitions.md`). If they share nothing, cut, and change light and dark with it.
+- Holds: `readTime()`, never under 0.4 s for something people must read.
+- Somewhere the rhythm breaks (P-014), and once everything is still.
+- The first two seconds ask a question. The end answers it on the last picture, then stops.
+- Money, permission or identity in it? `product.md` section 7 is not optional.
+
+**Show:** the sketch with sound, in grey, in real time. Say what a "yes" locks.
+
+## 7. Before you build
+
+- Can your tool do everything you wrote down? Real 3D, fluids and cloth: not in the kit, not in Remotion. Use a rendered clip, or change the idea.
+- Which claims need a source? Get it now.
+- What do you need from others, and what will you do if it never comes?
+- Write three sentences that must be true at the end: "You can read the price on a phone." Check them in `critique.md`.
+
+Other tools: `knowledge/timing.md` section 7 has the curves for each. Remotion needs a paid licence for larger companies: check its terms before client work.

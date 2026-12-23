@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Twenty-four</title>
+<!-- The parts of motion design, each one shown by the same dot. Four seconds, loops without a seam: everything repeats after 4, 2, 1 or a fraction of it. -->
+<style>@font-face { font-family: "Instrument Sans"; src: url("InstrumentSans.ttf"); font-weight: 400 700 }</style>
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js";
+import { clamp, during, ease, hash, mix, mixColor, spring, squash } from "/kit/motion.js";
+
+const W = 1800, H = 1200, CELL = 300, INK = "#121214", LINE = "#2B2B2F", PAPER = "#F4F2EE", GREY = "#6C6C72", HOT = "#FF4B1F", TAU = Math.PI * 2;
+const say = (text, size, weight = 700) => type(text, { size, weight, family: "Instrument Sans", tracking: weight > 600 ? -0.035 : -0.01 });
+const fill = (c, x, y, r, color = HOT) => { dot(c, x, y, r).fillStyle = color; c.fill(); }, bar = (c, x, y, w, h, r, color) => { box(c, x, y, w, h, r).fillStyle = color; c.fill(); }, stroke = (c, color = GREY, w = 3) => { c.strokeStyle = color; c.lineWidth = w; c.lineCap = "round"; c.stroke(); };
+const there = (t, a, b, long, curve) => during(t, a, long, curve) - during(t, b, long, curve), bump = (k) => (k > 0 && k < 1 ? Math.sin(Math.PI * k) : 0), hop = (k) => (k > 0 && k < 1 ? 4 * k * (1 - k) : 0);
+/** a value that springs from stop to stop, one a step, round and round */
+const round = (t, stops, step, how = { duration: 0.5, bounce: 0.18 }) => { const n = stops.length, i = Math.floor(t / step), k = t - i * step, at = (j) => stops[((j % n) + n) % n]; return mix(at(i - 1), at(i), spring(k, how)); };
+let words;
+
+const CELLS = [
+  ["Timing", (c, t) => { for (const y of [-34, 34]) { c.beginPath(); c.moveTo(-84, y); c.lineTo(84, y); stroke(c, LINE, 4); } fill(c, mix(-84, 84, there(t, 0, 2, 1.7, ease.camera)), -34, 20, PAPER); fill(c, mix(-84, 84, there(t, 0.75, 2.75, 0.22, ease.camera)), 34, 20); }],
+  ["Curves", (c, t) => { const k = there(t, 0.2, 2.2, 1.5, ease.linear), f = ease.camera; c.beginPath(); for (let i = 0; i <= 40; i++) c.lineTo(-80 + 4 * i, 66 - 132 * f(i / 40)); stroke(c, GREY); fill(c, -80 + 160 * k, 66 - 132 * f(k), 18); }],
+  ["Weight", (c, t) => { const k = (t / 0.8) % 1, up = 126 * hop(k), near = Math.exp(-((Math.min(k, 1 - k) / 0.055) ** 2)), s = squash(-0.27 * near); c.save(); c.translate(0, 76 - up); c.scale(s.across, s.along); fill(c, 0, -28, 28); c.restore(); bar(c, -60, 80, 120, 4, 2, GREY); }],
+  ["Wind-up", (c, t) => { const s = t % 2, side = t < 2 ? 1 : -1, back = 26 * during(s, 0.35, 0.5, ease.camera) * (1 - during(s, 0.85, 0.05, ease.linear)), go = spring(s - 0.86, { duration: 0.4, bounce: 0.2 }); fill(c, side * (mix(-58, 58, go) - back), 0, 26); for (const x of [-58, 58]) { dot(c, x, 0, 34); stroke(c, LINE, 3); } }],
+  ["Follow-through", (c, t) => { const head = (s) => round((s + 4) % 4, [-66, 66], 1, { duration: 0.42, bounce: 0.12 }); for (let i = 5; i >= 0; i--) fill(c, head(t - i * 0.055), 0, 26 - i * 3.4, i ? mixColor(GREY, INK, i / 9) : HOT); }],
+  ["Arcs", (c, t) => { const k = there(t % 2, 0.1, 1.1, 0.72, ease.camera), at = (u) => [-76 * Math.cos(Math.PI * u), 52 - 110 * Math.sin(Math.PI * u)]; c.beginPath(); for (let i = 0; i <= 40; i++) c.lineTo(...at(i / 40)); c.setLineDash([2, 12]); stroke(c, GREY, 4); c.setLineDash([]); fill(c, ...at(k), 22); }],
+
+  ["Becoming", (c, t) => { const o = { duration: 0.5, bounce: 0.22 }, w = round(t, [64, 104, 176, 112], 1, o), h = round(t, [64, 104, 60, 112], 1, o), r = round(t, [32, 16, 30, 56], 1, { duration: 0.4 }); bar(c, -w / 2, -h / 2, w, h, Math.max(0, r), HOT); }],
+  ["Match cut", (c, t) => { const n = Math.floor(c.now) % 4, k = c.now % 1; bar(c, -150, -128, 300, 212, 0, [INK, "#F2B632", "#1B2A5C", PAPER][n]); if (n === 1) for (let i = 0; i < 12; i++) { c.save(); c.rotate((i * TAU) / 12 + k * 0.5); bar(c, 58, -5, 20, 10, 5, "#FFF3D0"); c.restore(); } if (n === 2) for (let i = 0; i < 14; i++) fill(c, 280 * hash(i, 1) - 140, 190 * hash(i, 2) - 118, 2.4, PAPER); fill(c, 0, 0, 46, [HOT, "#FFF3D0", "#E9E4D4", INK][n]); if (n === 2) for (const [x, y, r] of [[-14, -12, 10], [16, 8, 13], [-8, 20, 6]]) fill(c, x, y, r, "#CFC8B2"); if (n === 3) { fill(c, 0, 0, 16, HOT); fill(c, 0, 0, 4, PAPER); c.beginPath(); c.arc(0, 0, 32, k * 6, k * 6 + 0.9); stroke(c, GREY, 3); } }],
+  ["Order", (c, t) => { for (let i = 0; i < 5; i++) { const k = spring((t % 2) - 0.1 - i * 0.075, { duration: 0.5, bounce: 0.25 }) - during(t % 2, 1.35 + i * 0.05, 0.3, ease.camera); fill(c, (i - 2) * 42, 44 - 88 * k, 15, i === 2 ? HOT : PAPER); } }],
+  ["Rhythm", (c, t) => { for (let i = 0; i < 4; i++) { const s = ((t % 2) - i * 0.5 + 4) % 2, k = Math.exp(-6 * s); fill(c, (i - 1.5) * 52, 0, (i === 3 ? 15 : 11) + (i === 3 ? 22 : 9) * k, i === 3 ? HOT : mixColor(GREY, PAPER, k)); } }],
+  ["Camera", (c, t) => { c.save(); c.beginPath(); c.rect(-150, -128, 300, 212); c.clip(); for (let i = 5; i >= -1; i--) { const s = 16 * 1.9 ** (i + (t % 1)), a = clamp((i + (t % 1) + 1) / 2) * clamp((3.9 - i - (t % 1)) * 2); box(c, -s * 0.8, -s / 2, s * 1.6, s, s * 0.09); c.globalAlpha = a; stroke(c, i % 2 ? GREY : PAPER, 3); } c.globalAlpha = 1; c.restore(); fill(c, 0, 0, 9); }],
+  ["Focus", (c, t) => { const k = there(t, 0.6, 2.6, 0.7, ease.camera); for (const [x, y, r, color, b] of [[42, -20, 26, PAPER, 1 - k], [-34, 18, 46, HOT, k]]) { c.filter = b > 0.02 ? `blur(${11 * b}px)` : "none"; fill(c, x, y, r, color); } c.filter = "none"; }],
+
+  ["Depth", (c, t) => { c.save(); c.beginPath(); c.rect(-150, -128, 300, 212); c.clip(); for (const [y, gap, r, n, color] of [[-62, 40, 5, 1, GREY], [-14, 75, 13, 1, PAPER], [52, 150, 32, 1, HOT]]) for (let i = -3; i < 9; i++) fill(c, -170 + i * gap + gap * ((t * n) / 2 % 1), y, r, color); c.restore(); }],
+  ["Light", (c, t) => { const a = (t / 4) * TAU, x = Math.cos(a), y = Math.sin(a); c.filter = "blur(9px)"; c.globalAlpha = 0.9; fill(c, -x * 26, -y * 26, 44, "#000"); c.filter = "none"; c.globalAlpha = 1; const g = c.createRadialGradient(x * 24, y * 24, 2, x * 12, y * 12, 66); g.addColorStop(0, "#FFC9B0"); g.addColorStop(0.35, HOT); g.addColorStop(1, "#4A0F02"); dot(c, 0, 0, 46).fillStyle = g; c.fill(); fill(c, x * 92, y * 72, 5, "#FFF3D0"); }],
+  ["Type", (c, t) => { const w = words.hop; let i = 0; for (const g of w.glyphs) { const k = ((t % 2) - 0.2 - i * 0.16) / 0.5, up = 62 * hop(k), land = Math.exp(-9 * Math.max(0, k - 1)) * (k > 1 ? Math.sin(14 * (k - 1)) : 0); if (i === 1) { const s = squash(-0.5 * land); c.save(); c.translate(-w.w / 2 + g.x + g.w / 2, 42 - up); c.scale(s.across, s.along); fill(c, 0, -30, 31); c.restore(); } else { c.save(); c.translate(-w.w / 2 + g.x, 42 - up); words[g.ch].draw(c, 0, 0, { color: PAPER }); c.restore(); } i++; } }],
+  ["Data", (c, t) => { [0.34, 0.52, 0.45, 0.95].forEach((v, i) => { const k = spring(t - 0.3 - i * 0.12, { duration: 0.7, bounce: 0 }) - during(t, 3.3 + i * 0.04, 0.45, ease.camera), h = 140 * v * k; bar(c, -86 + i * 46, 72 - h, 32, Math.max(0.01, h), Math.min(6, h / 2), i === 3 ? HOT : PAPER); }); bar(c, -92, 74, 184, 3, 1.5, GREY); }],
+  ["Sound", (c, t) => { for (let i = -7; i <= 7; i++) { let v = 0.1; for (let b = -2; b < 8; b++) { const s = t - b * 0.5 - Math.abs(i) * 0.022; if (s > 0) v += (b % 4 === 0 ? 0.9 : 0.5) * Math.exp(-7 * s) * (0.35 + 0.65 * hash(i + 20, ((b % 8) + 8) % 8)); } const h = 130 * Math.min(1, v); bar(c, i * 13 - 4, -h / 2, 8, h, 4, i ? PAPER : HOT); } }],
+  ["Colour", (c, t) => { const k = there(t, 0.7, 2.5, 0.55, ease.camera); c.save(); c.beginPath(); c.rect(-150, -128, 300, 212); c.clip(); fill(c, 0, 0, mix(30, 200, k)); fill(c, 0, 0, 30 * clamp(k * 3 - 2), INK); c.restore(); }],
+
+  ["Reveal", (c, t) => { const x = mix(-92, 92, there(t, 0.4, 2.4, 0.9, ease.camera)); c.save(); c.beginPath(); c.rect(-150, -100, 150 + x, 200); c.clip(); words.ta.draw(c, -words.ta.w / 2, 24, { color: PAPER }); c.restore(); fill(c, x, 0, 34); }],
+  ["Loop", (c, t) => { const at = (s) => { const a = (s / 4) * TAU, d = 1 + Math.sin(a) ** 2; return [(96 * Math.cos(a)) / d, (150 * Math.sin(a) * Math.cos(a)) / d]; }; c.beginPath(); for (let i = 0; i <= 80; i++) c.lineTo(...at(i / 20)); stroke(c, LINE, 5); for (let i = 12; i > 0; i--) fill(c, ...at(t * 2 - i * 0.03), 19 - i, mixColor(HOT, INK, i / 13)); fill(c, ...at(t * 2), 19); }],
+  ["Crowds", (c, t) => { for (let j = -4; j <= 4; j++) for (let i = -5; i <= 5; i++) { const d = Math.hypot(i, j), s = ((t % 2) - d * 0.11 + 4) % 2, k = Math.exp(-5 * s); fill(c, i * 19, j * 19, 3.6 + 5 * k, i || j ? mixColor(GREY, PAPER, clamp(k * 1.5)) : HOT); } }],
+  ["Glass", (c) => { for (let i = -6; i <= 6; i++) bar(c, i * 20 - 4, -58, 8, 116, 4, i ? GREY : HOT); }],
+  ["Interface", (c, t) => { const on = clamp(spring(t - 0.8, { duration: 0.34, bounce: 0.15 }), 0, 1.1) - clamp(spring(t - 2.8, { duration: 0.34, bounce: 0.15 }), 0, 1.1), press = bump((t - 0.62) / 0.36) + bump((t - 2.62) / 0.36), s = 1 - 0.05 * press; c.save(); c.scale(s, s); bar(c, -72, -40, 144, 80, 40, mixColor(GREY, HOT, clamp(on))); fill(c, -32 + 64 * on, 0, 31, "#FFFFFF"); c.restore(); const far = 60 * (1 - clamp(press * 3)); c.globalAlpha = clamp(press * 2.2) * 0.55; fill(c, 6, 22 + far, 20 - 3 * press, "#000"); c.globalAlpha = 1; }],
+  ["Stillness", (c, t) => { for (let i = 0; i < 16; i++) { const n = 1 + (i % 3), a = TAU * (hash(i, 1) + (t / 4) * (i % 2 ? n : -n)), r = 52 + 40 * hash(i, 2); fill(c, r * 1.25 * Math.cos(a), r * 0.8 * Math.sin(a), 4 + 5 * hash(i, 3), GREY); } fill(c, 0, 0, 26); }],
+];
+
+film({ width: W, height: H, fps: 60, seconds: 4, ground: INK, samples: 20,
+  load() { words = { hop: say("hop", 118), h: say("h", 118), p: say("p", 118), ta: say("ta-da", 84), names: CELLS.map(([n]) => say(n, 31, 600)) }; },
+  draw(s, t) {
+    s.paint((c) => { CELLS.forEach(([, draw], i) => { c.save(); c.translate((i % 6) * CELL + 150, Math.floor(i / 6) * CELL + 128); draw(c, ((t % 4) + 4) % 4); c.restore(); }); });
+    const g = CELLS.findIndex(([n]) => n === "Glass"), x = (g % 6) * CELL + 150, y = Math.floor(g / 6) * CELL + 128; s.glass({ x: x + 62 * Math.sin((t / 4) * TAU), y: y + 14 * Math.sin((t / 2) * TAU), w: 116, h: 78, r: 39, rim: 22, bend: 34, frost: 0, light: 0.75, tintBy: 0.05 });
+    s.paint((c) => { for (let i = 1; i < 6; i++) bar(c, i * CELL - 1, 0, 2, H, 0, LINE); for (let j = 1; j < 4; j++) bar(c, 0, j * CELL - 1, W, 2, 0, LINE);
+      words.names.forEach((w, i) => { bar(c, (i % 6) * CELL + 1, Math.floor(i / 6) * CELL + 213, CELL - 2, 86, 0, INK); w.draw(c, (i % 6) * CELL + 150 - w.w / 2, Math.floor(i / 6) * CELL + 262, { color: PAPER }); }); });
+  } });
+</script>
+</html>

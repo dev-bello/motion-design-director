@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Focus walks</title>
+<!-- FOCUS WALKS. Three things on screen, one sharp at a time. The lens does the pointing, so no arrows and no circles.
+     Use it to walk through parts of an interface or a set while the whole stays in view.
+     What makes it work: the camera never stops drifting, focus travels in about half a second and rests on each stop
+     for as long as the words need. The thing in focus also comes a little closer: two cues, one meaning.
+     Don't: blur text the viewer still needs, or pull focus on every beat. It is a pointing finger, not a tremble. -->
+<script type="module">
+import { box, film, type } from "/kit/stage.js"; import { clamp, during, ease, hash, mix, spring, track } from "/kit/motion.js";
+const INK = "#15151A", HOT = "#FF4B1F", family = `"Helvetica Neue", Inter, Arial, sans-serif`, text = (s, size, weight = 700) => type(s, { size, weight, family, tracking: -0.03, tabular: true }), stops = [0.5, 1.9, 3.3, 4.7], Z = [260, -120, -560]; let w;
+film({ width: 1920, height: 1080, fps: 60, seconds: 5.4, ground: "#D9DCE3", samples: 20,
+  cues: stops.map((at) => ({ at: at + 0.3, file: "tap-*", gain: -12 })),
+  load() { w = { d: text("Thu 14", 74), a: text("Lunch with Tomi", 58), b: text("12:30", 58, 500), n: text("1,284", 170), s: text("steps today", 54, 500), m: text("Running late,", 62, 500), m2: text("start without me", 62, 500) }; },
+  draw(s, t) {
+    const near = track([[0, Z[2]], [stops[0], Z[0]], [stops[1], Z[1]], [stops[2], Z[2]], [stops[3], Z[2]]], { duration: 0.75 })(t), look = Math.sin((t / 5.4) * Math.PI * 2);
+    const on = stops.slice(0, 3).map((a, i) => spring(t - a, { duration: 0.6, bounce: 0.1 }) - (i < 2 ? spring(t - stops[i + 1], { duration: 0.6 }) : spring(t - stops[3], { duration: 0.6 })));
+    const face = (name, fw, fh, fn) => s.card(name, fw + 40, fh + 40, (c) => { c.translate(20, 20); const g = c.createLinearGradient(0, 0, fw * 0.4, fh); g.addColorStop(0, "#FFFFFF"); g.addColorStop(1, "#F5F6F9"); box(c, 0, 0, fw, fh, 56).fillStyle = g; c.fill(); fn(c, fw, fh); }, "", 1.6);
+    face("day", 860, 560, (c, a, b) => { w.d.draw(c, 70, 130, { color: HOT }); for (let i = 0; i < 3; i++) { c.fillStyle = "#E3E5EB"; c.fillRect(70, 190 + i * 125, a - 140, 3); } box(c, 70, 222, a - 140, 190, 30).fillStyle = "#FFE9E2"; c.fill(); box(c, 70, 222, 14, 190, 7).fillStyle = HOT; c.fill(); w.a.draw(c, 120, 308, { color: INK }); w.b.draw(c, 120, 378, { color: "#A4553F" }); });
+    face("walk", 760, 620, (c) => { w.n.draw(c, 66, 226, { color: INK }); w.s.draw(c, 72, 304, { color: "#8A8D98" }); for (let i = 0; i < 9; i++) { const h = 60 + 170 * hash(i, 3); box(c, 72 + i * 70, 560 - h, 44, h, 22).fillStyle = i === 7 ? HOT : "#D6D9E2"; c.fill(); } });
+    face("note", 820, 380, (c) => { c.beginPath(); c.arc(130, 130, 62, 0, 7); const g = c.createLinearGradient(80, 80, 190, 190); g.addColorStop(0, "#FFB199"); g.addColorStop(1, HOT); c.fillStyle = g; c.fill(); w.m.draw(c, 226, 152, { color: INK }); w.m2.draw(c, 226, 232, { color: INK }); });
+    s.camera({ x: 90 * look, y: -30 + 16 * Math.cos((t / 5.4) * Math.PI * 2), ry: 5 * look, rx: -2, lens: 38, focus: near, aperture: 58 });
+    const put = (name, i, o) => s.put(name, { ...o, z: Z[i] + 70 * on[i], shadow: { y: 90, z: -90, blur: 46, alpha: 0.2, color: "#2A3350" } });
+    put("note", 2, { x: 1500, y: 262, rx: 6, ry: -24, rz: 3 }); put("walk", 1, { x: 1330, y: 690, rx: 5, ry: -16, rz: -1 }); put("day", 0, { x: 560, y: 520, rx: 4, ry: 17, rz: -2, scale: 0.84 });
+  } });
+</script></html>

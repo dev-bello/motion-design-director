@@ -1,0 +1,16 @@
+{
+  "name": "motion-director",
+  "version": "2.0.0",
+  "description": "Motion design from one sentence, for any AI: an agent skill and MCP server that directs, sources, animates, scores, renders and checks finished films.",
+  "keywords": ["motion-design", "motion-graphics", "mcp", "mcp-server", "agent-skills", "ui-animation", "kinetic-typography", "logo-animation", "video-generation", "sound-design", "data-visualization", "claude", "codex", "cursor", "gemini"],
+  "homepage": "https://dev-bello.github.io/motion-director/",
+  "repository": { "type": "git", "url": "git+https://github.com/dev-bello/motion-director.git" },
+  "bugs": "https://github.com/dev-bello/motion-director/issues",
+  "license": "MIT",
+  "author": "dev-bello",
+  "type": "module",
+  "bin": { "motion-director": "mcp/server.mjs" },
+  "engines": { "node": ">=22" },
+  "files": ["mcp/", "skills/", "CREDITS.md", "!**/__pycache__"],
+  "scripts": { "test": "node --test tests/*.test.mjs && python3 tests/test_tools.py && python3 tests/test_sound.py && python3 tests/test_scout.py && python3 tests/test_cutout.py" }
+}

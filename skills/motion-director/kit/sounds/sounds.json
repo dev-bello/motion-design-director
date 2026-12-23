@@ -1,0 +1,475 @@
+{
+ "about": "All CC0: free for any use, no credit needed. 48 kHz FLAC, evened out in loudness. hit = the moment you feel, in seconds.",
+ "sounds": [
+  {
+   "file": "press.flac",
+   "for": "mouse button goes down",
+   "seconds": 0.08,
+   "hit": 0.0,
+   "note": "G#8",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "release.flac",
+   "for": "mouse button comes up",
+   "seconds": 0.09,
+   "hit": 0.01,
+   "note": "D#9",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "tap-1.flac",
+   "for": "finger on a phone screen, small thing put down",
+   "seconds": 0.12,
+   "hit": 0.0,
+   "note": "B4",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "tap-2.flac",
+   "for": "finger on a phone screen, small thing put down",
+   "seconds": 0.11,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "tap-3.flac",
+   "for": "finger on a phone screen, small thing put down",
+   "seconds": 0.14,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "key-1.flac",
+   "for": "typing on a keyboard, mechanical click",
+   "seconds": 0.19,
+   "hit": 0.02,
+   "note": "E8",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "key-2.flac",
+   "for": "typing on a keyboard, mechanical click",
+   "seconds": 0.2,
+   "hit": 0.01,
+   "note": "F#8",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "key-3.flac",
+   "for": "typing on a keyboard, mechanical click",
+   "seconds": 0.17,
+   "hit": 0.01,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "switch-on.flac",
+   "for": "toggle, switch or lock goes on",
+   "seconds": 0.18,
+   "hit": 0.02,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "switch-off.flac",
+   "for": "toggle, switch or lock goes off",
+   "seconds": 0.2,
+   "hit": 0.03,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/ui-audio"
+  },
+  {
+   "file": "tick-1.flac",
+   "for": "counting up, a number changes, a list scrolls",
+   "seconds": 0.04,
+   "hit": 0.0,
+   "note": "G5",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "tick-2.flac",
+   "for": "counting up, a number changes, a list scrolls",
+   "seconds": 0.02,
+   "hit": 0.0,
+   "note": "G5",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "tick-3.flac",
+   "for": "counting up, a number changes, a list scrolls",
+   "seconds": 0.06,
+   "hit": 0.02,
+   "note": "A7",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "pop-1.flac",
+   "for": "something small appears, a bubble, a tag, a pin",
+   "seconds": 0.12,
+   "hit": 0.0,
+   "note": "G5",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "pop-2.flac",
+   "for": "something small appears with a rising note",
+   "seconds": 0.09,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "open.flac",
+   "for": "a panel, menu or card opens, grows, unfolds",
+   "seconds": 0.23,
+   "hit": 0.01,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "close.flac",
+   "for": "a panel, menu or card closes, shrinks, folds",
+   "seconds": 0.23,
+   "hit": 0.1,
+   "note": "C#6",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "flick-1.flac",
+   "for": "swipe, a card or page is thrown",
+   "seconds": 0.46,
+   "hit": 0.16,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/427979/"
+  },
+  {
+   "file": "flick-2.flac",
+   "for": "swipe, a card or page is thrown",
+   "seconds": 0.46,
+   "hit": 0.14,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/427979/"
+  },
+  {
+   "file": "flick-3.flac",
+   "for": "swipe, a card or page is thrown",
+   "seconds": 0.46,
+   "hit": 0.15,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/427979/"
+  },
+  {
+   "file": "whoosh.flac",
+   "for": "something flies past or in, a fast camera move",
+   "seconds": 0.37,
+   "hit": 0.09,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/427823/"
+  },
+  {
+   "file": "whoosh-round.flac",
+   "for": "something round or heavy flies past, a swing",
+   "seconds": 0.82,
+   "hit": 0.22,
+   "note": null,
+   "by": "Sadiquecat (layers: also Kinoton)",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Sadiquecat/sounds/706679/"
+  },
+  {
+   "file": "whoosh-deep.flac",
+   "for": "a large thing or the whole camera moves",
+   "seconds": 1.61,
+   "hit": 0.4,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/351256/"
+  },
+  {
+   "file": "sweep.flac",
+   "for": "a long camera flight, a pull-back, a scene grows",
+   "seconds": 6.74,
+   "hit": 0.75,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/369502/"
+  },
+  {
+   "file": "rise-short.flac",
+   "for": "pulls towards a hit: ends on the big moment",
+   "seconds": 1.48,
+   "hit": 1.48,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/351256/"
+  },
+  {
+   "file": "rise-long.flac",
+   "for": "builds up for seconds: ends on the big moment",
+   "seconds": 5.25,
+   "hit": 5.25,
+   "note": null,
+   "by": "Kinoton",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Kinoton/sounds/369502/"
+  },
+  {
+   "file": "page-1.flac",
+   "for": "paper, a page turns, a document appears",
+   "seconds": 0.43,
+   "hit": 0.02,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "page-2.flac",
+   "for": "paper, a page turns, a document appears",
+   "seconds": 0.22,
+   "hit": 0.01,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "cloth.flac",
+   "for": "cloth, a flag, a jacket, something soft slides",
+   "seconds": 0.58,
+   "hit": 0.19,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "land-soft-1.flac",
+   "for": "a card, tile or button arrives",
+   "seconds": 0.2,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "land-soft-2.flac",
+   "for": "a card, tile or button arrives",
+   "seconds": 0.21,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "land-soft-3.flac",
+   "for": "a card, tile or button arrives, more weight",
+   "seconds": 0.22,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "land-heavy.flac",
+   "for": "a large thing arrives, a big word hits",
+   "seconds": 0.41,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "land-stone.flac",
+   "for": "something huge comes down, stone, a building",
+   "seconds": 0.58,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "land-logo.flac",
+   "for": "the last hit: logo, end card, a big number",
+   "seconds": 2.61,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney (layers: also Kinoton)",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "knock.flac",
+   "for": "wood on wood, a tap on a table, a piece snaps in place",
+   "seconds": 0.12,
+   "hit": 0.0,
+   "note": "D#4",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "glass.flac",
+   "for": "glass touches glass, a lens, a phone screen",
+   "seconds": 0.15,
+   "hit": 0.0,
+   "note": "C#6",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "metal.flac",
+   "for": "metal, a key, a coin, a pin",
+   "seconds": 0.23,
+   "hit": 0.0,
+   "note": "B7",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "coins.flac",
+   "for": "money, a payment arrives",
+   "seconds": 0.76,
+   "hit": 0.11,
+   "note": "D#8",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "latch.flac",
+   "for": "lock, secure, a door catch, a seat belt",
+   "seconds": 0.21,
+   "hit": 0.03,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "door.flac",
+   "for": "a door closes, a chapter ends",
+   "seconds": 0.51,
+   "hit": 0.02,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/rpg-audio"
+  },
+  {
+   "file": "bell.flac",
+   "for": "a deep bell, time, a calm last note",
+   "seconds": 1.31,
+   "hit": 0.0,
+   "note": "G#4",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  {
+   "file": "chime.flac",
+   "for": "one clear high note: a message, a light goes on",
+   "seconds": 0.23,
+   "hit": 0.0,
+   "note": "B6",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "success.flac",
+   "for": "it worked: warm notes going up",
+   "seconds": 0.29,
+   "hit": 0.0,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "success-bright.flac",
+   "for": "it worked: light notes going up, with an echo",
+   "seconds": 0.55,
+   "hit": 0.0,
+   "note": "D6",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "question.flac",
+   "for": "attention please, a question, a choice",
+   "seconds": 0.34,
+   "hit": 0.03,
+   "note": "E5",
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  {
+   "file": "refuse.flac",
+   "for": "not possible: two low soft bumps",
+   "seconds": 0.26,
+   "hit": 0.09,
+   "note": null,
+   "by": "Kenney",
+   "licence": "CC0 1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  }
+ ]
+}

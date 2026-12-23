@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Through the letter</title>
+<!-- THROUGH THE LETTER. A hand-off: the next scene is already waiting inside something in this one.
+     Use it when scene B lives "inside" scene A: a product inside a promise, a detail inside a whole.
+     What makes it work: B is visible in the hole from the first frame. The zoom grows by the same factor every
+     moment (log space) and is still speeding up when the edge leaves the frame. B does the settling, not A.
+     Don't: zoom into a random spot, or ease out before the cut. It stalls exactly where it should fly. -->
+<script type="module">
+import { box, dot, film, type } from "/kit/stage.js"; import { clamp, during, ease, mix, spring, zoom } from "/kit/motion.js";
+const PAPER = "#F4F2EE", INK = "#121212", HOT = "#FF4B1F", family = `"Helvetica Neue", Inter, Arial, sans-serif`; let l, k, inside; const R = 176, RING = 92;
+film({ width: 1920, height: 1080, fps: 60, seconds: 3.6, ground: HOT, samples: 24,
+  cues: [{ at: 1.58, file: "rise-short", gain: -14 }, { at: 1.5, file: "whoosh-deep", gain: -6 }, { at: 1.6, file: "land-heavy", gain: -7 }, { at: 3.35, file: "whoosh-round", gain: -12 }],
+  load() { const t = (s, size) => type(s, { size, weight: 700, family, tracking: -0.05 }); l = t("l", 620); k = t("k", 620); inside = t("inside", 330); },
+  draw(s, t) {
+    const go = clamp((t - 0.75) / 0.85), z = zoom(1, 26, ease.handoff(go)) * (1 + 0.05 * clamp(t / 0.75)), eye = 960 + R - 44, base = 540 + R * 0.98;  // eye: the middle of the second o
+    const cam = (c) => { c.translate(mix(eye, 960, during(t, 0.6, 0.9, ease.camera)), 540); c.scale(z, z); c.translate(-eye, -540); };
+    s.paint((c) => {
+      // scene B, arriving with the speed scene A gave it
+      const b = go < 1 ? 0.045 * z : mix(1.17, 1, ease.enter(clamp((t - 1.6) / 0.9))); c.save(); c.translate(go < 1 ? mix(eye, 960, during(t, 0.6, 0.9, ease.camera)) : 960, 540); c.scale(Math.min(b, 1.17), Math.min(b, 1.17)); inside.draw(c, -inside.w / 2, inside.low / 2, { color: INK }); c.restore();
+      if (go >= 1) return;
+      // scene A is a sheet of paper with a hole in it
+      c.save(); cam(c); c.beginPath(); c.rect(-4000, -4000, 12000, 9000); c.moveTo(eye + R - RING, 540); c.arc(eye, 540, R - RING, 0, 7, true); c.fillStyle = PAPER; c.fill("evenodd");
+      c.lineWidth = RING; c.strokeStyle = INK; for (const x of [eye - 2 * R - 26, eye]) { c.beginPath(); c.arc(x, 540, R - RING / 2, 0, 7); c.stroke(); }
+      l.draw(c, eye - 3 * R - 50 - l.w, base, { color: INK }); k.draw(c, eye + R + 34, base, { color: INK }); c.restore();
+    });
+    const out = during(t, 3.15, 0.4, ease.camera); if (out > 0) s.paint((c) => { dot(c, 960, 540, 1130 * out).fillStyle = PAPER; c.fill(); });
+  } });
+</script></html>

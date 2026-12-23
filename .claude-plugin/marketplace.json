@@ -1,0 +1,14 @@
+{
+  "name": "dev-bello",
+  "owner": { "name": "dev-bello" },
+  "metadata": { "description": "Free, open tools for motion design with AI" },
+  "plugins": [
+    {
+      "name": "motion-director",
+      "source": "./",
+      "description": "Directs and makes motion design: explainers, product films, logos, kinetic type, animated charts and interface motion. Finds its own free material and checks its own work.",
+      "category": "design",
+      "tags": ["motion-design", "motion-graphics", "ui-animation", "video"]
+    }
+  ]
+}
